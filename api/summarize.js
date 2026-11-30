@@ -77,7 +77,7 @@ function candidateModels() {
   return [...new Set(list)];
 }
 
-async function callGemini(model, apiKey, images, hint) {
+async function callGemini(model, apiKey, images, hint, noThinking) {
   const parts = [{
     text: hint
       ? '용어 힌트: ' + hint + '\n이 기사 캡처 사진을 규칙에 맞게 요약해 주세요.'
@@ -99,7 +99,11 @@ async function callGemini(model, apiKey, images, hint) {
       },
     },
   };
-  if (/2\.5/.test(model)) genCfg.thinkingConfig = { thinkingBudget: 0 };
+  // Thinking makes each photo much slower. Turn it off: 2.5 models use a token budget, newer models use a level.
+  // If the model rejects the setting, the caller retries once with noThinking=true.
+  if (!noThinking) {
+    genCfg.thinkingConfig = /2\.5/.test(model) ? { thinkingBudget: 0 } : { thinkingLevel: 'minimal' };
+  }
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 45000);
   let res;
@@ -241,10 +245,16 @@ module.exports = async function handler(req, res) {
   try {
     let last = null;
     for (const model of candidateModels()) {
-      let attempt = await callGemini(model, apiKey, images, hint);
+      let noThinking = false;
+      let attempt = await callGemini(model, apiKey, images, hint, noThinking);
+      if (attempt.status === 400 && /thinking/i.test(JSON.stringify(attempt.json || {}))) {
+        console.error('gemini rejected thinking setting, retrying without it', model);
+        noThinking = true;
+        attempt = await callGemini(model, apiKey, images, hint, noThinking);
+      }
       if (attempt.status === 503 || attempt.status === 500) {
         await new Promise((r) => setTimeout(r, 1500));
-        attempt = await callGemini(model, apiKey, images, hint);
+        attempt = await callGemini(model, apiKey, images, hint, noThinking);
       }
       const { status, json } = attempt;
       if (status === 404) { last = { status, json, model }; continue; }
