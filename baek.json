@@ -1,6 +1,6 @@
 {
   "source": "병태생리학(1) + 천연물화학 + 의약화학(3) + 생약학(2) + 면역학 + 예방약학(2) + 4-2 RO + 병태3 + 이응석 + PPT/약치 + Temp + 약리유전체학 (공부 보조용)",
-  "count": 280,
+  "count": 316,
   "ingest_note": "Temp PDF 파일명과 본문이 뒤섞인 경우가 있어, 카드 출처는 본문 제목 기준으로 표기. goodnotes.zip·빈 PDF·손상 PDF는 제외.",
   "terms": [
     {
@@ -4161,6 +4161,538 @@
         "혈전증",
         "허혈재관류손상",
         "죽상경화증"
+      ]
+    },
+    {
+      "id": "baek-yak1-01",
+      "name": "아세트아미노펜 간독성(NAPQI)",
+      "subject": "약리학",
+      "stem": "과량 시 CYP(특히 2E1)로 NAPQI가 늘고 GSH가 고갈되면 간세포 손상. NAC가 GSH 전구체로 해독.",
+      "mechanism": "적정량: glucuronidation/sulfation + 일부 NAPQI는 GSH 축합으로 무독화.\n과량: NAPQI↑ → 단백결합·ROS·간세포사.\n알코올 상습 → CYP2E1 유도 → NAPQI↑·간독성↑.\nNAC: GSH 전구체(GSH 자체는 막투과 제한).",
+      "use": "해열·진통. 과량/간독성 시 NAC 해독.",
+      "note": "대사 CYP: 3A4, 2E1, 1A2. 에탄올 대사에도 2E1 관여.",
+      "source": "약물학(1) Fin)약물1_기말정리_by나윤 · Metabolism/NAPQI",
+      "related": [
+        "N-acetylcysteine",
+        "CYP2E1",
+        "에탄올"
+      ]
+    },
+    {
+      "id": "baek-yak1-02",
+      "name": "프로베네시드",
+      "subject": "약리학",
+      "stem": "요산 배설 촉진(통풍). 페니실린과 동일 세뇨관 분비 수송체 경쟁 → PC 혈중↑·반감기 연장.",
+      "mechanism": "신세뇨관 유기산 수송체 경쟁 저해.\n요산 배출↑ / 페니실린 세뇨관 분비↓ → 혈중 PC↑.",
+      "use": "통풍; (역사적으로) 페니실린 반감기 연장 병용.",
+      "note": "기출: Probenecid/PC 경쟁적 저해.",
+      "source": "약물학(1) Fin)약물학1 약물정리-JJM · Excretion",
+      "related": [
+        "페니실린",
+        "통풍"
+      ]
+    },
+    {
+      "id": "baek-yak1-03",
+      "name": "0차 제거(에탄올·페니토인·아스피린)",
+      "subject": "약리학",
+      "stem": "제거계가 포화되면 농도와 무관하게 일정량만 제거(zero-order). 예: ethanol, phenytoin, aspirin.",
+      "mechanism": "dC/dt = -Ke (농도 비비례).\n1차: 제거속도 ∝ 농도. 0차: capacity 초과 시.",
+      "use": "중독·용량조절 시 포화제거 약물 주의.",
+      "note": "퀴즈 단골: 0차 배설 약물 3종.",
+      "source": "약물학(1) 약1 퀴즈 통합 · JJM ADME",
+      "related": [
+        "청소율",
+        "반감기"
+      ]
+    },
+    {
+      "id": "baek-yak1-04",
+      "name": "레보도파·카르비도파",
+      "subject": "약리학",
+      "stem": "L-dopa는 BBB 통과 후 DA로 전환. Carbidopa는 BBB 불통과 DDC(말초)만 억제해 중추 이용↑·말초 부작용↓.",
+      "mechanism": "말초 탈탄산↓ → L-dopa 중추 도달↑.\nCarbidopa는 CNS 진입 X → 말초만 억제.",
+      "use": "파킨슨(약물학1 대사/prodrug 예 + 약물학2 PD 본론).",
+      "note": "프로드럭·대사 예시로도 강조. Vit B6는 말초 DDC cofactor로 단독 L-dopa 효과↓.",
+      "source": "약물학(1) 나윤 Metabolism · 약물학(2) PD 정리",
+      "related": [
+        "엔타카폰·톨카폰",
+        "셀레길린",
+        "도파민작용제"
+      ]
+    },
+    {
+      "id": "baek-yak1-05",
+      "name": "아트로핀",
+      "subject": "약리학",
+      "stem": "비선택적 mAChR 길항. 산동·분비↓·빈맥 등. 유기인/신경가스 중독 해독에도 사용.",
+      "mechanism": "mAChR 차단 → 부교감 효과 억제.\n3급 아민(중추 작용 가능, 다만 스코폴라민보다 약).",
+      "use": "산동(안과), 마취전 분비억제, 콜린성/유기인 중독 해독, 서맥 등.",
+      "note": "항무스카린 독성: 구갈·산동·빈맥·변비. 스코폴라민은 멀미·중추효과 더 강.",
+      "source": "약물학(1) JJM 항콜린 · 나윤 ANS",
+      "related": [
+        "스코폴라민",
+        "이프라트로피움",
+        "프라리독심"
+      ]
+    },
+    {
+      "id": "baek-yak1-06",
+      "name": "피소스티그민·네오스티그민",
+      "subject": "약리학",
+      "stem": "AchE 억제로 Ach↑. Physostigmine(3급) BBB 통과; Neostigmine(4급) 중추 약·말초 위주.",
+      "mechanism": "간접 콜린유사: esterase 억제 → 시냅스 Ach↑.\nPhyso: 지용성·녹내장·중추.\nNeo: 전하 → BBB↓, 근무력·수술 후 장/방광·근이완 반전.",
+      "use": "녹내장(physo), 중증근무력증·수술후 ileus/urine retention·NM 차단 반전(neo 등).",
+      "note": "Edrophonium: 짧은 작용, MG 진단. Pyridostigmine: MG 장기치료.",
+      "source": "약물학(1) JJM AchE i · 나윤",
+      "related": [
+        "피리도스티그민",
+        "에드로포늄",
+        "숙시닐콜린"
+      ]
+    },
+    {
+      "id": "baek-yak1-07",
+      "name": "숙시닐콜린",
+      "subject": "약리학",
+      "stem": "탈분극성 근이완. Pseudocholinesterase가 분해; 결핍 시 지속 무호흡·호흡곤란.",
+      "mechanism": "nAChR 지속 탈분극 → 신경근 차단.\n혈장/간 pseudocholinesterase 대사.",
+      "use": "수술 전 단기 근이완.",
+      "note": "유전적 enzyme 결핍 = 고전 PK 임상예.",
+      "source": "약물학(1) 나윤 clinical metabolism · JJM",
+      "related": [
+        "큐라레",
+        "네오스티그민"
+      ]
+    },
+    {
+      "id": "baek-yak1-08",
+      "name": "보툴리눔독소",
+      "subject": "약리학",
+      "stem": "SNARE 분해로 Ach 소낭 융합·분비 차단 → 골격근 마비.",
+      "mechanism": "절전 말단 fusion 억제(VAMP/SNAP 관련).\nAch 방출↓.",
+      "use": "국소 근마비(강의: Ach 분비 억제 독소).",
+      "note": "대비: black widow = 과도분비·경련; TTX = VDNa 차단.",
+      "source": "약물학(1) 나윤 Toxins · JJM Ach 저해제",
+      "related": [
+        "헤미콜리늄",
+        "베사미콜",
+        "테트라도톡신"
+      ]
+    },
+    {
+      "id": "baek-yak1-09",
+      "name": "베타네콜",
+      "subject": "약리학",
+      "stem": "M 선택·AchE 저항성 콜린유사. 수술 후 장마비·방광기능부전에 사용. 기관지 수축 → 천식 금기.",
+      "mechanism": "mAChR agonist → GI 운동·방광 배뇨↑.\n메틸+카바모일기로 AchE 저항.",
+      "use": "수술 후 ileus, 수술 후 bladder atony.",
+      "note": "퀴즈: bethanechol·pilocarpine 둘 다 GI motility↑. Carbachol은 선택성 낮음.",
+      "source": "약물학(1) JJM 콜린직접 · 약1 퀴즈",
+      "related": [
+        "필로카르핀",
+        "카르바콜",
+        "메타콜린"
+      ]
+    },
+    {
+      "id": "baek-yak1-10",
+      "name": "필로카르핀",
+      "subject": "약리학",
+      "stem": "M 선택 콜린 알칼로이드(3급). 안방수 유출↑ → 녹내장(급성 폐쇄각 포함).",
+      "mechanism": "mAChR agonism → 모양체근 수축·방수 배출↑.\n안점막 흡수 양호.",
+      "use": "녹내장. cholinomimetics 중 녹내장에 효과 좋다고 퀴즈에서 강조.",
+      "note": "Physostigmine도 가능하나 부작용↑ → 주로 pilocarpine.",
+      "source": "약물학(1) JJM 녹내장 · 약1 퀴즈",
+      "related": [
+        "티몰롤",
+        "아세타졸아마이드",
+        "라타노프로스트"
+      ]
+    },
+    {
+      "id": "baek-yak1-11",
+      "name": "이프라트로피움",
+      "subject": "약리학",
+      "stem": "흡입 M3 길항(4급). 기관지 평활근 수축 억제 → 천식/COPD. CNS 독성 적음.",
+      "mechanism": "기도 mAChR 차단 → 콜린성 기관지수축↓.",
+      "use": "천식·COPD(티오트로피움: 장시간형).",
+      "note": "속효성 기관지확장 대비: albuterol(β2 ago).",
+      "source": "약물학(1) JJM 항콜린 · 나윤 Bronchus",
+      "related": [
+        "알부테롤",
+        "티오트로피움"
+      ]
+    },
+    {
+      "id": "baek-yak1-12",
+      "name": "알부테롤",
+      "subject": "약리학",
+      "stem": "선택적 β2 agonist. Gs→cAMP→기관지 평활근 이완. 천식·COPD 속효성.",
+      "mechanism": "β2(Gs) → PKA → 기관지이완.\nEpi는 β2 선택·NE는 β2 약.",
+      "use": "천식 급성 증상. 메타콜린 유발시험 과수축 시 구조.",
+      "note": "Terbutaline/ritodrine: β2로 자궁이완·조산방지.",
+      "source": "약물학(1) JJM · 나윤 Bronchus",
+      "related": [
+        "이프라트로피움",
+        "테르부탈린",
+        "에피네프린(용량의존 혈관)"
+      ]
+    },
+    {
+      "id": "baek-yak1-13",
+      "name": "도부타민",
+      "subject": "약리학",
+      "stem": "주로 β1 agonist. 심근수축력↑ → 심부전 단기 지지.",
+      "mechanism": "β1 → CO↑.\n(-) isomer α1 ago / (+) α1 ant·β1 ago → 순 혈관확장 제한적 설명.",
+      "use": "급성 심부전·심박출 지지.",
+      "note": "Isoproterenol: 비선택 β. Digoxin: Na/K-ATPase 억제로 Ca↑.",
+      "source": "약물학(1) JJM adrenergic · 약물학(2) 기출 퀴즈",
+      "related": [
+        "디곡신",
+        "메토프롤롤",
+        "이소프로테레놀"
+      ]
+    },
+    {
+      "id": "baek-yak1-14",
+      "name": "유기인제·프라리독심",
+      "subject": "약리학",
+      "stem": "유기인은 AchE esteric site 비가역 결합. Aging 전 2-PAM으로 재생; atropine으로 무스카린 증상 억제.",
+      "mechanism": "비가역 AchE i → Ach↑ 콜린독성.\nOxime: aging 전 효소 재생.\nAtropine: m 증상 해독.",
+      "use": "살충제/신경가스 중독 해독 병용.",
+      "note": "Aging 후면 oxime 효과↓.",
+      "source": "약물학(1) JJM organophosphate · cholinesterase regenerator",
+      "related": [
+        "아트로핀",
+        "피소스티그민·네오스티그민"
+      ]
+    },
+    {
+      "id": "baek-yak1-15",
+      "name": "레세르핀",
+      "subject": "약리학",
+      "stem": "VMAT 억제 → 카테콜아민 소낭 저장↓·고갈. 기립성저혈압; 우울 유발 고전예(모노아민 가설).",
+      "mechanism": "VMAT block → vesicle NE/DA depletion.\n퀴즈: VMAT 억제 = reserpine.",
+      "use": "(역사) 고혈압. 기전·부작용 학습 중심.",
+      "note": "Metyrosine: TH(RDS) 억제. Guanethidine/bretylium: NE 분비 억제.",
+      "source": "약물학(1) 약1 퀴즈 · 나윤 Adrenergic · 약물학(2) 항우울 가설",
+      "related": [
+        "메티로신",
+        "구아네티딘",
+        "코카인"
+      ]
+    },
+    {
+      "id": "baek-yak1-16",
+      "name": "에피네프린(용량의존 혈관)",
+      "subject": "약리학",
+      "stem": "α1(수축)과 β2(이완) 모두. 친화 β2≫α1이나 α1 수가 많아, 소량→이완·다량→수축 우세.",
+      "mechanism": "소량: β2 우선 → 혈관이완.\n다량: α1(메인 타입) → 수축.\nNE: 주로 α1 수축.",
+      "use": "아나필락시스·소생 등(수용체 선택·양 학습).",
+      "note": "Ach-M3-내피 NO → 혈관이완과 대비.",
+      "source": "약물학(1) 나윤 blood vessel · 약1 퀴즈",
+      "related": [
+        "알부테롤",
+        "페니레프린",
+        "노르에피네프린"
+      ]
+    },
+    {
+      "id": "baek-yak1-17",
+      "name": "디곡신",
+      "subject": "약리학",
+      "stem": "Na+/K+-ATPase 억제 → Na↑ → NCX로 Ca↑ → 수축력↑. 부정맥·오심·시야흐림 등 독성.",
+      "mechanism": "강심배당체. Na/K 펌프↓ → [Ca]i↑ → inotropy↑.",
+      "use": "심부전(수축력)·일부 심방부정맥.",
+      "note": "약물학2 퀴즈: digoxin 부작용에 마른기침은 아님(ACEI와 구분).",
+      "source": "약물학(1) JJM · 약물학(2) 기말 기출 퀴즈",
+      "related": [
+        "도부타민",
+        "푸로세미드",
+        "ACE 억제제"
+      ]
+    },
+    {
+      "id": "baek-yak1-18",
+      "name": "코데인(CYP2D6)",
+      "subject": "약리학",
+      "stem": "CYP2D6로 morphine 활성대사. PM→진통↓; UM/고활성→호흡억제 등 부작용↑.",
+      "mechanism": "Codeine →(2D6)→ Morphine.\n유전 다형성이 효과·독성 좌우.",
+      "use": "진통·진해(부분효능 opioid).",
+      "note": "약물학1 퀴즈+약물학2 opioid 공통. Fentanyl은 3A4.",
+      "source": "약물학(1) 약1 퀴즈 · 나윤 CYP2D6 · 약물학(2) Opioid",
+      "related": [
+        "모르핀(오피오이드)",
+        "타목시펜",
+        "트라마돌"
+      ]
+    },
+    {
+      "id": "baek-yak2-01",
+      "name": "프로포폴",
+      "subject": "약리학",
+      "stem": "GABAA Cl− 유입↑ 정맥마취. 빠른 회복·항구토·상기도반사 억제로 삽관 용이. 혈압강하 큼. 마취유지에 흔히 사용.",
+      "mechanism": "GABAA 강화. 간(+폐 ~30%) 대사, 짧은 context-sensitive half-time.\nCNS: 두개내압↓. CV: BP↓. 호흡억제 강.",
+      "use": "마취유도·유지, 진정. Fospropofol→propofol.",
+      "note": "퀴즈: 정맥마취 중 혈압강하 가장 큼 / 유지제로 쓰임.",
+      "source": "약물학(2) 최최소한·기말기출·중간기출",
+      "related": [
+        "케타민",
+        "에토미데이트",
+        "티오펜탈"
+      ]
+    },
+    {
+      "id": "baek-yak2-02",
+      "name": "케타민",
+      "subject": "약리학",
+      "stem": "NMDA 길항 해리마취. 진통 O, 뇌압↑(금기: 두개압↑), 교감자극으로 BP·HR·CO↑. 저용량은 opioid 내성 억제·반전.",
+      "mechanism": "NMDA R antagonist. 단백결합 최저군.\n호흡억제 미미·기관지확장·타액↑.",
+      "use": "전신마취(진통·혈역학 유지). opioid 보조.",
+      "note": "다른 정맥마취: 대개 뇌압↓·호흡억제. Ketamine은 예외 많음.",
+      "source": "약물학(2) 최최소한 · 기말 기출",
+      "related": [
+        "프로포폴",
+        "덱스메데토미딘",
+        "날록손·날트렉손"
+      ]
+    },
+    {
+      "id": "baek-yak2-03",
+      "name": "에토미데이트",
+      "subject": "약리학",
+      "stem": "GABAA 정맥마취. 심혈관 거의 안정 → 심혈관계 불안 환자에 유리. 부신 억제·근간대경련. 지속주입 비권장.",
+      "mechanism": "짧은 context-sensitive t½이나 11β-hydroxylase 억제로 cortisol↓.",
+      "use": "혈역학 불안정 환자 유도.",
+      "note": "퀴즈: 심혈관 문제 환자 / myoclonus 유발.",
+      "source": "약물학(2) 최최소한 · 중간기출",
+      "related": [
+        "프로포폴",
+        "플루마제닐"
+      ]
+    },
+    {
+      "id": "baek-yak2-04",
+      "name": "할로탄·MAC",
+      "subject": "약리학",
+      "stem": "흡입마취: 혈액용해도↑→유도·회복 느림. MAC↑=역가↓. Halothane: 대사↑·간독성·심근 Epi 민감도↑.",
+      "mechanism": "용해도 작을수록 포화·뇌전달 빠름.\n환기↑·흡입농도↑ → 유도↑; 심박출↑ → 유도↓.\n회복: 분배계수↓·짧은 흡입·폐혈류·환기·대사↑.",
+      "use": "전신마취(현대는 des/sevo/iso 선호 맥락). MH 치료: dantrolene.",
+      "note": "MAC 큰 예: N2O. Enflurane 신독성. Des/Iso: 기도자극.",
+      "source": "약물학(2) 기말기출 #6 · 최최소한 · 중간기출",
+      "related": [
+        "단트롤렌",
+        "데스플루란",
+        "세보플루란"
+      ]
+    },
+    {
+      "id": "baek-yak2-05",
+      "name": "단트롤렌",
+      "subject": "약리학",
+      "stem": "악성고열증(흡입마취 과민) 치료약. 기출 단답 단골.",
+      "mechanism": "MH: 흡입마취 과민 고열·근강직 → dantrolene.",
+      "use": "malignant hyperthermia. (NMS 근이완으로도 언급)",
+      "note": "퀴즈 주관식 단골.",
+      "source": "약물학(2) 중간·기말 기출",
+      "related": [
+        "할로탄·MAC",
+        "숙시닐콜린"
+      ]
+    },
+    {
+      "id": "baek-yak2-06",
+      "name": "플루마제닐",
+      "subject": "약리학",
+      "stem": "BDZ(및 일부 newer hypnotics) 길항 해독제.",
+      "mechanism": "BDZ 결합부위 길항 → 진정·기억상실 효과 반전.",
+      "use": "BDZ 과량/마취 후 각성.",
+      "note": "Barbiturate에는 해당 해독제 아님.",
+      "source": "약물학(2) 진정수면·마취 기출",
+      "related": [
+        "디아제팜",
+        "미다졸람",
+        "졸피뎀(수면)"
+      ]
+    },
+    {
+      "id": "baek-yak2-07",
+      "name": "메만틴",
+      "subject": "약리학",
+      "stem": "알츠하이머에서 NMDA 길항(다른 1차약은 AchE i). 혼동·불면·초조·환각 가능.",
+      "mechanism": "NMDA antagonist vs Donepezil/Rivastigmine/Galantamine(AchE i).\nTacrine: 간독성으로 사용↓. Galantamine: 수선화 유래.",
+      "use": "중등도 이상 AD(기전 다른 약 고르기).",
+      "note": "Amyloid plaque=세포외 / NFT=세포내.",
+      "source": "약물학(2) 기말기출 #7-1 Alzheimer",
+      "related": [
+        "도네페질",
+        "갈란타민",
+        "타크린"
+      ]
+    },
+    {
+      "id": "baek-yak2-08",
+      "name": "엔타카폰·톨카폰",
+      "subject": "약리학",
+      "stem": "COMT 억제로 L-dopa 말초 메틸화↓. Entacapone=말초만; Tolcapone=말초+중추·간독성으로 간검사.",
+      "mechanism": "L-dopa+carbidopa±entacapone 조합이 강의에서 최적 조합으로 강조.",
+      "use": "파킨슨, wearing-off 보조.",
+      "note": "Selegiline(MAO-B): amphetamine 대사체→불면, 저녁 복용 주의.",
+      "source": "약물학(2) PD 기출·최최소한",
+      "related": [
+        "레보도파·카르비도파",
+        "셀레길린",
+        "아만타딘"
+      ]
+    },
+    {
+      "id": "baek-yak2-09",
+      "name": "모르핀(오피오이드)",
+      "subject": "약리학",
+      "stem": "μ 완전효능 opioid 표준. 초회통과↑·경구 BA↓. M6G 진통↑, M3G 흥분. 내성 안 생기는 대표: 축동·변비.",
+      "mechanism": "상행: 시냅스전 VGCC↓(SP/Glu↓)+시냅스후 K+ 과분극.\n하행: GABA↓ → 탈억제로 5-HT/NE/enkephalin↑.\n호흡억제·진정 강.",
+      "use": "중증통증·암성통증, 급성폐부종(전부하·후부하↓) 등.",
+      "note": "특징 아닌 것: 근이완. 중독치료: methadone, buprenorphine(+naloxone), clonidine.",
+      "source": "약물학(2) Opioid 최최소한·기말기출",
+      "related": [
+        "코데인(CYP2D6)",
+        "날록손·날트렉손",
+        "펜타닐"
+      ]
+    },
+    {
+      "id": "baek-yak2-10",
+      "name": "날록손·날트렉손",
+      "subject": "약리학",
+      "stem": "Opioid 길항. Naloxone=주사 해독; Naltrexone=경구(중독·알코올 치료 맥락).",
+      "mechanism": "μ 등 길항 → 호흡억제·진통·경직 반전.\n의존자에서 급격 금단 가능.",
+      "use": "과량 해독(naloxone); 중독 유지·알코올(naltrexone).",
+      "note": "Buprenorphine+naloxone 경구 중독치료. Methadone: 금단이 서서히 나타나 선호.",
+      "source": "약물학(2) Opioid 기출",
+      "related": [
+        "모르핀(오피오이드)",
+        "메타돈",
+        "부프레노르핀"
+      ]
+    },
+    {
+      "id": "baek-yak2-11",
+      "name": "클로자핀",
+      "subject": "약리학",
+      "stem": "비정형 항정신병. EPS 최저군. 체중증가·무과립구증·심근염 주의.",
+      "mechanism": "D2 외 다수용체. EPS 낮음이 기출 포인트.",
+      "use": "조현병(치료저항 등).",
+      "note": "Ziprasidone: 살빼는 쪽·QT. Aripiprazole: D2 부분효능·EPS 거의 없음.",
+      "source": "약물학(2) 중간기출 #3 항정신병",
+      "related": [
+        "아리피프라졸",
+        "할로페리돌",
+        "올란자핀"
+      ]
+    },
+    {
+      "id": "baek-yak2-12",
+      "name": "아리피프라졸",
+      "subject": "약리학",
+      "stem": "D2 부분효능(친화 높음)으로 EPS를 거의 일으키지 않는 항정신병.",
+      "mechanism": "Partial agonist at D2.",
+      "use": "조현병 등.",
+      "note": "EPS 시 항콜린 사용(기출: haloperidol EPS).",
+      "source": "약물학(2) 중간기출 항정신병",
+      "related": [
+        "클로자핀",
+        "리스페리돈"
+      ]
+    },
+    {
+      "id": "baek-yak2-13",
+      "name": "플루옥세틴",
+      "subject": "약리학",
+      "stem": "SSRI(SERT 억제). 활성대사 norfluoxetine 반감기 매우 김 → MAOI 전환 시 긴 washout 강조.",
+      "mechanism": "SERT↓ → 시냅스 5-HT↑.\nMAOI 병용: serotonin syndrome.",
+      "use": "우울증 등.",
+      "note": "TCA: SERT+NET. Mirtazapine: α2·5-HT2/3 억제.",
+      "source": "약물학(2) 중간기출 #4 항우울",
+      "related": [
+        "아미트립틸린",
+        "벤라팍신",
+        "MAO 억제제"
+      ]
+    },
+    {
+      "id": "baek-yak2-14",
+      "name": "부스피론",
+      "subject": "약리학",
+      "stem": "진정 없이 항불안 위주. (GABAA 강화 BDZ/barb/newer hypnotics와 구분)",
+      "mechanism": "강의 포인트: 항불안만, 진정·근이완·항경련 패턴과 다름.",
+      "use": "불안.",
+      "note": "CYP3A4 대사군에 BDZ·buspirone. Phenobarbital은 CYP 유도.",
+      "source": "약물학(2) 중간기출 #2 진정수면",
+      "related": [
+        "디아제팜",
+        "졸피뎀(수면)",
+        "플루마제닐"
+      ]
+    },
+    {
+      "id": "baek-yak2-15",
+      "name": "졸피뎀(수면)",
+      "subject": "약리학",
+      "stem": "Newer hypnotic: GABAA α1 소단위 결합·GABA 강화. BDZ와 다른 선택성. 해독 flumazenil 가능.",
+      "mechanism": "α1 선호 → 수면 유도, 항불안·근이완은 BDZ보다 약.",
+      "use": "불면증.",
+      "note": "전향적 기억상실: BDZ·newer 공통, 내시경 처치 응용.",
+      "source": "약물학(2) 중간기출 진정수면",
+      "related": [
+        "플루마제닐",
+        "디아제팜",
+        "라멜테온"
+      ]
+    },
+    {
+      "id": "baek-yak2-16",
+      "name": "덱스메데토미딘",
+      "subject": "약리학",
+      "stem": "선택적 α2 agonist 정맥마취/진정. NE 분비↓. 진통 O, 호흡억제 미미, 뇌압 변화 거의 없음.",
+      "mechanism": "다른 마취제(GABA)와 기전 구분되는 포인트.",
+      "use": "ICU 진정·마취 보조.",
+      "note": "진통 있는 마취: ketamine, dexmedetomidine.",
+      "source": "약물학(2) 최최소한 · 기말기출",
+      "related": [
+        "케타민",
+        "클로니딘",
+        "프로포폴"
+      ]
+    },
+    {
+      "id": "baek-yak2-17",
+      "name": "리도카인·멕실레틴",
+      "subject": "약리학",
+      "stem": "Class IB(Na 차단). ERP 단축. Lidocaine: IV·응급·심독성 낮음. Mexiletine: 경구 IB, 만성신경통에도.",
+      "mechanism": "Na channel block 강도 IC>IA>IB.\nIA는 ERP 연장; IB는 ERP↓.",
+      "use": "심실부정맥(응급 lidocaine). Mexiletine: 경구·diabetic neuropathy 등.",
+      "note": "퀴즈: ERP 짧게 — mexiletine. Flecainide: 사망률↑ 주의.",
+      "source": "약물학(2) 기말기출 #9 부정맥",
+      "related": [
+        "아미오다론",
+        "프로프라놀롤",
+        "베라파밀"
+      ]
+    },
+    {
+      "id": "baek-yak2-18",
+      "name": "테오필린",
+      "subject": "약리학",
+      "stem": "Methylxanthine: PDE 억제(cAMP/cGMP↑)+아데노신 R 차단. CNS 각성·이뇨·위산↑. 심부전에도 언급.",
+      "mechanism": "퀴즈: methylxanthines 기전·효과·고용량 부정맥/발작.",
+      "use": "천식/COPD·(강의) 심부전 관련 methylxanthine.",
+      "note": "Amphetamine/Methylphenidate: ADHD·기면증.",
+      "source": "약물학(2) 중간기출 #1 중추작용",
+      "related": [
+        "카페인",
+        "메틸페니데이트",
+        "암페타민"
       ]
     }
   ]
