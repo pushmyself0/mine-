@@ -1,6 +1,6 @@
 {
-  "source": "약물학(2023·3)+약물치료학(1)+Temp 배치+약리유전체학 (공부 보조용)",
-  "count": 94,
+  "source": "PPT_2025 의약화학 + 약물학/약치 Desktop + Temp + 약리유전체학 (공부 보조용)",
+  "count": 110,
   "ingest_note": "Temp PDF 파일명과 본문이 뒤섞인 경우가 있어, 카드 출처는 본문 제목 기준으로 표기. goodnotes.zip·빈 PDF·손상 PDF는 제외.",
   "terms": [
     {
@@ -426,14 +426,17 @@
       "name": "전구약물",
       "subject": "의약화학",
       "stem": "모약물은 거의 효과 없고, 체내(스스로 또는 효소)에서 활성형으로 바뀐다.",
-      "mechanism": "예: enalapril(ethyl ester) → enalaprilat. clindamycin 긴사슬 에스터(쓴맛↓).\nacyclovir 등도 대사/활성 전환 맥락에서 등장.",
+      "mechanism": "모약물은 거의 효과 없고 체내(스스로/효소)에서 활성형으로 전환.\n예: enalapril→enalaprilat; epinephrine·ampicillin의 ester prodrug(흡수↑ 후 esterase→모약물, dose↓·설사↓ 언급).\n클로피도그렐·PPI 장용 전구약과도 연결.",
       "use": "흡수·맛·안정성·선택적 활성화를 위한 설계 전략. 신약개발·의약화학 핵심 개념.",
-      "note": "캡토프릴은 ACE 효소 표적 설계 사례로도 함께 나옴.",
+      "note": "캡토프릴은 ACE 효소 표적 설계 사례로도 함께 나옴.\nPPT_2025 5장: 대사=xenobiotic→극성 배설형. 방어기전인 동시에 DDI·독성 고려.",
       "source": "의약화학(1) 중간 타이핑",
       "related": [
         "벤조디아제핀",
         "클로피도그렐",
-        "오메프라졸"
+        "오메프라졸",
+        "초회통과효과",
+        "캡토프릴",
+        "로사르탄"
       ]
     },
     {
@@ -1373,6 +1376,243 @@
       "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · Antiviral agents",
       "related": [
         "아시클로버"
+      ]
+    },
+    {
+      "id": "baek-ppt-01",
+      "name": "HTS",
+      "subject": "의약화학",
+      "stem": "고효율검색. 96-well 등으로 hit를 찾고, hit-to-lead로 선도물질을 만든다.",
+      "mechanism": "Hit: HTS에서 원하는 활성(대략 30 μM~1 nM; 일반 약물은 nM급). 잘못된 hit 제거·제한적 구조변형 → lead.\n라이브러리·조합화학·가상검색(표적구조 있을 때)으로 lead discovery.",
+      "use": "신약 발견(drug discovery) 단계의 선도물질 발굴.",
+      "note": "이후 lead optimization(분자변형) → 전임상·IND·임상·NDA.",
+      "source": "PPT_2025 의약화학1 수업PPT(OCR) · 의약화학 타이핑",
+      "related": [
+        "선도물질 최적화",
+        "생동등체",
+        "전구약물"
+      ]
+    },
+    {
+      "id": "baek-ppt-02",
+      "name": "선도물질 최적화",
+      "subject": "의약화학",
+      "stem": "Lead의 유도체를 만들어 약효·독성·PK를 다듬는 molecular modification.",
+      "mechanism": "치환기 변화, 사슬 길이, 고리 확장/교체/융합, 동등체·생동등체, 구조 단순화, 강직화, 입체화학 변경.\nSchueler: 선도와 유사하면 약리화학적 성질·경제성·생산·SAR 정보·동일 시험법 이점.",
+      "use": "효능·선택성·작용시간·투여·안정성·생산가를 더 바람직한 약물로.",
+      "note": "예: cocaine→procaine 단순화, morphine→meperidine/methadone, lovastatin→atorvastatin(카이랄 감소).",
+      "source": "PPT_2025 의약화학1 수업PPT(OCR) · 의약화학 타이핑",
+      "related": [
+        "HTS",
+        "생동등체",
+        "로사르탄"
+      ]
+    },
+    {
+      "id": "baek-ppt-03",
+      "name": "생동등체",
+      "subject": "의약화학",
+      "stem": "생물활성을 유지한 채 특정 작용기를 바꾸는 치환. 동등체보다 ‘원하는 활성 유지’에 초점.",
+      "mechanism": "Isostere: 원자가·물리화학 유사(OH/SH/NH2/CH3, O/S/NH/CH2, H/F 등).\nBioisostere 예: amide↔피롤, 카복실산↔테트라졸. Ester→carbamate로 가수분해 내성↑.",
+      "use": "흡수·대사안정성·선택성 개선 설계.",
+      "note": "ARB에서 카복실→테트라졸로 경구흡수↑ → losartan. PPT 4장 대사내성·입체방패와 함께.",
+      "source": "PPT_2025 의약화학1 수업PPT(OCR) · 의약화학 타이핑",
+      "related": [
+        "로사르탄",
+        "선도물질 최적화",
+        "전구약물"
+      ]
+    },
+    {
+      "id": "baek-ppt-04",
+      "name": "로사르탄",
+      "subject": "의약화학",
+      "stem": "카복실산을 테트라졸(생동등체)로 바꿔 극성을 낮추고 경구흡수·logP를 개선한 ARB 설계 사례.",
+      "mechanism": "카복실(극성↑) → tetrazole/N-acylsulfonamide(약산·HBA 유지, logP↑) → 흡수↑.\n주사용만 가능하던 ARB를 경구화.",
+      "use": "항고혈압 ARB(의약화학 PK 설계 예).",
+      "note": "카복실 극성↓ 다른 방법: 에스터 전구약물(5장).",
+      "source": "PPT_2025 의약화학1 수업PPT(OCR) · 의약화학 타이핑",
+      "related": [
+        "생동등체",
+        "ARB",
+        "전구약물"
+      ]
+    },
+    {
+      "id": "baek-ppt-05",
+      "name": "초회통과효과",
+      "subject": "의약화학",
+      "stem": "경구 흡수 후 문맥→간에서 먼저 대사되어 활성이 깎이는 현상.",
+      "mechanism": "대사 부위: 간·신·위장·폐·혈액·피부. 경구→장관흡수→문맥→간 1차 대사(PPT: 상당 부분이 간으로).\n활성 소실 크면 dose↑·반복투여 또는 주사제로 우회.",
+      "use": "선도 최적화·전구약물 설계·대사체 독성/DDI 이해에 필수.",
+      "note": "승인 시 주요 대사체 안전성 자료 필요(정리).",
+      "source": "PPT_2025 의약화학1 수업PPT(OCR) · 의약화학 타이핑",
+      "related": [
+        "전구약물",
+        "CYP450",
+        "프로프라놀롤"
+      ]
+    },
+    {
+      "id": "baek-ppt-06",
+      "name": "CYP450",
+      "subject": "의약화학",
+      "stem": "1상 산화의 핵심. 간 마이크로좀 hemoprotein. Fe–포르피린에 O2가 들어가 기질에 OH를 붙인다.",
+      "mechanism": "1상 중 가장 흔함. NADPH 등 전자→FeIII→FeII→O2→활성산소형→peroxide→기질 산화.\n물 리간드는 약하게 결합해 O2·아민·이미다졸 등과 치환.",
+      "use": "약물대사·DDI·대사차단기(para-F, 메틸 입체장애) 설계의 배경.",
+      "note": "대사안정성↓ 설계(짧은 작용)나 자가분해 약물(atracurium)과 대비.",
+      "source": "PPT_2025 의약화학1 수업PPT(OCR) · 의약화학 타이핑",
+      "related": [
+        "초회통과효과",
+        "전구약물",
+        "입체방패"
+      ]
+    },
+    {
+      "id": "baek-ppt-07",
+      "name": "입체방패",
+      "subject": "의약화학",
+      "stem": "t-butyl 등으로 효소 접근을 막아 가수분해·대사를 늦춘다. 작용시간 연장 목표.",
+      "mechanism": "Steric shield: peptide 가수분해 차단. Ester→carbamate(전자적으로 더 안정).\nOrtho 치환·입체+전자 안정화. Penicillin→oxacillin/cloxacillin(isoxazole). Procaine(ester)→lidocaine(amide+ortho-Me).",
+      "use": "화학/효소 분해 내성 강화(4.4.2).",
+      "note": "대사차단기: 산화자리에 Me/F. Benzyl-Me→Cl. Catechol COMT→salbutamol처럼 OH 위치 이동.",
+      "source": "PPT_2025 의약화학1 수업PPT(OCR) · 의약화학 타이핑",
+      "related": [
+        "생동등체",
+        "살부타몰",
+        "CYP450"
+      ]
+    },
+    {
+      "id": "baek-ppt-08",
+      "name": "살부타몰",
+      "subject": "의약화학",
+      "stem": "NE catechol의 OH 위치를 바꿔 COMT 대사를 피한 설계 예.",
+      "mechanism": "작용기 위치 변화: norepinephrine catechol → salbutamol(OH 위치 변경)으로 COMT 대사 회피(PPT/타이핑).",
+      "use": "β2 기관지확장(의약화학 대사안정성 사례).",
+      "note": "대사내성 전략 묶음: 입체방패·생동등체·대사차단기·작용기 제거/대체·헤테로고리화.",
+      "source": "PPT_2025 의약화학1 수업PPT(OCR) · 의약화학 타이핑",
+      "related": [
+        "입체방패",
+        "CYP450",
+        "프로프라놀롤"
+      ]
+    },
+    {
+      "id": "baek-ppt-09",
+      "name": "LogP",
+      "subject": "의약화학",
+      "stem": "분배계수 P=Co/Cw. logP↑면 지용성↑ → 막투과·흡수에 결정적(단, 과도하면 축적·대사 이슈).",
+      "mechanism": "이온화는 HH식(pH=pKa+log[A−]/[HA]). EWG→산↑/염기↓(pKa↓). EDG→아민 염기↑.\n극성 차폐(morphine→codeine O-Me), 소수성 알킬/할로겐 추가, 카복실→테트라졸로 logP↑.",
+      "use": "ADME 최적화·흡수 설계의 중심 지표(ClogP 계산도 언급).",
+      "note": "단백결합(알부민)=저장고, 유리형만 약효. 신배설: logP 큰 약은 재흡수↑.",
+      "source": "PPT_2025 의약화학1 수업PPT(OCR) · 의약화학 타이핑",
+      "related": [
+        "로사르탄",
+        "생동등체",
+        "초회통과효과"
+      ]
+    },
+    {
+      "id": "baek-ppt-10",
+      "name": "길항제",
+      "subject": "의약화학",
+      "stem": "결합부위에는 맞지만 수용체를 활성화하지 않아, 내인성 리간드 결합을 막는다.",
+      "mechanism": "Perfect fit: binding site 점유, shape change 없음(PPT 2.2.6).\n부분효능제: 약하게 활성화+길항. 역효능제: 활성/휴지 평형에서 불활성형 쪽으로.",
+      "use": "수용체 표적 약물 설계(2장).",
+      "note": "표적: 단백질(효소·수용체·수송체)·핵산. Induced fit·결합기·결합영역.",
+      "source": "PPT_2025 의약화학1 수업PPT(OCR) · 의약화학 타이핑",
+      "related": [
+        "부분효능제",
+        "역효능제",
+        "HTS"
+      ]
+    },
+    {
+      "id": "baek-ppt-11",
+      "name": "부분효능제",
+      "subject": "의약화학",
+      "stem": "수용체에 붙어 신경전달물질 접근은 막으면서, 약한 신호만 낸다.",
+      "mechanism": "Partial agonist: 길항+약한 활성화(PPT 2.2.7).",
+      "use": "수용체 약물 분류·설계.",
+      "note": "효능제(활성형 안정화)·길항제(평형 무영향)·역효능제와 비교.",
+      "source": "PPT_2025 의약화학1 수업PPT(OCR) · 의약화학 타이핑",
+      "related": [
+        "길항제",
+        "역효능제"
+      ]
+    },
+    {
+      "id": "baek-ppt-12",
+      "name": "역효능제",
+      "subject": "의약화학",
+      "stem": "수용체 활성/불활성 평형에서 불활성형을 안정화해 기저 활성을 낮춘다.",
+      "mechanism": "휴지 상태에서도 일부 수용체는 활성형. 효능제는 활성형 결합·평형 이동. 길항제는 양쪽에 동등 결합해 평형 유지. 역효능제는 불활성 쪽으로(PPT 설명).",
+      "use": "수용체 약리 개념(2.2.8).",
+      "note": "벤조디아제핀 계열 논의와 연결해 복습 가능.",
+      "source": "PPT_2025 의약화학1 수업PPT(OCR) · 의약화학 타이핑",
+      "related": [
+        "길항제",
+        "부분효능제",
+        "벤조디아제핀"
+      ]
+    },
+    {
+      "id": "baek-ppt-13",
+      "name": "메토트렉세이트",
+      "subject": "의약화학",
+      "stem": "엽산의 대사길항제. DHFR을 강하게 막아 THF 경로·퓨린/피리미딘 합성을 끊는다.",
+      "mechanism": "Folic acid 유사: pteridine 4-OH→NH2, N10 메틸화. DHFR 가역 저해(PPT 효소 저해제).",
+      "use": "항암·항엽산(의약화학 효소 표적 예). 약리학 SMX-TMP 엽산축과도 연결.",
+      "note": "경쟁적 저해는 기질과 구조 유사·생동등체 SAR. 전이상태 유사체도 같은 장.",
+      "source": "PPT_2025 의약화학1 수업PPT(OCR) · 의약화학 타이핑",
+      "related": [
+        "설파메톡사졸-트리메토프림",
+        "6-메르캅토퓨린",
+        "생동등체"
+      ]
+    },
+    {
+      "id": "baek-ppt-14",
+      "name": "캡토프릴",
+      "subject": "의약화학",
+      "stem": "효소(ACE) 표적 설계의 고전. 이후 enalaprilat으로 소수성 상호작용을 키우는 최적화 예가 나온다.",
+      "mechanism": "효소 작용 조절 약물 사례(ACEi). Captopril→enalaprilat: 효소 소수성 부위와 추가 상호작용(그림 3-32).\nEnalapril은 ethyl ester 전구약→enalaprilat.",
+      "use": "고혈압·심부전 ACE 억제(치료학 카드와 교차).",
+      "note": "이미 ‘ACE 억제제’ 임상 카드 있음. 여기는 분자설계 관점.",
+      "source": "PPT_2025 의약화학1 수업PPT(OCR) · 의약화학 타이핑",
+      "related": [
+        "ACE 억제제",
+        "전구약물",
+        "선도물질 최적화"
+      ]
+    },
+    {
+      "id": "baek-ppt-15",
+      "name": "아세트아미노펜",
+      "subject": "의약화학",
+      "stem": "Acetanilide 대사체를 분리해 진통작용을 확인한 무작위/대사체 검색 사례.",
+      "mechanism": "Random screening·대사체 연구: acetanilide → acetaminophen(진통).",
+      "use": "진통·해열(발견사 맥락).",
+      "note": "Serendipity: chlorthiazide, benzodiazepine. 천연물: morphine, quinine 등.",
+      "source": "PPT_2025 의약화학1 수업PPT(OCR) · 의약화학 타이핑",
+      "related": [
+        "HTS",
+        "전구약물"
+      ]
+    },
+    {
+      "id": "baek-ppt-16",
+      "name": "아트라쿠륨",
+      "subject": "의약화학",
+      "stem": "혈액 pH에서 스스로 분해되게 만든 자가분해 약물. 간·신과 무관하게 농도를 조절한다.",
+      "mechanism": "산성에서는 안정, 혈액 pH 염기성에서 분해(PPT 4.4.3.2). 지속 IV로 혈중농도 조절.",
+      "use": "수술 중 근이완(자가분해 PK 설계 예).",
+      "note": "대사안정성↓ 전략(짧은 작용)과 짝.",
+      "source": "PPT_2025 의약화학1 수업PPT(OCR) · 의약화학 타이핑",
+      "related": [
+        "입체방패",
+        "초회통과효과"
       ]
     }
   ]
