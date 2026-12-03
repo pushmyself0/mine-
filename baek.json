@@ -1,6 +1,6 @@
 {
   "source": "병태생리학(1) + 천연물화학 + 의약화학(3) + 생약학(2) + 면역학 + 예방약학(2) + 4-2 RO + 병태3 + 이응석 + PPT/약치 + Temp + 약리유전체학 (공부 보조용)",
-  "count": 316,
+  "count": 370,
   "ingest_note": "Temp PDF 파일명과 본문이 뒤섞인 경우가 있어, 카드 출처는 본문 제목 기준으로 표기. goodnotes.zip·빈 PDF·손상 PDF는 제외.",
   "terms": [
     {
@@ -4693,6 +4693,777 @@
         "카페인",
         "메틸페니데이트",
         "암페타민"
+      ]
+    },
+    {
+      "id": "baek-gi2-01",
+      "name": "사중극자(Quadrupole)",
+      "subject": "약품기기분석",
+      "stem": "진동수(RF)로 m/z 분리하는 mass filter. Unit resolution·저분해능, 질량범위·정확도 제한. Scan=정성, single mass transmission=정량에 유리.",
+      "mechanism": "4극 RF/DC로 특정 m/z만 통과.\nUnit resolution(정수 단위).",
+      "use": "GC-MS/LC-MS 정성·정량. Triple quadrupole의 기본 단.",
+      "note": "TOF·FT 대비 분해능·정확도 낮음.",
+      "source": "약품기기분석(2) 짱짱걸 정리 · Fin 기출체크 도선생",
+      "related": [
+        "TOF",
+        "삼중사중극자(MRM)",
+        "이온트랩"
+      ]
+    },
+    {
+      "id": "baek-gi2-02",
+      "name": "TOF",
+      "subject": "약품기기분석",
+      "stem": "모든 이온 동시 출발, 가벼운 이온이 빠름. 비행시간·거리로 m/z. 고분해능·정확질량, 질량범위 제한 거의 없음. Reflectron으로 비행거리↑.",
+      "mechanism": "동일 KE에서 v∝1/√m → TOF로 분리.\nMALDI 질량측정에 자주 조합.",
+      "use": "정확한 분자량·고분해능 MS.",
+      "note": "Quad: 진동수 분리 / TOF: 시간·거리.",
+      "source": "약품기기분석(2) 짱짱걸 · Fin 기출체크",
+      "related": [
+        "MALDI",
+        "사중극자(Quadrupole)",
+        "FT-MS"
+      ]
+    },
+    {
+      "id": "baek-gi2-03",
+      "name": "FT-MS",
+      "subject": "약품기기분석",
+      "stem": "진동수(각진동수)로 이온 분리. 분해능·질량정확도 최고군.",
+      "mechanism": "Fourier transform of ion cyclotron/orbitrap-type frequency signal(강의: 각진동수 사용).",
+      "use": "고정밀 분자식·구조 확인.",
+      "note": "Ion trap: Quad와 유사 원리·구조 다름, 중등 정확도.",
+      "source": "약품기기분석(2) 짱짱걸 Mass analyzer",
+      "related": [
+        "TOF",
+        "이온트랩",
+        "사중극자(Quadrupole)"
+      ]
+    },
+    {
+      "id": "baek-gi2-04",
+      "name": "EI 분자이온 판정",
+      "subject": "약품기기분석",
+      "stem": "EI에서 M+·는 홀수전자. 최고질량 근처 확인, Cl(3:1)/Br(1:1) 동위원소, adduct 보정, nitrogen rule(N 홀수→MW 홀수).",
+      "mechanism": "라디칼 이온화 → OE+.\n중성 조각과의 상관으로 검증.",
+      "use": "분자량·분자식 추정 서술 기출.",
+      "note": "Average/monoisotopic/nominal mass 구분도 함께 출제.",
+      "source": "약품기기분석(2) 짱짱걸 determination of MW",
+      "related": [
+        "질소법칙",
+        "Cl·Br 동위원소피크"
+      ]
+    },
+    {
+      "id": "baek-gi2-05",
+      "name": "삼중사중극자(MRM)",
+      "subject": "약품기기분석",
+      "stem": "Q1 SIM→Q2 충돌→Q3 SIM. 이중 선택으로 간섭↓·감도↑. 미량·생체시료 정량에 유리. MRM=여러 SRM 동시.",
+      "mechanism": "Product: Q1 SIM / Q3 SCAN.\nPrecursor: Q1 SCAN / Q3 SIM.\nNeutral loss: Q1·Q3 SCAN(질량차).\nSRM/MRM: Q1·Q3 모두 SIM.",
+      "use": "바이오분석·도핑·TDM 정량.",
+      "note": "앞 3모드는 정성/반정량, SRM·MRM은 정량 적합.",
+      "source": "약품기기분석(2) 짱짱걸 Triple quadrupole modes",
+      "related": [
+        "사중극자(Quadrupole)",
+        "시료전처리(PPT·LLE·SPE)",
+        "생체시료분석"
+      ]
+    },
+    {
+      "id": "baek-gi2-06",
+      "name": "MALDI",
+      "subject": "약품기기분석",
+      "stem": "Softest ionization. 다전하보다 MH+ 위주. 고분자 정확 MW에 ESI보다 MALDI 선호(강의 포인트).",
+      "mechanism": "매트릭스+레이저 → 탈착·이온화.\nTOF와 자주 결합.",
+      "use": "단백질·고분자 질량.",
+      "note": "Fin 기출: softest / 고분자 MW.",
+      "source": "약품기기분석(2) Fin 기출체크_도선생",
+      "related": [
+        "TOF",
+        "ESI"
+      ]
+    },
+    {
+      "id": "baek-gi2-07",
+      "name": "시료전처리(PPT·LLE·SPE)",
+      "subject": "약품기기분석",
+      "stem": "PPT: 빠르고 간단하나 선택성·희석 불리. LLE: 선택적·유기용매 안전/환경 이슈(산=낮은pH, 염기=높은pH에서 유기층↑). SPE: wash/elution, 병렬·비용↑.",
+      "mechanism": "목적성분과 매트릭스 분리 후 LC-MS 등.",
+      "use": "혈장 등 생체시료 전처리.",
+      "note": "Dilute-and-shoot: 간단·도핑/법과학, 고농도일 때만. UF: 반투과막.",
+      "source": "약품기기분석(2) 짱짱걸 sample preparation",
+      "related": [
+        "삼중사중극자(MRM)",
+        "생체시료분석"
+      ]
+    },
+    {
+      "id": "baek-gi2-08",
+      "name": "생체시료분석",
+      "subject": "약품기기분석",
+      "stem": "제약: PK/TK. 병원: TDM(치료역 좁은 약). 법독성: 미지 스크리닝→확증(≥2법). 도핑: 인가랩·이중시료.",
+      "mechanism": "identification vs quantification.\nHair: keratin·melanin, 잔존↑·후향적(~수개월), 분절로 시점.",
+      "use": "혈중농도·독성·도핑·범죄 감정.",
+      "note": "Plasma(항응고·fibrinogen O) vs Serum(응고 후·fibrinogen X). DBS: 운송·보관 용이.",
+      "source": "약품기기분석(2) 짱짱걸 bioanalysis",
+      "related": [
+        "시료전처리(PPT·LLE·SPE)",
+        "삼중사중극자(MRM)"
+      ]
+    },
+    {
+      "id": "baek-gi2-09",
+      "name": "GC 주입법(Split·Splitless·On-column)",
+      "subject": "약품기기분석",
+      "stem": "Split: 고온·대부분 폐기·고분해능·미량정량 불리. Splitless: 더 낮은 온도·대부분 유입·미량. On-column: 최저온·열불안정·비점차 큰 혼합물.",
+      "mechanism": "open tubular 컬럼에 시료 도입량·기화 조건 조절.",
+      "use": "휘발성 분리분석.",
+      "note": "내부표준: 돌발신호 점검(예: 혈중알코올).",
+      "source": "약품기기분석(2) 중간고사정리 · GC 기출쳌",
+      "related": [
+        "GC 검출기(FID·TCD·ECD)",
+        "모세관컬럼"
+      ]
+    },
+    {
+      "id": "baek-gi2-10",
+      "name": "GC 검출기(FID·TCD·ECD)",
+      "subject": "약품기기분석",
+      "stem": "FID: 가장 널리, C 라디칼·파괴적, N2 운반시 민감↑, 탄소수↑신호↑. TCD: 비파괴·회수가능·감도↓(He). ECD: 할로겐·NO2 등 전자포획·농약.",
+      "mechanism": "FID 불꽃이온 / TCD 열전도도 변화 / ECD 전자포획.",
+      "use": "일반유기(FID), 범용·회수(TCD), 농약·할로겐(ECD). NPD: N/P.",
+      "note": "MS 검출: 가장 민감, SIM/SRM.",
+      "source": "약품기기분석(2) 중간고사정리 Detector",
+      "related": [
+        "GC 주입법(Split·Splitless·On-column)",
+        "삼중사중극자(MRM)"
+      ]
+    },
+    {
+      "id": "baek-gi2-11",
+      "name": "HPLC 역상·가드컬럼",
+      "subject": "약품기기분석",
+      "stem": "대부분 화합물은 비휘발→LC. 역상: 비극성 고정상, 약한 극성 용매일수록 용출↑(가장 일반). Guard/precolumn이 main 보호. Isocratic vs gradient.",
+      "mechanism": "LC는 packed·고압. 분리는 이동상-시료 상호작용(온도는 일정 유지). 소립자=효율↑·압력↑.",
+      "use": "의약품 분리·정제·정량.",
+      "note": "순상: 극성 고정상. Pore: 소분자 80–120Å, 단백 ~300Å.",
+      "source": "약품기기분석(2) 중간고사정리 HPLC",
+      "related": [
+        "시료전처리(PPT·LLE·SPE)",
+        "GC 주입법(Split·Splitless·On-column)"
+      ]
+    },
+    {
+      "id": "baek-gi2-12",
+      "name": "NMR 공명(Larmor)",
+      "subject": "약품기기분석",
+      "stem": "홀수 질량/원자번호 핵만 스핀. 외부 Bo에서 세차(Larmor ν∝Bo). 동일 진동수 RF 흡수→스핀전이=공명. 낮은 스핀상태 과잉이 신호원.",
+      "mechanism": "m=+1/2(낮은E)↔−1/2. 포화되면 알짜신호↓.",
+      "use": "분자구조(1H/13C).",
+      "note": "12C·16O는 스핀 없음. 13C는 가능.",
+      "source": "약품기기분석(2) Mid NMR1 오영림",
+      "related": [
+        "화학적이동(δ)",
+        "IR 작용기영역"
+      ]
+    },
+    {
+      "id": "baek-gi2-13",
+      "name": "화학적이동(δ)",
+      "subject": "약품기기분석",
+      "stem": "화학환경에 따라 공명위치가 기준(TMS 등)에서 이동. 차폐↓(전자끌림·전기음성↑)→downfield.",
+      "mechanism": "전자밀도·이방성·수소결합 등이 δ 결정(강의: chemical environment).",
+      "use": "작용기·이웃 환경 해석.",
+      "note": "적분·다중도(J)와 함께 구조결정.",
+      "source": "약품기기분석(2) Mid NMR1 오영림",
+      "related": [
+        "NMR 공명(Larmor)",
+        "IR 작용기영역"
+      ]
+    },
+    {
+      "id": "baek-gi2-14",
+      "name": "IR 작용기영역",
+      "subject": "약품기기분석",
+      "stem": "분자진동 진동수=IR. 작용기영역 vs fingerprint. 쌍극자 변화 있을 때만 흡수. k↑·μ↓→ν↑. 정량은 어렵고 작용기 확인 위주.",
+      "mechanism": "신축/변각. 결합차수·s성·공명 여부 영향.",
+      "use": "작용기 확인, 스펙트럼으로 구조 객관식.",
+      "note": "한계: 전체 구조·정량 약함.",
+      "source": "약품기기분석(2) 적외선 스펙트럼 기출쳌",
+      "related": [
+        "화학적이동(δ)",
+        "EI 분자이온 판정"
+      ]
+    },
+    {
+      "id": "baek-gi2-15",
+      "name": "운반기체·van Deemter",
+      "subject": "약품기기분석",
+      "stem": "He/H2/N2 carrier 고순도 필요. N2: 유속-HETP 변화 큼(불리). H2: 변화 작아 유리하나 반응성·비용→실무 He 多用. 유속↑ 대체로 시간유리.",
+      "mechanism": "van Deemter mass transfer(Cu) 등과 확산. 고정상-이동상 혼합 빠를수록.",
+      "use": "GC 조건 최적화.",
+      "note": "불순물→가짜피크·baseline↑.",
+      "source": "약품기기분석(2) 중간고사정리 Carrier Gas",
+      "related": [
+        "GC 주입법(Split·Splitless·On-column)",
+        "모세관컬럼"
+      ]
+    },
+    {
+      "id": "baek-gi2-16",
+      "name": "모세관컬럼",
+      "subject": "약품기기분석",
+      "stem": "GC 주류: 충진 거의 없음→다통로↓·피크 좁음·고분해능·짧은 시간·감도↑, 시료용량↓. Packed: 용량↑·분해능↓(대략 분리).",
+      "mechanism": "Van Deemter 곡선이 아래로→분해능↑.",
+      "use": "고분해능 GC.",
+      "note": "LC는 packed가 기본(액체 확산 느림).",
+      "source": "약품기기분석(2) 중간고사정리 GC Column",
+      "related": [
+        "운반기체·van Deemter",
+        "HPLC 역상·가드컬럼"
+      ]
+    },
+    {
+      "id": "baek-gi2-17",
+      "name": "이온트랩",
+      "subject": "약품기기분석",
+      "stem": "진동수로 이온 가둠·선별(원리 Quad 유사, 구조 다름). Unit~고분해능, 중간 정확도, 질량범위 제한.",
+      "mechanism": "전극 조건 바꿔 특정 이온 방출/분석. Tandem-in-time 가능.",
+      "use": "MS/MS, 그림 보고 analyzer 단답.",
+      "note": "Hybrid: 여러 analyzer 조합.",
+      "source": "약품기기분석(2) 짱짱걸 · Fin 기출",
+      "related": [
+        "사중극자(Quadrupole)",
+        "TOF",
+        "FT-MS"
+      ]
+    },
+    {
+      "id": "baek-gi2-18",
+      "name": "질소법칙",
+      "subject": "약품기기분석",
+      "stem": "분자이온에 N이 짝수면 MW 짝수, 홀수면 MW 홀수(EI 분자이온 판정에 활용).",
+      "mechanism": "홀수전자 분자이온 + N 개수 parity.",
+      "use": "EI에서 M+ 후보 검증.",
+      "note": "Cl/Br isotope pattern과 함께 서술.",
+      "source": "약품기기분석(2) 짱짱걸 EI rules",
+      "related": [
+        "EI 분자이온 판정"
+      ]
+    },
+    {
+      "id": "baek-mc2-01",
+      "name": "도네페질",
+      "subject": "의약화학",
+      "stem": "선택적·가역적 중추 AChE i(아리셉트). 2세대: 말초부작용↓·작용시간·BBB. Arecoline과 구분.",
+      "mechanism": "뇌의 AChE 선택 → Ach↑. 비선택 1세대(tacrine) 대비 부작용↓.",
+      "use": "알츠하이머.",
+      "note": "Tacrine: 비선택·간독성·짧은 t½. 구조암기 기출.",
+      "source": "의약화학(2) 구조모음·기말범위정리 Ch.11",
+      "related": [
+        "타크린",
+        "피소스티그민",
+        "메만틴"
+      ]
+    },
+    {
+      "id": "baek-mc2-02",
+      "name": "아만타딘(의화)",
+      "subject": "의약화학",
+      "stem": "Cage-like·지용성↑로 BBB 용이. DA 유리·L-DOPA 보조. 항바이러스 이력.",
+      "mechanism": "신경내 저장 DA 유리 증가(강의). PD 보조.",
+      "use": "파킨슨 보조, (역사) 항바이러스.",
+      "note": "구조모음 “기타 Amantadine”.",
+      "source": "의약화학(2) 기말범위정리·구조모음",
+      "related": [
+        "레보도파·카르비도파",
+        "셀레길린",
+        "로피니롤"
+      ]
+    },
+    {
+      "id": "baek-mc2-03",
+      "name": "로피니롤",
+      "subject": "의약화학",
+      "stem": "Non-ergoline D2/D3 효능제. PD + RLS(용도변경 예). Ergoline(bromo/pergolide)과 환각·LSD유사 부작용 대비.",
+      "mechanism": "시냅스후 DA R 직접 자극.",
+      "use": "파킨슨, 하지불안증후군.",
+      "note": "Apomorphine: 주사 D2. Bromocriptine: ergoline 4환.",
+      "source": "의약화학(2) 기말범위정리·SWAN·구조모음",
+      "related": [
+        "브로모크립틴",
+        "아포모르핀",
+        "아만타딘(의화)"
+      ]
+    },
+    {
+      "id": "baek-mc2-04",
+      "name": "비페리덴",
+      "subject": "의약화학",
+      "stem": "항콜린(M1) PD 보조. Amino alcohol. 구갈·시야흐림·변비·뇨저류·빈맥.",
+      "mechanism": "Ach>DA 불균형 초기·보조. 단독 X.",
+      "use": "항파킨슨 보조, (강의) 마약성진통 내성 발한 등.",
+      "note": "구조모음 항콜린제 목록과 함께.",
+      "source": "의약화학(2) 기말범위정리·구조모음",
+      "related": [
+        "아트로핀",
+        "벤즈트로핀",
+        "레보도파·카르비도파"
+      ]
+    },
+    {
+      "id": "baek-mc2-05",
+      "name": "바클로펜",
+      "subject": "의약화학",
+      "stem": "GABA(B) 유사·척수반사 억제. 경직에 diazepam보다 효과적·졸음 약. Racemate.",
+      "mechanism": "GABA 수용체·항경련·근이완.",
+      "use": "척수질환 경직.",
+      "note": "Dantrolene: 말초 hydantoin, MH·뇌성마비 등. Carisoprodol: meprobamate 대사체.",
+      "source": "의약화학(2) 기말범위정리 진경제",
+      "related": [
+        "디아제팜",
+        "단트롤렌",
+        "카리소프로돌"
+      ]
+    },
+    {
+      "id": "baek-mc2-06",
+      "name": "몬테루카스트",
+      "subject": "의약화학",
+      "stem": "CysLT1 길항 → 천식/COPD 계열. β2·항무스카린·theophylline·스테로이드·PDE4와 병행 암기.",
+      "mechanism": "류코트리엔 수용체 차단.",
+      "use": "천식 등.",
+      "note": "구조모음 Ch.17.",
+      "source": "의약화학(2) 구조모음 천식COPD",
+      "related": [
+        "알부테롤",
+        "이프라트로피움",
+        "로플루밀라스트"
+      ]
+    },
+    {
+      "id": "baek-mc2-07",
+      "name": "로플루밀라스트",
+      "subject": "의약화학",
+      "stem": "PDE4 저해제(Daxas). 천식·COPD·항염증. Cilomilast(Ariflo) 동계열.",
+      "mechanism": "cAMP↑ in inflammatory cells.",
+      "use": "COPD 등.",
+      "note": "PDE3: cilostazol·milrinone / PDE5: sildenafil 계(기존 카드).",
+      "source": "의약화학(2) 구조모음 PDE·천식",
+      "related": [
+        "몬테루카스트",
+        "실로스타졸",
+        "PDE5 억제제"
+      ]
+    },
+    {
+      "id": "baek-mc2-08",
+      "name": "프로카인",
+      "subject": "의약화학",
+      "stem": "4-아미노벤조산 ester형 국소마취(~caine). Anilide형 lidocaine과 대사·알레르기 프로파일 대비.",
+      "mechanism": "Na 채널 차단(국소). Ester→혈장 esterase.",
+      "use": "국소마취.",
+      "note": "구조모음: Procaine·Benoxinate vs Lidocaine·Bupivacaine.",
+      "source": "의약화학(2) 구조모음 국소마취",
+      "related": [
+        "리도카인·멕실레틴",
+        "부피바카인"
+      ]
+    },
+    {
+      "id": "baek-mc2-09",
+      "name": "에날라프릴",
+      "subject": "의약화학",
+      "stem": "-COOR형 ACEI(~pril). Captopril(-SH)과 구분. 활성형으로 전환되는 프로드럭 계열 암기.",
+      "mechanism": "ACE 억제 → AngII↓.",
+      "use": "고혈압·심부전 등.",
+      "note": "ARB: ~sartan(로사르탄 기존). 인산기 ACEI도 분류에 있음.",
+      "source": "의약화학(2) 구조모음 ACE·ARB",
+      "related": [
+        "캡토프릴",
+        "로사르탄",
+        "전구약물"
+      ]
+    },
+    {
+      "id": "baek-mc2-10",
+      "name": "니페디핀",
+      "subject": "의약화학",
+      "stem": "1,4-DHP Ca차단. Verapamil/Diltiazem(arylalkylamine·BTZ, class4)과 구조·적응 구분. 협심증·고혈압.",
+      "mechanism": "L-type Ca 채널 차단 → 혈관이완.",
+      "use": "고혈압·협심증 등.",
+      "note": "Amlodipine·Nimodipine 동계. Nitrate: NG, ISDN.",
+      "source": "의약화학(2) 구조모음 Ca차단·협심증",
+      "related": [
+        "암로디핀",
+        "베라파밀",
+        "니트로글리세린"
+      ]
+    },
+    {
+      "id": "baek-mc2-11",
+      "name": "밀리논",
+      "subject": "의약화학",
+      "stem": "PDE3 저해제 강심. β1(dobutamine)·강심배당체와 함께 Ch.18 분류.",
+      "mechanism": "cAMP↑ → 수축력·혈관이완.",
+      "use": "급성 심부전 등.",
+      "note": "Cilostazol도 PDE3(항혈소판 쪽).",
+      "source": "의약화학(2) 구조모음 강심·PDE",
+      "related": [
+        "도부타민",
+        "강심배당체",
+        "실로스타졸"
+      ]
+    },
+    {
+      "id": "baek-mc2-12",
+      "name": "셀레길린(의화)",
+      "subject": "의약화학",
+      "stem": "선택적 비가역 MAO-B, 공유결합. L-DOPA 병용. MPTP→MPP+ 전환 차단 가능. 패치로 우울 적응 언급.",
+      "mechanism": "MAO-B 억제 → DA 분해↓.",
+      "use": "파킨슨, (패치) 우울.",
+      "note": "Rasagiline 동계. COMT: tolcapone/entacapone(간독 tol).",
+      "source": "의약화학(2) 기말범위정리 PD",
+      "related": [
+        "아만타딘(의화)",
+        "엔타카폰·톨카폰",
+        "로피니롤"
+      ]
+    },
+    {
+      "id": "baek-mc2-13",
+      "name": "타크린",
+      "subject": "의약화학",
+      "stem": "1세대 비선택 AChE i. 중추·말초, 짧은 작용·비선형 PK·간독성으로 현재 제한.",
+      "mechanism": "경쟁적 가역 AChE 억제.",
+      "use": "(역사) AD.",
+      "note": "Donepezil과 대비 기출.",
+      "source": "의약화학(2) 기말범위정리 AD",
+      "related": [
+        "도네페질",
+        "피소스티그민"
+      ]
+    },
+    {
+      "id": "baek-mc2-14",
+      "name": "카리소프로돌",
+      "subject": "의약화학",
+      "stem": "Meprobamate 대사체. 근이완·급성 골격근 질환. 졸음.",
+      "mechanism": "중추성 근이완(강의 분류).",
+      "use": "급성 근골격 경직·통증.",
+      "note": "Chlorphenesin·Cyclobenzaprine과 진경제 목록.",
+      "source": "의약화학(2) 기말범위정리·구조모음",
+      "related": [
+        "바클로펜",
+        "디아제팜"
+      ]
+    },
+    {
+      "id": "baek-mc2-15",
+      "name": "페니레프린(의화)",
+      "subject": "의약화학",
+      "stem": "Phenylethylamine형 α1 직접효능. 비충혈제거·산동. Imidazoline형(oxymetazoline 등)과 분류.",
+      "mechanism": "α1 → 혈관수축.",
+      "use": "비충혈, 저혈압 등.",
+      "note": "β2 ~terol / α2 clonidine·methyldopa / 복합 ephedrine.",
+      "source": "의약화학(2) 구조모음 교감효능",
+      "related": [
+        "클로니딘",
+        "알부테롤",
+        "에페드린"
+      ]
+    },
+    {
+      "id": "baek-mc2-16",
+      "name": "프로카인아마이드",
+      "subject": "의약화학",
+      "stem": "Class IA Na차단. ERP 연장. Lupus-like 부작용 기출 연결.",
+      "mechanism": "Na 채널 억제 IA.",
+      "use": "부정맥.",
+      "note": "IB: lidocaine·phenytoin / III: amiodarone·sotalol / IV: verapamil·diltiazem.",
+      "source": "의약화학(2) 구조모음 부정맥",
+      "related": [
+        "리도카인·멕실레틴",
+        "아미오다론",
+        "퀴니딘"
+      ]
+    },
+    {
+      "id": "baek-mc2-17",
+      "name": "테라조신",
+      "subject": "의약화학",
+      "stem": "선택적 α1 길항(~zosin). Alfuzosin 등과 전립선·고혈압 계열 구조암기.",
+      "mechanism": "α1 차단 → 평활근 이완.",
+      "use": "고혈압·BPH 등.",
+      "note": "β차단 ~lol, carvedilol은 α1+β.",
+      "source": "의약화학(2) 구조모음 교감길항",
+      "related": [
+        "프라조신",
+        "프로프라놀롤",
+        "알푸조신"
+      ]
+    },
+    {
+      "id": "baek-mc2-18",
+      "name": "MPTP 신경독",
+      "subject": "의약화학",
+      "stem": "Protoxin. MAO-B로 MPP+ → 흑질 DA 신경독. Selegiline 전처치 시 전환↓. DA 차단약도 PD 증상 유발(reserpine, HAL 등).",
+      "mechanism": "MPP+ 미토콘드리아 독(강의: 신경세포괴사).",
+      "use": "PD 병태·약물 기전 이해.",
+      "note": "Ach>DA면 초기 항콜린.",
+      "source": "의약화학(2) 기말범위정리 11.2",
+      "related": [
+        "셀레길린(의화)",
+        "레보도파·카르비도파",
+        "할로페리돌"
+      ]
+    },
+    {
+      "id": "baek-sy1-01",
+      "name": "피리딘 친전자성치환",
+      "subject": "의약품합성학",
+      "stem": "피리딘 E+ 치환은 전자부족으로 가혹조건·주로 3번(meta). 예: HNO3/H2SO4 고온 nitration, Br2/oleum.",
+      "mechanism": "N이 고리 비활성화·2,4 상대적 불리 → 3-치환 우세.",
+      "use": "니트로·할로 피리딘 중간체.",
+      "note": "벤젠 대비 조건 훨씬 가혹(기출).",
+      "source": "의약품합성학(1) 기말_답 혁동",
+      "related": [
+        "피리딘 N-옥사이드",
+        "치치바빈반응"
+      ]
+    },
+    {
+      "id": "baek-sy1-02",
+      "name": "피리딘 N-옥사이드",
+      "subject": "의약품합성학",
+      "stem": "mCPBA 등으로 N-oxidation. 공명으로 2,4에 E+/Nu 반응성 변화. 후처리로 탈산소·치환(PCl3, NaOMe 등).",
+      "mechanism": "N+-O− 공명 → 2/4 위치 활성화 패턴(강의 point: Nu vs E+ 조건).",
+      "use": "위치선택적 치환 경로.",
+      "note": "기말 “봐야하는 point”: 구조·공명·반응조건.",
+      "source": "의약품합성학(1) 기말_답 Pyridine N-oxide",
+      "related": [
+        "피리딘 친전자성치환",
+        "mCPBA"
+      ]
+    },
+    {
+      "id": "baek-sy1-03",
+      "name": "치치바빈반응",
+      "subject": "의약품합성학",
+      "stem": "피리딘+NaNH2(heat) → 2-아미노피리딘(친핵성 치환/첨가-제거 경로).",
+      "mechanism": "강친핵 NH2−가 2(또는 4) 공격.",
+      "use": "2-아미노피리딘 합성.",
+      "note": "PhLi 등 유기리튬도 2-치환 경로.",
+      "source": "의약품합성학(1) 기말_답 NaNH2",
+      "related": [
+        "피리딘 친핵성치환(SNAr)",
+        "할로겐-금속교환"
+      ]
+    },
+    {
+      "id": "baek-sy1-04",
+      "name": "피리딘 친핵성치환(SNAr)",
+      "subject": "의약품합성학",
+      "stem": "2/4-할로피리딘에 Nu 치환. LG 속도 F>Cl>Br>I. 첨가가 아니라 치환으로 기출 단답.",
+      "mechanism": "Meisenheimer-like → LG 이탈.",
+      "use": "알콕시·아미노 피리딘.",
+      "note": "2-hydroxy ↔ pyridone 토토머 중요.",
+      "source": "의약품합성학(1) 기말_답 Nu 속도·치환",
+      "related": [
+        "피리돈 토토머",
+        "치치바빈반응"
+      ]
+    },
+    {
+      "id": "baek-sy1-05",
+      "name": "피리돈 토토머",
+      "subject": "의약품합성학",
+      "stem": "2-hydroxypyridine ↔ 2-pyridone 평형. 반응·수소결합·방향성 이해에 필수.",
+      "mechanism": "Lactam-lactim형 토토머.",
+      "use": "합성·반응성 예측.",
+      "note": "3-hydroxy는 다른 패턴(Mannich 등).",
+      "source": "의약품합성학(1) 기말_답 hydroxypyridine",
+      "related": [
+        "피리딘 친핵성치환(SNAr)",
+        "만니히반응(3-히드록시피리딘)"
+      ]
+    },
+    {
+      "id": "baek-sy1-06",
+      "name": "만니히반응(3-히드록시피리딘)",
+      "subject": "의약품합성학",
+      "stem": "3-hydroxypyridine에서 CH2O/Me2NH 등 Mannich → ortho/para(2,4,6) 아미노메틸화. 약산 조건 강조.",
+      "mechanism": "페놀성 활성화 + iminium.",
+      "use": "아미노메틸 피리딘 중간체.",
+      "note": "강산은 아민 단계 문제.",
+      "source": "의약품합성학(1) 기말_답 3-hydroxypyridine",
+      "related": [
+        "피리돈 토토머"
+      ]
+    },
+    {
+      "id": "baek-sy1-07",
+      "name": "노르만시약(1,4-첨가)",
+      "subject": "의약품합성학",
+      "stem": "RMgX+CuI → 유기구리(Normant). 엔온 등에 1,4-첨가. 순수 Grignard는 1,2 경향.",
+      "mechanism": "Organocuprate soft Nu → conjugate addition.",
+      "use": "엔온 선택적 알킬화.",
+      "note": "TBS 등 큰 실릴은 steric으로 1,4 유도(기출).",
+      "source": "의약품합성학(1) 기말_답 Normant·TBS",
+      "related": [
+        "Weinreb 아마이드",
+        "그리냐르"
+      ]
+    },
+    {
+      "id": "baek-sy1-08",
+      "name": "Weinreb 아마이드",
+      "subject": "의약품합성학",
+      "stem": "ArCONMe(OMe) 등에 RLi/RMgX → 케톤에서 정지(과첨가 억제).",
+      "mechanism": "킬레이트 안정 tetrahedral intermediate.",
+      "use": "산유도체→케톤 조절 합성.",
+      "note": "기말 시약열에 HCON(Me)OMe·ArCONMe(OMe) 등장.",
+      "source": "의약품합성학(1) 기말_답",
+      "related": [
+        "할로겐-금속교환",
+        "노르만시약(1,4-첨가)"
+      ]
+    },
+    {
+      "id": "baek-sy1-09",
+      "name": "할로겐-금속교환",
+      "subject": "의약품합성학",
+      "stem": "n-BuLi 저온에서 Ar–X → Ar–Li 후 친전자체(MeI, Me3SnCl, B(OiPr)3, 알데하이드 등) quench.",
+      "mechanism": "Halogen–lithium exchange (I/Br 유리). β-자리 선호 언급(강의).",
+      "use": "위치선택적 관능화.",
+      "note": "Directed metalation(LDA)과 병용.",
+      "source": "의약품합성학(1) 기말_답 n-BuLi",
+      "related": [
+        "Weinreb 아마이드",
+        "스즈키용 보론산"
+      ]
+    },
+    {
+      "id": "baek-sy1-10",
+      "name": "Pd커플링 할로순위",
+      "subject": "의약품합성학",
+      "stem": "Ar–X 산화첨가 속도 대략 I > OTf > Br > Cl. Vinyl > aryl.",
+      "mechanism": "Pd(0)/(II) 촉매 커플링 기초.",
+      "use": "교차커플링 기질 선택.",
+      "note": "기말 “반응속도” 단답.",
+      "source": "의약품합성학(1) 기말_답 Pd",
+      "related": [
+        "할로겐-금속교환",
+        "스즈키용 보론산"
+      ]
+    },
+    {
+      "id": "baek-sy1-11",
+      "name": "스즈키용 보론산",
+      "subject": "의약품합성학",
+      "stem": "ArLi/ArMg → B(OiPr)3 → 가수분해로 ArB(OH)2. 이후 Pd 커플링.",
+      "mechanism": "붕소 ester 형성·가수분해.",
+      "use": "Suzuki 전구물질.",
+      "note": "기말 시약 시퀀스에 (i-PrO)3B 반복.",
+      "source": "의약품합성학(1) 기말_답",
+      "related": [
+        "Pd커플링 할로순위",
+        "할로겐-금속교환"
+      ]
+    },
+    {
+      "id": "baek-sy1-12",
+      "name": "실릴보호(TBS·TIPS)",
+      "subject": "의약품합성학",
+      "stem": "TBSOTf/TIPSOTf로 OH 보호. 큰 TIPS/TBS는 입체장애로 1,2 대신 1,4 첨가 유도 가능.",
+      "mechanism": "Silyl triflate + base. 산/플루오라이드 탈보호.",
+      "use": "다가 알코올·엔온 선택성 제어.",
+      "note": "기말 “반드시 출제” 표시 구간.",
+      "source": "의약품합성학(1) 기말_답 TBS/TIPS",
+      "related": [
+        "노르만시약(1,4-첨가)"
+      ]
+    },
+    {
+      "id": "baek-sy1-13",
+      "name": "mCPBA",
+      "subject": "의약품합성학",
+      "stem": "과산. 피리딘→N-oxide, 알켄 에폭시화 등. 합성1에서 N-oxidation 표준시약.",
+      "mechanism": "친전자성 O 전달.",
+      "use": "N-oxide·에폭사이드.",
+      "note": "N-oxide 후 nitration·Nu 치환 시퀀스.",
+      "source": "의약품합성학(1) 기말_답",
+      "related": [
+        "피리딘 N-옥사이드"
+      ]
+    },
+    {
+      "id": "baek-sy1-14",
+      "name": "디아조화(피리딘아민)",
+      "subject": "의약품합성학",
+      "stem": "아미노피리딘 + NaNO2/산(HF, HCl) → 디아조늄 경로로 할로/치환.",
+      "mechanism": "ArN2+ 중간체.",
+      "use": "할로피리딘 등.",
+      "note": "기말 NaNO2, HF/HCl 시약.",
+      "source": "의약품합성학(1) 기말_답",
+      "related": [
+        "피리딘 친핵성치환(SNAr)"
+      ]
+    },
+    {
+      "id": "baek-sy1-15",
+      "name": "POCl3 염소화",
+      "subject": "의약품합성학",
+      "stem": "피리돈/히드록시·N-oxide 계를 POCl3(heat)로 클로로피리딘화하는 고전 변환.",
+      "mechanism": "활성화 후 Cl 도입.",
+      "use": "2/4-클로로피리딘 중간체.",
+      "note": "기말 POCl3, (TfO)2O 활성화와 함께.",
+      "source": "의약품합성학(1) 기말_답",
+      "related": [
+        "피리돈 토토머",
+        "피리딘 N-옥사이드"
+      ]
+    },
+    {
+      "id": "baek-sy1-16",
+      "name": "LDA 리튬화",
+      "subject": "의약품합성학",
+      "stem": "LDA 저온으로 위치선택 deprotonation 후 HCO2Et, B(OiPr)3, MeI 등. 피리딘 산성 H(예: 특정 위치) 활용.",
+      "mechanism": "Bulky amide base → kinetic enolate/aryl anion.",
+      "use": "폼일·보론·알킬 도입.",
+      "note": "n-BuLi 교환과 역할 구분.",
+      "source": "의약품합성학(1) 기말_답 LDA",
+      "related": [
+        "할로겐-금속교환",
+        "Weinreb 아마이드"
+      ]
+    },
+    {
+      "id": "baek-sy1-17",
+      "name": "그리냐르",
+      "subject": "의약품합성학",
+      "stem": "RMgX는 hard Nu → 카보닐 1,2. CuI 첨가 시 soft로 1,4. 이미늄/케톤 선택 기출.",
+      "mechanism": "카보닐 C 공격; 입체·첨가물 제어.",
+      "use": "C–C 결합.",
+      "note": "i-PrMgBr/Cl + PhCHO 등 기말 시퀀스.",
+      "source": "의약품합성학(1) 기말_답",
+      "related": [
+        "노르만시약(1,4-첨가)",
+        "Weinreb 아마이드"
+      ]
+    },
+    {
+      "id": "baek-sy1-18",
+      "name": "NBS",
+      "subject": "의약품합성학",
+      "stem": "알릴/벤질 브로모화 또는 특정 헤테로고리 브로모 도입에 사용(기말 시약열).",
+      "mechanism": "라디칼 또는 극성 조건에 따른 선택.",
+      "use": "브로모 중간체 → 교환·커플링.",
+      "note": "Br2/oleum E+와 구분해서 암기.",
+      "source": "의약품합성학(1) 기말_답",
+      "related": [
+        "할로겐-금속교환",
+        "피리딘 친전자성치환"
       ]
     }
   ]
