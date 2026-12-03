@@ -1,6 +1,6 @@
 {
-  "source": "의약화학(3) + 생약학(2) + 면역학 + 예방약학(2) + 4-2 RO + 병태3 + 이응석 + PPT/약치 + Temp + 약리유전체학 (공부 보조용)",
-  "count": 244,
+  "source": "천연물화학 + 의약화학(3) + 생약학(2) + 면역학 + 예방약학(2) + 4-2 RO + 병태3 + 이응석 + PPT/약치 + Temp + 약리유전체학 (공부 보조용)",
+  "count": 262,
   "ingest_note": "Temp PDF 파일명과 본문이 뒤섞인 경우가 있어, 카드 출처는 본문 제목 기준으로 표기. goodnotes.zip·빈 PDF·손상 PDF는 제외.",
   "terms": [
     {
@@ -3625,6 +3625,273 @@
         "테르비나핀",
         "케토코나졸",
         "플루코나졸"
+      ]
+    },
+    {
+      "id": "baek-npc-01",
+      "name": "Natural Product",
+      "subject": "천연물화학",
+      "stem": "해외정의: 살아있는 생물이 만든, 약리·생물활성이 있는 화학물질(대개 저분자). 의약품 발견·설계의 원천.",
+      "mechanism": "국내 “천연물”은 첨가제 없이 자연에서 얻는 향장·건기식에 가깝고, 해외는 living organism의 compound.\n좁은 뜻: 2차대사로 생합성된 순수물질(예 phytoalexin).\nBotanical drug(미): 식물·조류·미균류 복합물. 정제 paclitaxel 등은 제외, 성분규명 ≥90%.",
+      "use": "용어 비교·허가 체계 문제.",
+      "note": "유럽 HMP, 중국 TCM, 일본 kampo와 대비.",
+      "source": "천연물 의약품(1) 중간 필기 정리",
+      "related": [
+        "Botanical drug",
+        "이차대사산물",
+        "배치동등성"
+      ]
+    },
+    {
+      "id": "baek-npc-02",
+      "name": "Botanical drug",
+      "subject": "천연물화학",
+      "stem": "미국 천연물의약품. Veregen(녹차 catechin, 외용·생식기 사마귀), Fulyzaq/crofelemer(경구·AIDS 설사), Sativex(nabiximols, MS).",
+      "mechanism": "Veregen: 미 최초 botanical. Fulyzaq: Croton lechleri 수액, 최초 경구 botanical로 정리.\nSativex: 영국 HMP 급여, 구강분무.",
+      "use": "글로벌 천연물약 사례.",
+      "note": "국내 예: 조인스(골관절염), 스티렌(위염), 시네츄라(기관지염) 등.",
+      "source": "천연물 중간 필기 · 야마 복원",
+      "related": [
+        "Natural Product",
+        "Reverse pharmacology",
+        "배치동등성"
+      ]
+    },
+    {
+      "id": "baek-npc-03",
+      "name": "배치동등성",
+      "subject": "천연물화학",
+      "stem": "동일 CMC로 만든 천연물의약품 배치 간 성분이 같음을 입증하는 것. 천연물 개발에서 특히 중요.",
+      "mechanism": "CMC=Chemistry, Manufacturing, Control. 천연물은 원료생약·제조·품질관리.\n증명: HPLC, NMR, chemical fingerprint(지표·패턴).",
+      "use": "허가·품질.",
+      "note": "합성약 CMC(합성·공장·품질)와 대비.",
+      "source": "천연물 의약품(1) 중간 필기 정리",
+      "related": [
+        "Natural Product",
+        "Botanical drug",
+        "De-replication"
+      ]
+    },
+    {
+      "id": "baek-npc-04",
+      "name": "De-replication",
+      "subject": "천연물화학",
+      "stem": "이미 알려진 활성물질(rediscovery)을 피하려고, 단일 정제 전에 혼합물에서 활성·스펙트럼을 바로 판별하는 전략.",
+      "mechanism": "Hyphenated: HPLC-MS, HPLC-NMR 등.\nextraction–fractionation 단계에서 수행. activity profile + spectroscopic profile.\n방법: taxonomy, bioactivity, DB(SciFinder, Antibase 등).",
+      "use": "천연물 신약 discovery.",
+      "note": "중간 주관 단골.",
+      "source": "천연물 중간 필기 · 야마 복원",
+      "related": [
+        "배치동등성",
+        "Bioassay-guided isolation",
+        "Natural Product"
+      ]
+    },
+    {
+      "id": "baek-npc-05",
+      "name": "Bioassay-guided isolation",
+      "subject": "천연물화학",
+      "stem": "분리·정제 매 단계마다 활성을 확인하며 최종 활성물질을 찾는 줄기. Spectroscopy-guided는 스펙트럼으로 더 빠르게 분리.",
+      "mechanism": "전체 흐름: extraction → fractionation → isolation/purification → structure elucidation, 단계마다 screening.\nLead: discovery와 development를 가르는 in vivo 효능 물질.\n목표: structural novelty 또는 새 bioactivity(둘 중 하나).",
+      "use": "연구 플로우차트.",
+      "note": "Rediscovery=이미 알려진 구조+활성 → 지양.",
+      "source": "천연물 의약품(1) 중간 필기 정리",
+      "related": [
+        "De-replication",
+        "Natural Product"
+      ]
+    },
+    {
+      "id": "baek-npc-06",
+      "name": "Reverse pharmacology",
+      "subject": "천연물화학",
+      "stem": "전통 생약의 경험적 안전·효능을 바탕으로, 합성신약과 반대로 현대과학 재해석해 개발하는 전략.",
+      "mechanism": "비용·시간 절감. 만성질환 치료제에 적합하다고 정리.",
+      "use": "천연물의약 개발전략.",
+      "note": "조합화학 대비 장점: 안정성·낮은 부작용·다양한 활성 등(복원).",
+      "source": "천연물 의약품(1) 중간 필기 정리",
+      "related": [
+        "Botanical drug",
+        "Natural Product"
+      ]
+    },
+    {
+      "id": "baek-npc-07",
+      "name": "이차대사산물",
+      "subject": "천연물화학",
+      "stem": "1차대사물에서 파생. 특정 생물에만 있고, 방어·well-being·천연물화학 연구 대상(alkaloid·glycoside·terpenoid 등).",
+      "mechanism": "중간: 2차대사 옳은 설명 고르기. Natural products chemistry의 핵심 연구 대상.",
+      "use": "생합성 분류 입문.",
+      "note": "Leaving group 흔함: phosphate, water, alcohol, thiol(복원).",
+      "source": "야마 중간 복원 · 필기 정리",
+      "related": [
+        "PKS",
+        "Natural Product",
+        "모르핀"
+      ]
+    },
+    {
+      "id": "baek-npc-08",
+      "name": "FAS",
+      "subject": "천연물화학",
+      "stem": "Fatty acid synthase. acetyl-CoA+malonyl-CoA → 환원(KR·DH·ER)으로 포화지방산. acetate-malonate pathway.",
+      "mechanism": "KS+ACP. Claisen condensation. ACP phosphopantetheine long arm.\nKR 없으면 카보닐 유지, ER 없으면 이중결합 잔존.\nStarter=COOH에서 먼 C2(acetyl). 마지막=가까운 C2(malonyl).",
+      "use": "지방산·폴리케타이드 대비.",
+      "note": "PKS는 환원 없이 poly-β-keto → 방향족·고리형 polyketide.",
+      "source": "천연물화학1 기말 정리본",
+      "related": [
+        "PKS",
+        "센노사이드 생합성",
+        "에리스로마이신"
+      ]
+    },
+    {
+      "id": "baek-npc-09",
+      "name": "PKS",
+      "subject": "천연물화학",
+      "stem": "Polyketide synthase. FAS와 달리 환원이 약해 poly-β-keto가 남아 고리화(Aldol/Claisen)로 방향족·대환상 polyketide를 만든다.",
+      "mechanism": "Tetraketide 고리화: LG 나쁘면 aldol→orellinic acid, 좋으면 Claisen→방향족.\n다양성: starter/extender(methylmalonyl 등)·cyclization·후수정(methylation, halogenation…).",
+      "use": "macrolide·anthraquinone 등.",
+      "note": "세균은 methylmalonyl로 가지 사슬 흔함.",
+      "source": "천연물화학1 기말 정리본",
+      "related": [
+        "FAS",
+        "에리스로마이신",
+        "센노사이드 생합성"
+      ]
+    },
+    {
+      "id": "baek-npc-10",
+      "name": "센노사이드 생합성",
+      "subject": "천연물화학",
+      "stem": "Acetyl-CoA 1 + malonyl-CoA 7 → aldol형 고리화·glycosylation·reduction 후 dimerization으로 sennoside.",
+      "mechanism": "LG 나쁨→aldol. S-Enz 가수분해→COOH, ortho-COOH는 잘 떨어짐. acetyl 유래 C2 산화→COOH.\n대황 사하 성분과 연결.",
+      "use": "polyketide 사례 문제.",
+      "note": "생약 대황 카드와 함께 복습.",
+      "source": "천연물화학1 기말 정리본",
+      "related": [
+        "대황",
+        "PKS",
+        "FAS"
+      ]
+    },
+    {
+      "id": "baek-npc-11",
+      "name": "에리스로마이신",
+      "subject": "천연물화학",
+      "stem": "방선균 macrolide. 개시 propionyl-CoA(C3), 신장 methylmalonyl-CoA(C3). erythronolide 대환 lactone.",
+      "mechanism": "Saccharopolyspora erythraea. cyclic polyketide A형.\nAmphotericin B: polyene, acetyl 개시·ergosterol 결합 항진균.\nTacrolimus/rapamycin: 면역억제.",
+      "use": "항균 macrolide 생합성.",
+      "note": "천연물 정리·기말 polyketide.",
+      "source": "천연물 정리.pdf · 중간 필기",
+      "related": [
+        "PKS",
+        "암포테리신 B",
+        "페니실린"
+      ]
+    },
+    {
+      "id": "baek-npc-12",
+      "name": "모르핀",
+      "subject": "천연물화학",
+      "stem": "양귀비 opium. 가장 먼저 상용화된 순수 성분 의약품. Tyr 2차대사. 반합성으로 heroin·codeine.",
+      "mechanism": "역사 파트 핵심. Aspirin은 버드나무 salicin 반합성으로 “최초 반합성”으로 대비.",
+      "use": "천연물 역사·알칼로이드.",
+      "note": "Quinine: Cinchona, tonic water alkaloid·항말라리아.",
+      "source": "천연물 의약품(1) 중간 필기 정리",
+      "related": [
+        "퀴닌",
+        "Paclitaxel",
+        "이차대사산물"
+      ]
+    },
+    {
+      "id": "baek-npc-13",
+      "name": "퀴닌",
+      "subject": "천연물화학",
+      "stem": "Cinchona 수피 alkaloid. 항말라리아·해열. tonic water의 쓴맛 성분으로 정리.",
+      "mechanism": "역사적 순수 천연물 의약품 사례.",
+      "use": "항말라리아 기원.",
+      "note": "청호(qinghao)→artemisinin 개발 서사와 대비.",
+      "source": "천연물 의약품(1) 중간 필기 정리",
+      "related": [
+        "아르테미시닌",
+        "모르핀",
+        "피리메타민"
+      ]
+    },
+    {
+      "id": "baek-npc-14",
+      "name": "아르테미시닌",
+      "subject": "천연물화학",
+      "stem": "청호(qinghao)에서. 오십이병방의 간헐열 치료 기록→말라리아약 개발.",
+      "mechanism": "천연물 역사·항말라리아. Endoperoxide·라디칼(의약3과 연결 가능).",
+      "use": "말라리아.",
+      "note": "신농본초경 등과 함께 출제.",
+      "source": "천연물 의약품(1) 중간 필기 정리",
+      "related": [
+        "퀴닌",
+        "메트로니다졸",
+        "Natural Product"
+      ]
+    },
+    {
+      "id": "baek-npc-15",
+      "name": "Paclitaxel",
+      "subject": "천연물화학",
+      "stem": "주목 주피 taxol. 수율↓·구조 복잡. 잎/세포의 baccatin III, 공생균이 전구체 생합성에 관여한다고 정리.",
+      "mechanism": "미생물·식물 유래 항암. Botanical에서 “정제 paclitaxel”은 botanical에서 제외되는 예.",
+      "use": "항암.",
+      "note": "중간 역사·공급 문제 단골.",
+      "source": "천연물 의약품(1) 중간 필기 정리",
+      "related": [
+        "모르핀",
+        "독소루비신",
+        "Natural Product"
+      ]
+    },
+    {
+      "id": "baek-npc-16",
+      "name": "해양천연물",
+      "subject": "천연물화학",
+      "stem": "높은 생물다양성·유전 특이성·강력 활성·낮은 수율·발달한 화학방어가 특징으로 정리된다.",
+      "mechanism": "상용: Ara-C, Yondelis, Halaven, brentuximab vedotin(항암), Prialt(진통) 등.\nBryostatin·halichondrin→eribulin 등 macrolide/해양 사례.",
+      "use": "기원·특징 문제.",
+      "note": "육상 대비 방어 인자 다양.",
+      "source": "천연물 의약품(1) 중간 필기 정리",
+      "related": [
+        "Paclitaxel",
+        "Natural Product",
+        "에리스로마이신"
+      ]
+    },
+    {
+      "id": "baek-npc-17",
+      "name": "생약제제",
+      "subject": "천연물화학",
+      "stem": "서양의학적 천연물제제. 한의학적 치료 목적이 아닌 혼합물. 특정 성분만 정제하면 생약제제로 보지 않음.",
+      "mechanism": "생약=본질 유지·간단 가공(독성↓·효능↑). 한약=원형 건조 등 원료. 한약제제=한방원리 배합.\n인삼 예: 생약=뿌리, 한약=말린 뿌리, 생약제제=건조엑스, 한약제제=사물탕액, NP=ginsenoside, 약=Ginsana.",
+      "use": "용어 정의 객관식.",
+      "note": "중간 복원 정답 정의와 동일.",
+      "source": "천연물 중간 필기 · 야마 복원",
+      "related": [
+        "Natural Product",
+        "Botanical drug",
+        "홍삼"
+      ]
+    },
+    {
+      "id": "baek-npc-18",
+      "name": "Vacuum liquid chromatography",
+      "subject": "천연물화학",
+      "stem": "압력을 가하지 않고 진공으로 용매를 빠르게 용출하는 크로마토그래피(중간 기출).",
+      "mechanism": "천연물 분리 기법 중 하나. Silica gel 등 고정상과 함께 정리.",
+      "use": "분리·정제 실험기법.",
+      "note": "계열별 시험법(flavonoid, anthraquinone, tannin, alkaloid…)도 함께 암기.",
+      "source": "야마 중간 복원",
+      "related": [
+        "De-replication",
+        "Bioassay-guided isolation"
       ]
     }
   ]
