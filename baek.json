@@ -1,6 +1,6 @@
 {
-  "source": "약물치료학(1) Desktop 폴더 + 중간·기말 Temp 배치 + 약리유전체학 (공부 보조용)",
-  "count": 52,
+  "source": "약물학(3)+약물치료학(1) Desktop · Temp 중간기말 · 약리유전체학 (공부 보조용)",
+  "count": 70,
   "ingest_note": "Temp PDF 파일명과 본문이 뒤섞인 경우가 있어, 카드 출처는 본문 제목 기준으로 표기. goodnotes.zip·빈 PDF·손상 PDF는 제외.",
   "terms": [
     {
@@ -548,14 +548,16 @@
       "name": "푸로세미드",
       "subject": "약물치료학",
       "stem": "고리(loop) 이뇨제. 집합관보다 근위쪽에서 Na를 크게 빼고, 부종·심부전 체액과다에 쓴다.",
-      "mechanism": "Loop 이뇨 → Na 분획배설을 크게 증가(연습문제에서 spironolactone·thiazide보다 Na 배설↑로 비교).\n과량·급격 이뇨 시 저혈량·빈맥·고나트륨혈증 가능.",
+      "mechanism": "Henle 굵은 상행각 내강막 Na/K/2Cl transporter 억제 → NaCl 재흡수↓. 내강 양전위↓ → Ca·Mg 재흡수↓(장기 시 저Mg).\nCOX-2↑·PGE2↑로 이뇨 보강 → NSAID 병용 시 효과↓. 말초혈관확장·신혈류↑·폐울혈↓(심부전).",
       "use": "심부전·폐부종 부종 조절. 용량을 올려도 부족하면 metolazone(thiazide) 병용이 더 큰 이뇨를 노린다(정리본).",
-      "note": "저칼륨혈증 유발 약물 축(thiazide·loop). 시험전날 표: HF first-line 이뇨 축.",
+      "note": "저칼륨혈증 유발 약물 축(thiazide·loop). 시험전날 표: HF first-line 이뇨 축.\n독성: 저K 대사알칼리증, 이독성(아미노글리코사이드 주의), 고요산, sulfonamide 알레르기. Ethacrynic acid는 non-sulfonamide loop.",
       "source": "약치1 다 외우고 간다 · 시험전날 볼거 · Desktop/약물치료학(1)",
       "related": [
         "메톨라존",
         "스피로노락톤",
-        "히드로클로로티아지드"
+        "히드로클로로티아지드",
+        "아세타졸아마이드",
+        "아미로라이드"
       ]
     },
     {
@@ -637,9 +639,9 @@
       "name": "디피리다몰",
       "subject": "약물치료학",
       "stem": "아스피린과 서방형 복합이 뇌졸중 2차예방 항혈소판 선택지. 두통이 특징 ADR이다.",
-      "mechanism": "항혈소판(아스피린/디피리다몰 복합제). 연습: 두통 발생률이 높은 항혈소판.",
+      "mechanism": "cGMP PDE5 억제 → 혈소판억제·혈관확장. 항혈소판 작용은 약해 대개 aspirin/warfarin과 병용.",
       "use": "허혈뇌졸중·TIA 2차예방(아스피린, 클로피도그렐, aspirin/dipyridamole).",
-      "note": "두통 → 자기 전 복용으로 HA 예방 메모(뇌졸중 Je). DAPT(aspirin+clopidogrel)는 조기 재발 감소 맥락.",
+      "note": "두통 → 자기 전 복용으로 HA 예방 메모(뇌졸중 Je). DAPT(aspirin+clopidogrel)는 조기 재발 감소 맥락.\n기립성저혈압. 아스피린 병용 시 GI출혈.",
       "source": "Fin)뇌졸중 Je · 약치1 다 외우고 간다 · Desktop/약물치료학(1)",
       "related": [
         "아스피린",
@@ -653,9 +655,9 @@
       "name": "실로스타졸",
       "subject": "약물치료학",
       "stem": "비심인성(열공성) 뇌경색 2차예방에 나오는 항혈소판.",
-      "mechanism": "(Je 표는 적응 중심; 세부 PDE3 기전은 해당 스캔에 거의 없음)",
-      "use": "비심인성·열공성 뇌경색 2차예방. 고지방식이면 흡수↑라는 필수문제 선지가 있음.",
-      "note": "티클로피딘은 GI출혈은 적지만 혈액 ADR↑. 클로피도그렐이 티클로피딘보다 ADR 적음이 정답 포인트.",
+      "mechanism": "PDE3 억제 → 혈소판기능억제·혈관확장(최동영 표).",
+      "use": "간헐성파행증(intermittent claudication). 비심인성·열공성 뇌경색 2차예방(뇌졸중 Je).",
+      "note": "두통·설사. 울혈성 심부전 금기.",
       "source": "Fin)뇌졸중 Je · 약물치료학1 필수 · Desktop/약물치료학(1)",
       "related": [
         "아스피린",
@@ -756,14 +758,275 @@
       "name": "톨밥탄",
       "subject": "약물치료학",
       "stem": "Vaptan(AVP 길항). 전해질은 크게 안 건드리고 수분 배설을 늘린다.",
-      "mechanism": "Arginine vasopressin 길항 → 전해질 배설에 부수 영향 적고 수분 배설↑(연습 정답).",
+      "mechanism": "V2 선택적 AVP 길항, 경구. 수분 배설↑·전해질 배설 영향 상대적으로 적음.\nconivaptan은 V1a+V2, 정맥.",
       "use": "나트륨·수분 항상성 장애 맥락(SIADH 등 관련 단원 연습).",
       "note": "Furosemide·thiazide·spironolactone과 대비해 ‘수분만’ 빼는 약으로 비교.",
       "source": "약치1 다 외우고 간다 · Desktop/약물치료학(1)",
       "related": [
         "데스모프레신",
         "푸로세미드",
-        "스피로노락톤"
+        "스피로노락톤",
+        "코니밥탄"
+      ]
+    },
+    {
+      "id": "baek-yak3-01",
+      "name": "아세타졸아마이드",
+      "subject": "약리학",
+      "stem": "탄산탈수효소(CA) 억제제. 이뇨는 약하고, 녹내장·소변알칼리화·급성고산병에 더 쓴다.",
+      "mechanism": "근위세뇨관 CA 억제 → HCO3− 소실 → 고염소혈성 대사산증. 수일 후 HCO3 여과↓·다른 부위에서 NaCl 재흡수↑로 이뇨 효과 급감.\n점안: dorzolamide, brinzolamide.",
+      "use": "녹내장(안방수↓, 가장 흔한 적응). 소변알칼리화(요산·cystine 용해도↑, 2–3일; 더 길면 NaHCO3). 급성고산병(CSF 생성↓·뇌 pH↓→호흡자극).",
+      "note": "독성: 고Cl 대사산증, 저K, 신결석(뇨 HCO3·Ca·P↑), 졸림·감각이상. 간경화 금기(간성혼수: 뇨 pH↑→NH4+↓·암모니아 배출↓).",
+      "source": "약3 최동영 중간범위 표 · Desktop/약물학(3)",
+      "related": [
+        "만니톨",
+        "푸로세미드",
+        "아미로라이드"
+      ]
+    },
+    {
+      "id": "baek-yak3-02",
+      "name": "만니톨",
+      "subject": "약리학",
+      "stem": "삼투성 이뇨제. 여과된 뒤 재흡수되지 않아 수분을 붙잡고, Na 배설은 거의 없다.",
+      "mechanism": "사구체 여과 후 재흡수되지 않음 → 수분 잔류·이뇨. Na+ 배설 효과 거의 없음.",
+      "use": "경구 시 설사 → 정맥투여. 두개내압·안압 감소(응급).",
+      "note": "이뇨제 분류표에서 osmotic diuretics 칸. CA·loop·thiazide·K보존·vaptan과 대비.",
+      "source": "약3 최동영 중간범위 표 · Desktop/약물학(3)",
+      "related": [
+        "아세타졸아마이드",
+        "톨밥탄",
+        "푸로세미드"
+      ]
+    },
+    {
+      "id": "baek-yak3-03",
+      "name": "아미로라이드",
+      "subject": "약리학",
+      "stem": "집합관 Na 채널을 막아 K를 보존한다. Liddle 증후군에는 스피로노락톤이 안 듣고 이게 듣는다.",
+      "mechanism": "집합관 주세포 Na+ 채널 억제(triamterene과 동계). spironolactone·eplerenone은 알도스테론 R 억제.\n사이세포 H+ 이동 억제 → 대사산증 가능. PG 의존 → NSAID로 억제될 수 있음.",
+      "use": "고알도스테론 상태·K 보존. Liddle 증후군(스피로노락톤 무효). 리튬 신성요붕증 맥락에서도 등장.",
+      "note": "스테로이드형(스피로·에플레)과 채널차단형(아미로·트리암)을 구분.",
+      "source": "약3 최동영 중간범위 표 · Desktop/약물학(3)",
+      "related": [
+        "스피로노락톤",
+        "푸로세미드",
+        "톨밥탄"
+      ]
+    },
+    {
+      "id": "baek-yak3-04",
+      "name": "코니밥탄",
+      "subject": "약리학",
+      "stem": "V1a+V2 길항 vaptan. 정맥용. SIADH·심부전에서 V1a 차단으로 말초저항↓·심박출↑를 노릴 수 있다.",
+      "mechanism": "V1a·V2 억제, IV. tolvaptan은 V2 선택·경구.",
+      "use": "SIADH(ADH↑). 심부전(+신·간부전으로 ADH↑)에서 conivaptan이 특별히 유용하다고 표기.",
+      "note": "톨밥탄과 수용체·투여경로 비교가 출제 포인트.",
+      "source": "약3 최동영 중간범위 표 · Desktop/약물학(3)",
+      "related": [
+        "톨밥탄",
+        "데스모프레신",
+        "만니톨"
+      ]
+    },
+    {
+      "id": "baek-yak3-05",
+      "name": "프라조신",
+      "subject": "약리학",
+      "stem": "선택적 α1 차단. TPR·BP↓. 기립성 저혈압·반사빈맥·축동·코막힘이 특징.",
+      "mechanism": "선택적 α1 차단. 간대사 빠르고 반감기 짧음. terazosin·doxazosin은 반감기 늘린 버전.",
+      "use": "항고혈압. 전립선비대에는 terazosin·doxazosin·tamsulosin 등 추가.",
+      "note": "비선택 α차단(펜톨아민·페녹시벤자민)은 크롬친화세포종. labetalol·carvedilol은 α1+β.",
+      "source": "약3 by 징기 · Desktop/약물학(3)",
+      "related": [
+        "페녹시벤자민",
+        "베타차단제",
+        "클로니딘"
+      ]
+    },
+    {
+      "id": "baek-yak3-06",
+      "name": "페녹시벤자민",
+      "subject": "약리학",
+      "stem": "비가역·비선택 α 차단. 크롬친화세포종에 쓴다.",
+      "mechanism": "비가역적 비선택 α 차단. 무스카린·히스타민·세로토닌 수용체 길항도 언급. 펜톨아민은 가역적 비선택.",
+      "use": "pheochromocytoma. (카테콜아민↓·혈관확장: phenoxybenzamine, phentolamine, metyrosine, nitroprusside 축)",
+      "note": "펜톨아민: 심장자극·NE분비↑, Epi 역전, 심한 빈맥·부정맥 주의.",
+      "source": "약3 by 징기 · Desktop/약물학(3)",
+      "related": [
+        "프라조신",
+        "니트로프루시드"
+      ]
+    },
+    {
+      "id": "baek-yak3-07",
+      "name": "티몰롤",
+      "subject": "약리학",
+      "stem": "비선택 β차단. 안방수 생성을 줄여 녹내장에 쓴다.",
+      "mechanism": "비선택 β차단(propranolol, nadolol, timolol). Timolol: 방수 생성 억제(cAMP↓).",
+      "use": "녹내장(timolol, betaxolol, carteolol 등). 전신 β차단 적응과 별도로 안과 축.",
+      "note": "프로프라놀롤: thyroid storm, 불안·떨림, 편두통. 천식·당뇨·말초혈관에선 β1선택 선호.",
+      "source": "약3 by 징기 · Desktop/약물학(3)",
+      "related": [
+        "아세타졸아마이드",
+        "베타차단제",
+        "프로프라놀롤"
+      ]
+    },
+    {
+      "id": "baek-yak3-08",
+      "name": "프로프라놀롤",
+      "subject": "약리학",
+      "stem": "비선택 β차단의 대표. 흡수↑·초회통과 큼. 갑상선폭풍·편두통·불안떨림에도 등장.",
+      "mechanism": "비선택 β → HR·수축력·CO↓, 레닌↓. VLDL↑·HDL↓ 경향. 갑작스런 중단 시 허혈성 심질환 유발 가능.",
+      "use": "고혈압(이뇨·혈관확장제와), 허혈심질환, 부정맥, 심부전은 장기 생존↑ 맥락(계열). thyroid storm, 편두통(propranolol·nadolol·atenolol).",
+      "note": "독성: 천식 악화, 이상 심근기능, CCB(특히 timolol+verapamil)와 저혈압·부정맥, 저혈당 은폐.",
+      "source": "약3 by 징기 · Desktop/약물학(3)",
+      "related": [
+        "티몰롤",
+        "베타차단제",
+        "암로디핀"
+      ]
+    },
+    {
+      "id": "baek-yak3-09",
+      "name": "클로니딘",
+      "subject": "약리학",
+      "stem": "중추 α2 효능제 축의 항고혈압(시험전날·징기 표).",
+      "mechanism": "α2 agonist 계열(clonidine, methyldopa, guanabenz, guanfacine) — 중추 교감신경 억제로 BP↓(표 분류).",
+      "use": "고혈압. 긴급 고혈압 맥락에서도 α2 agonist 칸에 위치.",
+      "note": "같은 표에서 α차단·혈관확장제(hydralazine, minoxidil)·nitroprusside와 구분.",
+      "source": "약3 by 징기 · 시험전날(약치) 연계 · Desktop/약물학(3)",
+      "related": [
+        "프라조신",
+        "니트로프루시드"
+      ]
+    },
+    {
+      "id": "baek-yak3-10",
+      "name": "니트로프루시드",
+      "subject": "약리학",
+      "stem": "강력한 정맥·동맥 확장. 응급 고혈압·크롬친화세포종 혈관확장 축에 오른다.",
+      "mechanism": "Vasodilator(시험전날 nitrates 칸에 nitroprusside). 징기: pheochromocytoma 혈관확장 유도 약물군.",
+      "use": "응급/긴급 고혈압. 크롬친화세포종 관련 혈관확장.",
+      "note": "니트로글리세린·isosorbide와 질산염/확장 축으로 함께 외우기.",
+      "source": "약3 by 징기 · Desktop/약물학(3)",
+      "related": [
+        "니트로글리세린",
+        "페녹시벤자민",
+        "클로니딘"
+      ]
+    },
+    {
+      "id": "baek-yak3-11",
+      "name": "압식시맙",
+      "subject": "약리학",
+      "stem": "GP IIb/IIIa 단클론항체. 피브리노겐 결합을 막아 혈소판 응집의 최종 공통경로를 차단한다.",
+      "mechanism": "GP IIb/IIIa 차단. Abciximab=mAb. Eptifibatide=방울뱀독 유래 환형펩티드(피브리노겐 유사). Tirofiban=peptidomimetic. 모두 IV.",
+      "use": "급성관상동맥증후군.",
+      "note": "뇌졸중 Je: GP IIb/IIIa 정맥투여는 급성 허혈뇌졸중에 권장하지 않음.",
+      "source": "약3 최동영 중간범위 표 · Desktop/약물학(3)",
+      "related": [
+        "아스피린",
+        "클로피도그렐",
+        "알테플라제"
+      ]
+    },
+    {
+      "id": "baek-yak3-12",
+      "name": "메토클로프라미드",
+      "subject": "약리학",
+      "stem": "D2 길항 위장관운동촉진·항구토. CTZ와 GI에서 콜린성 자극을 키운다.",
+      "mechanism": "D2 antagonist(GI·CTZ) → cholinergic stimulation. LES pressure↑. Domperidone은 BBB 통과 적어 CNS 부작용 적음.",
+      "use": "GERD, 위배출장애(수술 후), 항구토, 수유(프로락틴↑).",
+      "note": "CNS: 불안·초조·EPS, 프로락틴↑. DA↔ACh 길항 관계.",
+      "source": "ㅈㅁ6. Drugs for GI diseases-2 · Desktop/약물학(3)",
+      "related": [
+        "온단세트론",
+        "스코폴라민"
+      ]
+    },
+    {
+      "id": "baek-yak3-13",
+      "name": "온단세트론",
+      "subject": "약리학",
+      "stem": "5-HT3 길항 항구토제. ENS에서 5-HT3/4 축과 함께 정리된다.",
+      "mechanism": "5-HT3 antagonist → 구역·구토 억제. (5-HT4 agonist는 ACh↑로 소화 촉진)",
+      "use": "오심·구토 억제. 항암 구토에서 steroid·NK1i와 병용 맥락.",
+      "note": "항구토: H1/M1(전정), scopolamine, cannabinoid, aprepitant 등과 비교.",
+      "source": "ㅈㅁ6. Drugs for GI diseases-2 · Desktop/약물학(3)",
+      "related": [
+        "메토클로프라미드",
+        "스코폴라민"
+      ]
+    },
+    {
+      "id": "baek-yak3-14",
+      "name": "로페라미드",
+      "subject": "약리학",
+      "stem": "말초 작용 opioid 지사제. 치료 용량에서 CNS 효과가 거의 없다.",
+      "mechanism": "Opioid agonist(loperamide, diphenoxylate). 고용량에서만 CNS. 비스무트·담즙산 resin과 함께 지사 축.",
+      "use": "설사(대변 빈도·유동성↓).",
+      "note": "회장말단 질환 담즙염 설사 → cholestyramine/colestipol.",
+      "source": "ㅈㅁ6. Drugs for GI diseases-2 · Desktop/약물학(3)",
+      "related": [
+        "콜레스티라민",
+        "락툴로스"
+      ]
+    },
+    {
+      "id": "baek-yak3-15",
+      "name": "락툴로스",
+      "subject": "약리학",
+      "stem": "삼투성 완하제(당/염 축). PEG·자극완하제와 함께 변비 단원에 나온다.",
+      "mechanism": "Sugars/salts: Mg oxide, sorbitol, lactulose → stool liquidity↑. PEG는 내시경용 대장 정결.",
+      "use": "완하(변비). 자극완하제(senna, bisacodyl)는 의존·colonic atony 주의.",
+      "note": "아세타졸아마이드 간경화 금기(암모니아)와 대비해 간성뇌증에서 락툴로스가 쓰이는 임상 맥락은 약치와 연결해 복습.",
+      "source": "ㅈㅁ6. Drugs for GI diseases-2 · Desktop/약물학(3)",
+      "related": [
+        "로페라미드",
+        "아세타졸아마이드"
+      ]
+    },
+    {
+      "id": "baek-yak3-16",
+      "name": "설파살라진",
+      "subject": "약리학",
+      "stem": "5-ASA를 대장·회장말단에서 내놓는 azo 전구약. UC 1차치료이나 sulfapyridine ADR이 많다.",
+      "mechanism": "대장/회장말단 azo-reductase로 azo 절단 → 5-ASA. COX·LOX 억제, NF-κB·사이토카인 간섭, 면역억제.",
+      "use": "궤양성대장염 first-line. balsalazide·olsalazine도 동일 축.",
+      "note": "ADR↑(설파피리딘): GI, 두통, 근육통, 골수억제, folate 흡수 방해.",
+      "source": "ㅈㅁ6. Drugs for GI diseases-2 · Desktop/약물학(3)",
+      "related": [
+        "인플릭시맙",
+        "메토클로프라미드"
+      ]
+    },
+    {
+      "id": "baek-yak3-17",
+      "name": "인플릭시맙",
+      "subject": "약리학",
+      "stem": "TNF-α 단클론항체. IBD 항TNF 축의 대표.",
+      "mechanism": "TNF-α mAb(infliximab, adalimumab, certolizumab, golimumab).",
+      "use": "염증성장질환(IBD) 항TNF 치료.",
+      "note": "감염(패혈·TB), 림프종 등 악성 위험 언급. Humira(adalimumab)도 같은 축.",
+      "source": "ㅈㅁ6. Drugs for GI diseases-2 · Desktop/약물학(3)",
+      "related": [
+        "설파살라진"
+      ]
+    },
+    {
+      "id": "baek-yak3-18",
+      "name": "스코폴라민",
+      "subject": "약리학",
+      "stem": "무스카린 길항 항구토. 멀미(motion sickness)에 쓴다.",
+      "mechanism": "Muscarinic antagonist. 전정기관에 H1·M1이 많아 항히스타민·항콜린이 멀미에 유효.",
+      "use": "Motion sickness. (항암 전 benzodiazepine, cannabinoid, steroid·5-HT3 병용과 구분)",
+      "note": "항콜린 ADR: 구갈, 산동, 빈맥. 진정·어지러움.",
+      "source": "ㅈㅁ6. Drugs for GI diseases-2 · Desktop/약물학(3)",
+      "related": [
+        "온단세트론",
+        "메토클로프라미드"
       ]
     }
   ]
