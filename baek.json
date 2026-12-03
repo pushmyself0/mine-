@@ -1,6 +1,6 @@
 {
-  "source": "예방약학(2) + 4-2 RO + 병태3 + 이응석 + PPT/약치/약물학 + Temp + 약리유전체학 (공부 보조용)",
-  "count": 188,
+  "source": "면역학 + 예방약학(2) + 4-2 RO + 병태3 + 이응석 + PPT/약치 + Temp + 약리유전체학 (공부 보조용)",
+  "count": 206,
   "ingest_note": "Temp PDF 파일명과 본문이 뒤섞인 경우가 있어, 카드 출처는 본문 제목 기준으로 표기. goodnotes.zip·빈 PDF·손상 PDF는 제외.",
   "terms": [
     {
@@ -2800,6 +2800,278 @@
       "related": [
         "아플라톡신",
         "유인성 식인성병해"
+      ]
+    },
+    {
+      "id": "baek-imm-01",
+      "name": "선천면역",
+      "subject": "면역학",
+      "stem": "감염 후 수시간 안에 먼저 작동해 확산을 막는다. 적응면역보다 빠르고, 기억에 의한 2차 반응 증폭은 없다.",
+      "mechanism": "미생물 공통 구조(예: peptidoglycan) 인식. TLR 등. 호중구가 초기 공격, C5a 등 chemokine으로 동원.\n적응과의 다리: Dendritic cell.\n주기능은 미생물 감염 방어(암 감시는 논쟁).",
+      "use": "퀴즈·중간: 첫 감염 초기 수시간 = innate.",
+      "note": "적응면역 고유: 항원특이 repertoire의 높은 diversity. 반복노출 시 더 빠르고 강하게(기억).",
+      "source": "면역 Mid 기출 · 야마 중간 복원",
+      "related": [
+        "적응면역",
+        "수지상세포",
+        "보체"
+      ]
+    },
+    {
+      "id": "baek-imm-02",
+      "name": "적응면역",
+      "subject": "면역학",
+      "stem": "B·T 림프구 매개. 체액면역(항체)과 세포매개면역(T)으로 나뉜다.",
+      "mechanism": "고다양 항원특이성. 자기–비자기 구별·미생물 방어는 선천과 공유하나, diversity·기억은 적응 특징.\n항체=세포외 병원체, T=세포내/제시된 peptide.",
+      "use": "기본 분류 문제.",
+      "note": "수동면역(모체항체) vs 능동면역과 구분.",
+      "source": "면역 Mid 기출",
+      "related": [
+        "선천면역",
+        "체액면역",
+        "MHC"
+      ]
+    },
+    {
+      "id": "baek-imm-03",
+      "name": "수지상세포",
+      "subject": "면역학",
+      "stem": "선천과 적응을 잇는 주요 APC. 항원(peptide–MHC)을 naive T에 제시한다.",
+      "mechanism": "중간 복원: 적응–선천 연결 = DC.\n종양·이식에서도 교차제시·동종 MHC 제시에 핵심.",
+      "use": "항원제시·백신(DC vaccine) 맥락.",
+      "note": "FDC(소포수지상)는 DC와 무관, MHC II 없음(친화력성숙에서 항원 제시).",
+      "source": "야마 중간 복원 · fin 정리",
+      "related": [
+        "MHC",
+        "체액면역",
+        "면역관용"
+      ]
+    },
+    {
+      "id": "baek-imm-04",
+      "name": "MHC",
+      "subject": "면역학",
+      "stem": "T세포에 peptide를 보여주는 분자. class I→CD8, class II→CD4. 이식거부의 주요 유전자.",
+      "mechanism": "MHC I 경로: proteasome으로 peptide 생성 → TAP로 ER 유입 → tapasin 등. CLIP은 MHC II 경로(중간: MHC I에 관여 아님).\n동종 MHC에 반응하는 T 비율이 미생물보다 매우 높음.",
+      "use": "항원제시·이식·종양.",
+      "note": "면역원성: protein ≫ hapten 단독. hapten은 단백 carrier 필요.",
+      "source": "야마 중간 복원 · fin 이식 정리",
+      "related": [
+        "수지상세포",
+        "면역관용",
+        "이식거부"
+      ]
+    },
+    {
+      "id": "baek-imm-05",
+      "name": "체액면역",
+      "subject": "면역학",
+      "stem": "항체로 미생물을 중화·제거하는 적응면역. B세포가 형질세포·기억세포로 분화한다.",
+      "mechanism": "T의존(단백항원): class switch·친화력성숙↑. T비의존(당·지질): 주로 IgM, 낮음.\n1차: ~10일, IgM>IgG. 2차: ~5일, IgG>IgM·친화도↑.\n신호: BCR→Igα/β ITAM→Syk. C3d–CR2가 선천이 B활성 도움.",
+      "use": "항체반응·백신·IVIG.",
+      "note": "혈액에서 항원 확산을 막는 작동체는 항체(세포가 아님).",
+      "source": "fin)면역학 7–8장 정리",
+      "related": [
+        "클래스전환",
+        "보체",
+        "IgE"
+      ]
+    },
+    {
+      "id": "baek-imm-06",
+      "name": "클래스전환",
+      "subject": "면역학",
+      "stem": "AID(CD40 신호 유도)가 매개. 시토카인에 따라 Ig isotype이 바뀐다.",
+      "mechanism": "IgM: 최초·보체. Th1–IFN-γ→IgG(중화·옵소닌·ADCC·보체). Th2–IL-4→IgE. Treg–TGF-β/BAFF→IgA(점막).\nCD40L 결함: X연관 고IgM증후군. AID·CD40: 상염색체.\n친화력성숙도 AID: Germinal center에서 V 부위 point mutation, FDC 항원으로 선택.",
+      "use": "항체 기능 분화.",
+      "note": "결합백신: 다당+단백 → Th의존 고친화 항체.",
+      "source": "fin)면역학 7–8장 정리",
+      "related": [
+        "체액면역",
+        "IgE",
+        "보체"
+      ]
+    },
+    {
+      "id": "baek-imm-07",
+      "name": "보체",
+      "subject": "면역학",
+      "stem": "대체·고전·렉틴 경로로 C3b 생성 후 MAC까지. 옵소닌·염증·일부 용해. Self 구별은 숙주 조절단백에 의존.",
+      "mechanism": "대체: 항체 없이 C3bBb. 고전: Ab–Fc–C1→C4b2a. 렉틴: MBL→이후 고전유사.\n기능: C3b–CR1 옵소닌(major), MAC 용해(그람− 일부), C3d–CR2로 B자극.\n조절: C1-INH, Factor I/H, DAF, CD59 등.",
+      "use": "체액면역 작동·신생아·자가면역 IVIG와 연결.",
+      "note": "그람+는 벽 두꺼워 MAC 어려움 → 주로 케모카인·옵소닌.",
+      "source": "fin)면역학 7–8장 정리",
+      "related": [
+        "체액면역",
+        "과민반응",
+        "중증근무력증"
+      ]
+    },
+    {
+      "id": "baek-imm-08",
+      "name": "IgE",
+      "subject": "면역학",
+      "stem": "기생충·즉시형 알레르기의 항체. 비만세포 FcεRI에 결합해 예민화한다.",
+      "mechanism": "Th2–IL-4로 class switch. 항원 재노출→탈과립(히스타민·지질매개체·사이토카인).\n호산구는 FcεRI–IgE + Th2 IL-5 필요. 비만세포는 IgE만으로도 더 빠름.\nADCC: FcγRⅢ–NK. IgG 태반이동: FcRn.",
+      "use": "1형 과민·아토피.",
+      "note": "아토피 치료 아이디어: 항원주사→IgG 경쟁, anti-IgE, 항히스타민, epinephrine(아나필락시스).",
+      "source": "fin)면역학 7–8·11장 정리",
+      "related": [
+        "과민반응",
+        "클래스전환",
+        "체액면역"
+      ]
+    },
+    {
+      "id": "baek-imm-09",
+      "name": "면역관용",
+      "subject": "면역학",
+      "stem": "항원에 노출돼도 반응하지 않는 상태. sig1은 있어도 sig2/3가 없거나 억제된다. CD4 T가 특히 중요.",
+      "mechanism": "중추: 흉선/골수. 강한 자기인식→apoptosis(음성선택), B는 수용체편집, 일부 CD4→Treg(AIRE로 조직항원 흉선 발현).\n말초: anergy(CTLA-4/PD-1), Treg(FoxP3; 돌연변이=IPEX), apoptosis(FAS/FASL).\nDanger·반복감염으로 sig2 쌓이면 자가면역 가능.",
+      "use": "자가면역·체크포인트.",
+      "note": "관용/면역 스위치에 DC의 B7이 중요.",
+      "source": "fin)면역학 9장 정리",
+      "related": [
+        "Treg",
+        "자가면역",
+        "CTLA-4"
+      ]
+    },
+    {
+      "id": "baek-imm-10",
+      "name": "Treg",
+      "subject": "면역학",
+      "stem": "조절 T세포. FoxP3 전사인자. CD25(IL-2Rα) 표지. IL-10·TGF-β·IL-35 등으로 억제.",
+      "mechanism": "흉선에서 TGF-β·IL-2 노출 시 분화. CTLA-4 항상 발현.\nFoxP3 돌연변이→IPEX(주로 남아, 내분비 자가면역).\nCD25 Ab로 제거 시 활성 T도 같이 줄 수 있음.",
+      "use": "관용·종양회피( Treg 동원).",
+      "note": "종양은 CTLA-4/PD-L1·낮은 B7로 억제 우세.",
+      "source": "fin)면역학 9–10장 정리",
+      "related": [
+        "면역관용",
+        "CTLA-4",
+        "자가면역"
+      ]
+    },
+    {
+      "id": "baek-imm-11",
+      "name": "CTLA-4",
+      "subject": "면역학",
+      "stem": "T세포 억제수용체. 중간 기출: 암세포 살상을 억제하는 수용체. 차단항체는 종양면역치료.",
+      "mechanism": "B7에 CD28보다 높은 친화도. 종양·APC의 낮은 B7·PD-L1 등과 함께 감시 회피.\n치료: anti–CTLA-4, anti–PD-1/PD-L1(능동). CAR-T는 혈액암에 상용(고형암은 정상조직 항원 위험).",
+      "use": "면역항암·관용.",
+      "note": "중간 복원 답 CTLA-4.",
+      "source": "야마 중간 복원 · fin 종양 정리",
+      "related": [
+        "Treg",
+        "면역관용",
+        "수지상세포"
+      ]
+    },
+    {
+      "id": "baek-imm-12",
+      "name": "이식거부",
+      "subject": "면역학",
+      "stem": "주로 MHC 불일치. 초급성(기존 Ab, 수분·허혈괴사), 급성(T·Ab), 만성(섬유화·동맥경화).",
+      "mechanism": "직접인식: donor DC의 동종 MHC(급성 중요). 간접: 수혜자 APC가 동종 peptide 제시(만성).\nsyngeneic/allogeneic/xenogeneic. 이종은 초급성이 큰 장애.\n약: cyclosporine·tacrolimus(calcineurin), MMF, rapamycin(mTOR), 스테로이드, ATG, anti-CD25, CTLA4-Ig 등 → 기회감염↑.",
+      "use": "이식면역.",
+      "note": "조혈모세포 이식 시 GVHD 가능. natural Ab 예: 혈액형 IgM.",
+      "source": "fin)면역학 10장 정리",
+      "related": [
+        "MHC",
+        "보체",
+        "CTLA-4"
+      ]
+    },
+    {
+      "id": "baek-imm-13",
+      "name": "과민반응",
+      "subject": "면역학",
+      "stem": "해로운 면역반응. 1형 IgE 즉시형, 2형 Ab매개, 3형 면역복합체, 4형 T세포(지연형).",
+      "mechanism": "1: Th2–IgE–비만세포. 2: IgM/IgG→옵소닌·보체·수용체 기능이상(중증근무력·그레이브스). 3: 순환복합체→혈관염·신염(SLE·혈청병·아르투스). 4: CD4 cytokine·CD8 용해(PPD 지연형).",
+      "use": "알레르기·자가면역 분류.",
+      "note": "1~3 항체, 4 T. Epitope spreading으로 만성화 가능.",
+      "source": "fin)면역학 11장 정리",
+      "related": [
+        "IgE",
+        "보체",
+        "중증근무력증",
+        "다발경화증"
+      ]
+    },
+    {
+      "id": "baek-imm-14",
+      "name": "IVIG",
+      "subject": "면역학",
+      "stem": "정상 IgG를 정맥 투여. 항원–항체복합체가 FcγRⅡB(ITIM)를 자극해 B세포 활성을 되먹임 억제한다.",
+      "mechanism": "자가면역 환자에게 정상 혈청/IVIG를 주는 이유(정리 질문).\n바이오의약품을 IgG로 만드는 이유: 반감기 ~21일(FcRn 재활용). PEG·Fc 융합도 반감기 연장.",
+      "use": "항체매개 질환·면역조절.",
+      "note": "anti-CD20(rituximab)로 B제거도 인접 치료축.",
+      "source": "fin)면역학 7–8장 정리",
+      "related": [
+        "체액면역",
+        "과민반응",
+        "인플릭시맙"
+      ]
+    },
+    {
+      "id": "baek-imm-15",
+      "name": "결합백신",
+      "subject": "면역학",
+      "stem": "다당류·지질 항원에 단백질을 붙여 Th의존 항체반응(고친화·class switch)을 유도한다.",
+      "mechanism": "단백 에피톱은 T가, 다당 에피톱은 B가 인식(같은 항원의 다른 에피톱).\nhapten은 B인식 가능하나 단백 carrier 없으면 항체반응 자극 약함.\n종류: 사·약독화, toxoid, conjugate, subunit(HBV), vector/DNA 등.",
+      "use": "예방접종 설계.",
+      "note": "백신은 adjuvant 등으로 “예방” 목적이 강하고 치료 목적과 구분(정리 질문).",
+      "source": "fin)면역학 7–8장 정리",
+      "related": [
+        "체액면역",
+        "클래스전환",
+        "수지상세포"
+      ]
+    },
+    {
+      "id": "baek-imm-16",
+      "name": "자가면역",
+      "subject": "면역학",
+      "stem": "자기항원에 대한 적응면역. 유전(HLA 등)+환경(감염·분자모방·격리항원 방출).",
+      "mechanism": "예: HLA-B27 강직척추염, DRB1 RA/1형당뇨, DR4 천포창.\nmolecular mimicry(예: 세균–심근). SLE: 햇빛→핵단백 자가항체.\n주로 항체매개이나 4형도 관여.",
+      "use": "병태·약치와 연결(RA, MS 등).",
+      "note": "T관용이면 B도 관용에 가깝다(정리).",
+      "source": "fin)면역학 9장 정리",
+      "related": [
+        "면역관용",
+        "류마티스관절염",
+        "과민반응",
+        "Treg"
+      ]
+    },
+    {
+      "id": "baek-imm-17",
+      "name": "교차제시",
+      "subject": "면역학",
+      "stem": "DC가 외부에서 가져온 항원을 MHC I으로 CD8에 보여 CTL을 키우는 제시. 종양면역의 핵심.",
+      "mechanism": "암항원(세포질·핵) → MHC I. CD4도 MHC II로 도와 CD40L·IFN-γ로 CD8 강화.\n회피: 항원변이, MHC I↓(→NK), PD-L1/CTLA-4 축, Treg/MDSC.",
+      "use": "종양·백신.",
+      "note": "암항원 조건: 돌연변이/비자기가 MHC에, MHC I이면 세포질·핵 단백, sig2 필요.",
+      "source": "fin)면역학 10장 정리",
+      "related": [
+        "MHC",
+        "CTLA-4",
+        "수지상세포"
+      ]
+    },
+    {
+      "id": "baek-imm-18",
+      "name": "지연형과민",
+      "subject": "면역학",
+      "stem": "4형. T세포 cytokine 매개. 예전에 노출됐는지 보는 PPD(결핵균항원) 검사가 대표.",
+      "mechanism": "단핵구·T 침윤, 부종·섬유화. Th1 IFN-γ→대식활성, Th17→호중구. CD8은 직접 용해.\n치료축: TNF/IL-1/6/17·B7 차단, CD20 Ab 등(정리).",
+      "use": "결핵검사·세포매개 염증질환.",
+      "note": "즉시형(1)은 수분, 후기 6–24h 호산·호중 침윤과 구분.",
+      "source": "fin)면역학 11장 정리",
+      "related": [
+        "과민반응",
+        "다발경화증",
+        "인플릭시맙"
       ]
     }
   ]
