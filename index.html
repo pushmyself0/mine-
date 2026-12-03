@@ -83,37 +83,23 @@ body.is-home .railNav{display:none}
 .topBar a{font-size:13.5px;text-decoration:none;color:var(--muted);letter-spacing:.01em}
 .topBar a:hover{color:var(--blue)}
 
-/* Home asymmetric editorial magazine grid (12-col Kinfolk/Cereal rhythm) */
-.shelf{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:44px 34px;align-items:start}
+/* Home regular category grid */
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px;align-items:start}
 .magCard{
   display:block;width:100%;margin:0;
   text-decoration:none;color:var(--ink);
 }
-.magCard.hero{grid-column:span 7}
-.magCard.side{grid-column:span 5;margin-top:42px}
-.magCard.colA{grid-column:span 4}
-.magCard.colB{grid-column:span 4;margin-top:52px}
-.magCard.colC{grid-column:span 4;margin-top:16px}
-.magCard.colD{grid-column:span 4;margin-top:0}
-.magMedia{overflow:hidden;background:#e8e4dc;border-radius:3px;box-shadow:0 10px 30px rgba(23,22,20,.07);transition:box-shadow .35s ease}
+.magMedia{overflow:hidden;background:#e8e4dc;border-radius:3px;aspect-ratio:4/3;box-shadow:0 10px 30px rgba(23,22,20,.07);transition:box-shadow .35s ease}
 .magCard:hover .magMedia{box-shadow:0 16px 40px rgba(23,22,20,.13)}
 .magMedia img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
-.magCard.hero .magMedia{aspect-ratio:16/11}
-.magCard.side .magMedia{aspect-ratio:4/5}
-.magCard.colA .magMedia{aspect-ratio:3/4}
-.magCard.colB .magMedia{aspect-ratio:1/1}
-.magCard.colC .magMedia{aspect-ratio:4/3}
 .magCard:hover .magMedia img{transform:scale(1.035)}
 .magCard strong{display:block;margin-top:14px;font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.35;color:var(--ink);transition:color .18s}
 .magCard:hover strong{color:var(--blue)}
 @media(max-width:980px){
-  .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
-  .magCard.hero{grid-column:span 2}
-  .magCard.side,.magCard.colA,.magCard.colB,.magCard.colC,.magCard.colD{grid-column:span 1;margin-top:0}
+  .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
 }
 @media(max-width:600px){
-  .shelf{grid-template-columns:1fr;gap:28px}
-  .magCard.hero{grid-column:span 1}
+  .shelf{grid-template-columns:1fr;gap:22px}
 }
 
 /* Subpage cards & sections */
@@ -553,12 +539,12 @@ button.photoThumb:hover{border-color:var(--blue)}
 <div class="stage">
 <div class="topBar" id="subTopBar" hidden><a id="backHome" href="#home">← 전체 보기로 돌아가기</a></div>
 <main id="home"><nav class="shelf" aria-label="카테고리 목록">
-<a class="magCard hero" href="#flow"><div class="magMedia"><img src="images/flow.jpg" alt="커피잔과 펼쳐진 신문" loading="eager"></div><strong>신문 요약 및 흐름 형성</strong></a>
-<a class="magCard side" href="#study"><div class="magMedia"><img src="images/study.jpg" alt="햇빛이 드는 책상 위 노트와 펜" loading="eager"></div><strong>수업과 과제</strong></a>
-<a class="magCard colA" href="#museum"><div class="magMedia"><img src="images/memo.jpg" alt="손글씨가 적힌 노트와 만년필" loading="eager"></div><strong>박물관</strong></a>
-<a class="magCard colB" href="#money"><div class="magMedia"><img src="images/money.jpg" alt="커튼 그림자가 진 의자 위 커피잔" loading="eager"></div><strong>경제 관념 다듬기</strong></a>
-<a class="magCard colC" href="#dictionary"><div class="magMedia"><img src="images/dictionary.jpg" alt="신문과 노트, 커피가 놓인 나무 테이블" loading="eager"></div><strong>경제 사전</strong></a>
-<a class="magCard colD" href="#baek"><div class="magMedia"><img src="images/baek.jpg" alt="약병과 알약이 놓인 흰색 배경" loading="eager"></div><strong>백천귀해</strong></a>
+<a class="magCard" href="#study"><div class="magMedia"><img src="images/study.jpg" alt="햇빛이 드는 책상 위 노트와 펜" loading="eager"></div><strong>수업과 과제</strong></a>
+<a class="magCard" href="#museum"><div class="magMedia"><img src="images/memo.jpg" alt="손글씨가 적힌 노트와 만년필" loading="eager"></div><strong>박물관</strong></a>
+<a class="magCard" href="#money"><div class="magMedia"><img src="images/money.jpg" alt="커튼 그림자가 진 의자 위 커피잔" loading="eager"></div><strong>경제 관념 다듬기</strong></a>
+<a class="magCard" href="#dictionary"><div class="magMedia"><img src="images/dictionary.jpg" alt="신문과 노트, 커피가 놓인 나무 테이블" loading="eager"></div><strong>경제 사전</strong></a>
+<a class="magCard" href="#baek"><div class="magMedia"><img src="images/baek.jpg" alt="약병과 알약이 놓인 흰색 배경" loading="eager"></div><strong>백천귀해</strong></a>
+<a class="magCard" href="#flow"><div class="magMedia"><img src="images/flow.jpg" alt="커피잔과 펼쳐진 신문" loading="eager"></div><strong>신문 요약 및 흐름 형성</strong></a>
 </nav>
 <section class="homeBaek" id="homeBaek" aria-label="백천귀해 오늘의 약 특징" hidden>
   <p class="kicker">Baekcheon · Feature</p>
