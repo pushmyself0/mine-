@@ -382,6 +382,14 @@ dialog.pdfDlg .pdfBody img{display:block;width:100%;max-width:780px;height:auto;
 .baekBridge .path{font-size:13px;color:var(--muted);margin-bottom:6px}
 .baekCrossRow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .baekStatChip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;color:var(--muted);background:#fff}
+.baekCaseCard{border:1px solid var(--line);border-radius:12px;padding:18px 18px 14px;background:#fff;margin:10px 0 14px}
+.baekCaseCard .who{font-family:var(--serif);font-size:18px;font-weight:700;margin:0 0 8px}
+.baekCaseCard .scene{margin:0;font-size:14.5px;line-height:1.7;color:#2b2926;white-space:pre-wrap}
+.baekCaseChoices{display:grid;gap:8px;margin:12px 0}
+.baekCaseChoices button{text-align:left;padding:12px 14px;width:100%}
+.baekCaseChoices button.correct{border-color:#1f7a4c;background:#eaf6ef;color:#145c38}
+.baekCaseChoices button.wrong{border-color:#b42318;background:#fdecec;color:#8a1c14}
+.baekCaseChoices button:disabled{opacity:1;cursor:default}
 #baekPage main,#baekPage{max-width:920px}
 .chipWrap{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .termChip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-size:13px;font-weight:600;border:0}
@@ -587,6 +595,7 @@ button.photoThumb:hover{border-color:var(--blue)}
 <div class="dictTabs" role="tablist" aria-label="백천귀해 보기 전환">
   <button type="button" role="tab" id="baekTabBtnSearch" aria-selected="true">검색</button>
   <button type="button" role="tab" id="baekTabBtnQuiz" aria-selected="false">퀴즈</button>
+  <button type="button" role="tab" id="baekTabBtnCase" aria-selected="false">가상환자</button>
   <button type="button" role="tab" id="baekTabBtnDaily" aria-selected="false">오늘</button>
   <button type="button" role="tab" id="baekTabBtnCompare" aria-selected="false">비교</button>
   <button type="button" role="tab" id="baekTabBtnBridge" aria-selected="false">연결</button>
@@ -646,6 +655,36 @@ button.photoThumb:hover{border-color:var(--blue)}
         <button type="button" id="baekQuizAgain">다시 (약함)</button>
         <button type="button" id="baekQuizGood" class="primary">알았음</button>
         <button type="button" id="baekQuizOpen">카드 열기</button>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+<div id="baekTabCase" hidden>
+<section>
+  <p class="intro" style="margin-top:0">가상의 환자를 읽고, 백천귀해 카드 기준으로 가장 잘 맞는 약을 고르세요. 실제 처방·진료가 아닙니다.</p>
+  <div class="baekActions">
+    <button type="button" id="baekCaseNext" class="primary">새 환자</button>
+  </div>
+  <div id="baekCaseEmpty" class="formNotice" hidden>임상 용도가 적힌 약 카드가 더 필요해요.</div>
+  <div id="baekCaseBox" hidden>
+    <p id="baekCaseMeta" class="baekMeta"></p>
+    <div class="baekCaseCard">
+      <p id="baekCaseWho" class="who"></p>
+      <p id="baekCaseScene" class="scene"></p>
+    </div>
+    <p class="formNotice">질문: 이 가상 환자에게 공부 카드상 가장 잘 맞는 약은?</p>
+    <div id="baekCaseChoices" class="baekCaseChoices"></div>
+    <div id="baekCaseFeedback" class="baekQuizAnswer" hidden>
+      <h3>정답 카드</h3>
+      <p id="baekCaseAnswerName" class="plain"></p>
+      <h3>왜 이 카드인가</h3>
+      <p id="baekCaseWhy" class="entryText" style="white-space:pre-wrap"></p>
+      <div class="baekQuizBtns">
+        <button type="button" id="baekCaseAgain">다시 (약함)</button>
+        <button type="button" id="baekCaseGood" class="primary">알았음</button>
+        <button type="button" id="baekCaseOpen">카드 열기</button>
+        <button type="button" id="baekCaseAnother">다음 환자</button>
       </div>
     </div>
   </div>
@@ -2763,7 +2802,7 @@ el('openDailyBtn').onclick=()=>openDailyGate(false);
 })();
 
 /* ---------- 백천귀해: 검색·연관·퀴즈·오늘(SR)·비교·교차연결 ---------- */
-const baekState={terms:null,source:'',loading:null,tab:'search',compareIds:[],quizQueue:[],quizIdx:0,quizCur:null,quizForcedId:null,dailyIds:[],bridgeSeed:0};
+const baekState={terms:null,source:'',loading:null,tab:'search',compareIds:[],quizQueue:[],quizIdx:0,quizCur:null,quizForcedId:null,dailyIds:[],bridgeSeed:0,caseCur:null,caseChoices:[],caseAnswered:false};
 const BAEK_SR_KEY='baek-sr-v1';
 const BAEK_STREAK_KEY='baek-streak-v1';
 const BAEK_DAILY_N=8;
@@ -2946,20 +2985,21 @@ function baekBridgePairs(){
 let baekOpenId=null;
 function setBaekTab(tab){
   baekState.tab=tab;
-  const map={search:'baekTabSearch',quiz:'baekTabQuiz',daily:'baekTabDaily',compare:'baekTabCompare',bridge:'baekTabBridge'};
-  const btns={search:'baekTabBtnSearch',quiz:'baekTabBtnQuiz',daily:'baekTabBtnDaily',compare:'baekTabBtnCompare',bridge:'baekTabBtnBridge'};
+  const map={search:'baekTabSearch',quiz:'baekTabQuiz',case:'baekTabCase',daily:'baekTabDaily',compare:'baekTabCompare',bridge:'baekTabBridge'};
+  const btns={search:'baekTabBtnSearch',quiz:'baekTabBtnQuiz',case:'baekTabBtnCase',daily:'baekTabBtnDaily',compare:'baekTabBtnCompare',bridge:'baekTabBtnBridge'};
   Object.keys(map).forEach(k=>{
     const p=el(map[k]);if(p)p.hidden=k!==tab;
     const b=el(btns[k]);if(b)b.setAttribute('aria-selected',k===tab?'true':'false');
   });
   if(tab==='quiz')baekQuizStart();
+  if(tab==='case')baekCaseStart();
   if(tab==='daily')baekRenderDaily();
   if(tab==='compare')baekRenderCompare();
   if(tab==='bridge')baekRenderBridge();
 }
 function openBaekPage(opts){
   opts=opts||{};
-  [['baekTabBtnSearch','search'],['baekTabBtnQuiz','quiz'],['baekTabBtnDaily','daily'],['baekTabBtnCompare','compare'],['baekTabBtnBridge','bridge']].forEach(([id,tab])=>{
+  [['baekTabBtnSearch','search'],['baekTabBtnQuiz','quiz'],['baekTabBtnCase','case'],['baekTabBtnDaily','daily'],['baekTabBtnCompare','compare'],['baekTabBtnBridge','bridge']].forEach(([id,tab])=>{
     const b=el(id);if(b&&!b._bound){b._bound=true;b.onclick=()=>setBaekTab(tab)}
   });
   const find=el('baekFind');
@@ -2968,7 +3008,7 @@ function openBaekPage(opts){
   if(cf&&!cf._bound){cf._bound=true;cf.oninput=()=>baekRenderCompareSuggest()}
   const bf=el('baekBridgeFind');
   if(bf&&!bf._bound){bf._bound=true;bf.oninput=()=>baekRenderBridgeSuggest()}
-  [['baekQuizReveal',()=>baekQuizReveal()],['baekQuizSkip',()=>baekQuizNext(true)],['baekQuizAgain',()=>baekQuizGrade(false)],['baekQuizGood',()=>baekQuizGrade(true)],['baekQuizOpen',()=>{if(baekState.quizCur){setBaekTab('search');baekOpen(baekState.quizCur)}}],['baekDailyStart',()=>{baekBuildDailyIds();baekState.quizForcedId=null;baekState.quizQueue=baekState.dailyIds.slice();baekState.quizIdx=0;setBaekTab('quiz')}],['baekDailyRefresh',()=>{baekBuildDailyIds();baekRenderDaily()}],['baekBridgeReroll',()=>{baekState.bridgeSeed++;baekRenderBridge()}],['baekToCompareBtn',()=>{if(!baekOpenId)return;baekAddCompare(baekOpenId);setBaekTab('compare')}],['baekQuizThisBtn',()=>{if(!baekOpenId)return;baekState.quizForcedId=baekOpenId;setBaekTab('quiz')}]].forEach(([id,fn])=>{
+  [['baekQuizReveal',()=>baekQuizReveal()],['baekQuizSkip',()=>baekQuizNext(true)],['baekQuizAgain',()=>baekQuizGrade(false)],['baekQuizGood',()=>baekQuizGrade(true)],['baekQuizOpen',()=>{if(baekState.quizCur){setBaekTab('search');baekOpen(baekState.quizCur)}}],['baekDailyStart',()=>{baekBuildDailyIds();baekState.quizForcedId=null;baekState.quizQueue=baekState.dailyIds.slice();baekState.quizIdx=0;setBaekTab('quiz')}],['baekDailyRefresh',()=>{baekBuildDailyIds();baekRenderDaily()}],['baekBridgeReroll',()=>{baekState.bridgeSeed++;baekRenderBridge()}],['baekToCompareBtn',()=>{if(!baekOpenId)return;baekAddCompare(baekOpenId);setBaekTab('compare')}],['baekQuizThisBtn',()=>{if(!baekOpenId)return;baekState.quizForcedId=baekOpenId;setBaekTab('quiz')}],['baekCaseNext',()=>baekCaseStart(true)],['baekCaseAnother',()=>baekCaseStart(true)],['baekCaseAgain',()=>{if(baekState.caseCur)baekMark(baekState.caseCur.id,false);baekCaseStart(true);baekRenderDailyStats()}],['baekCaseGood',()=>{if(baekState.caseCur)baekMark(baekState.caseCur.id,true);baekCaseStart(true);baekRenderDailyStats()}],['baekCaseOpen',()=>{if(baekState.caseCur){setBaekTab('search');baekOpen(baekState.caseCur)}}]].forEach(([id,fn])=>{
     const b=el(id);if(b&&!b._bound){b._bound=true;b.onclick=fn}
   });
   const dailyBtn=el('openBaekDailyBtn');
@@ -3051,6 +3091,125 @@ function baekOpen(t){
     b.title=why;cross.append(b);
   });
   el('baekView').scrollIntoView({behavior:'smooth',block:'start'});
+}
+const BAEK_CASE_SUBJ=new Set(['약리학','약물치료학','의약화학','병태생리학','면역학','예방약학']);
+const BAEK_CASE_PEOPLE=[
+  ['김도윤',28,'남'],['이서연',34,'여'],['박준호',46,'남'],['최유나',52,'여'],['정민재',61,'남'],
+  ['한소희',39,'여'],['오태양',23,'남'],['윤지아',57,'여'],['강현우',71,'남'],['신예린',44,'여']
+];
+function baekShuffle(arr){
+  const a=arr.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  return a;
+}
+function baekCasePool(){
+  return getBaekTerms().filter(t=>{
+    if(!BAEK_CASE_SUBJ.has(t.subject))return false;
+    const use=String(t.use||'').trim();
+    if(use.length<8||use==='자료에 없음')return false;
+    const name=t.name||'';
+    if(/NMR|TOF|HPLC|GC |IR |사중극|화학적이동|운반기체|모세관|시료전처리|질소법칙|EI |FT-MS|MALDI|Weinreb|그리냐르|피리딘|N-옥사이드|실릴보호|디아조화|POCl|mCPBA|할로겐-금속|Pd커플|스즈키|치치바빈|만니히|노르만|LDA |유기인제/.test(name))return false;
+    return true;
+  });
+}
+function baekCaseHint(t){
+  const note=String(t.note||'');
+  const bits=[];
+  if(/금기|주의|피하|주사|경구|BBB|간독|신독|호흡억제|EPS|세로토닌/.test(note)){
+    const m=note.split(/[.\n]/).map(s=>s.trim()).filter(s=>/금기|주의|피하|주사|간독|신독|호흡억제|EPS|세로토닌|BBB/.test(s));
+    if(m[0])bits.push(m[0].slice(0,90));
+  }
+  return bits[0]||'';
+}
+function baekRedact(text,drugName){
+  let s=String(text||'');
+  const names=[drugName].concat(String(drugName||'').split(/[·\/(]/).map(x=>x.replace(/\)/g,'').trim())).filter(x=>x&&x.length>=2);
+  for(const n of names){
+    const re=new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');
+    s=s.replace(re,'[약물]');
+  }
+  return s.replace(/\s+/g,' ').trim();
+}
+function baekBuildCase(){
+  const pool=baekCasePool();
+  if(pool.length<4)return null;
+  const answer=pool[Math.floor(Math.random()*pool.length)];
+  const useLine=baekRedact((String(answer.use||'').split(/[.\n]/).map(s=>s.trim()).filter(Boolean)[0]||answer.use),answer.name);
+  const mechBit=baekRedact((String(answer.stem||'').split(/[.\n]/).map(s=>s.trim()).filter(Boolean)[0]||''),answer.name);
+  const person=BAEK_CASE_PEOPLE[Math.floor(Math.random()*BAEK_CASE_PEOPLE.length)];
+  const hint=baekRedact(baekCaseHint(answer),answer.name);
+  const job=['회사원','대학원생','자영업','교사','퇴직 후 여행 준비 중','야간 근무가 많은 간호사'][Math.floor(Math.random()*6)];
+  const openers=[
+    '약국·병동 실습처럼 가상 상담실에 왔다.',
+    '외래 가상 케이스다.',
+    '야간 당직 중에 만난 가상 환자다.'
+  ];
+  const scene=[
+    person[0]+' 씨('+person[1]+'세·'+person[2]+') · '+job+'.',
+    openers[Math.floor(Math.random()*openers.length)],
+    '호소/상황: '+useLine+(useLine.endsWith('.')?'':'.'),
+    mechBit?('관련 기전 힌트(약물명 가림): '+mechBit+(mechBit.endsWith('.')?'':'.')):'',
+    hint?('주의 메모: '+hint+(hint.endsWith('.')?'':'.')):'',
+    '공부용 가상 사례 · 실제 처방 아님.'
+  ].filter(Boolean).join('\n');
+  const same=pool.filter(t=>t.id!==answer.id&&t.subject===answer.subject);
+  const other=pool.filter(t=>t.id!==answer.id&&t.subject!==answer.subject);
+  const distractors=baekShuffle(same.concat(baekShuffle(other))).filter(t=>t.id!==answer.id).slice(0,3);
+  while(distractors.length<3){
+    const r=pool[Math.floor(Math.random()*pool.length)];
+    if(r.id!==answer.id&&!distractors.some(d=>d.id===r.id))distractors.push(r);
+  }
+  const choices=baekShuffle([answer].concat(distractors.slice(0,3)));
+  return {answer,person,scene,choices,why:(answer.use||'')+'\n\n'+(answer.stem||'')};
+}
+function baekCaseStart(force){
+  const empty=el('baekCaseEmpty'),box=el('baekCaseBox');
+  if(!getBaekTerms().length){empty.hidden=false;box.hidden=true;empty.textContent='카드를 불러오는 중이에요.';return}
+  if(!force&&baekState.caseCur&&!baekState.caseAnswered){baekCaseRender();return}
+  const built=baekBuildCase();
+  if(!built){empty.hidden=false;box.hidden=true;return}
+  empty.hidden=true;box.hidden=false;
+  baekState.caseCur=built.answer;
+  baekState.caseChoices=built.choices;
+  baekState.caseAnswered=false;
+  baekState._caseScene=built.scene;
+  baekState._caseWhy=built.why;
+  baekState._casePerson=built.person;
+  baekCaseRender();
+}
+function baekCaseRender(){
+  const t=baekState.caseCur;if(!t)return;
+  const p=baekState._casePerson||['가상환자','—','—'];
+  el('baekCaseMeta').textContent='가상 · 공부용 · 출처 카드 과목: '+(t.subject||'');
+  el('baekCaseWho').textContent=p[0]+' · '+p[1]+'세 · '+p[2];
+  el('baekCaseScene').textContent=baekState._caseScene||'';
+  const box=el('baekCaseChoices');box.replaceChildren();
+  el('baekCaseFeedback').hidden=true;
+  baekState.caseChoices.forEach(c=>{
+    const b=button(c.name,()=>baekCasePick(c));
+    b.disabled=!!baekState.caseAnswered;
+    if(baekState.caseAnswered){
+      if(c.id===t.id)b.classList.add('correct');
+    }
+    box.append(b);
+  });
+}
+function baekCasePick(choice){
+  if(baekState.caseAnswered||!baekState.caseCur)return;
+  baekState.caseAnswered=true;
+  const ok=choice.id===baekState.caseCur.id;
+  baekMark(baekState.caseCur.id,ok);
+  baekRenderDailyStats();
+  const box=el('baekCaseChoices');
+  [...box.querySelectorAll('button')].forEach(b=>{
+    b.disabled=true;
+    const name=b.textContent;
+    if(name===baekState.caseCur.name)b.classList.add('correct');
+    if(name===choice.name&&!ok)b.classList.add('wrong');
+  });
+  el('baekCaseAnswerName').textContent=baekState.caseCur.name+(ok?' (정답)':' (정답은 이쪽)');
+  el('baekCaseWhy').textContent=baekState._caseWhy||'';
+  el('baekCaseFeedback').hidden=false;
 }
 function baekQuizStart(){
   const empty=el('baekQuizEmpty'),box=el('baekQuizBox');
