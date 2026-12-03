@@ -1,6 +1,6 @@
 {
-  "source": "생약학(2) + 면역학 + 예방약학(2) + 4-2 RO + 병태3 + 이응석 + PPT/약치 + Temp + 약리유전체학 (공부 보조용)",
-  "count": 224,
+  "source": "의약화학(3) + 생약학(2) + 면역학 + 예방약학(2) + 4-2 RO + 병태3 + 이응석 + PPT/약치 + Temp + 약리유전체학 (공부 보조용)",
+  "count": 244,
   "ingest_note": "Temp PDF 파일명과 본문이 뒤섞인 경우가 있어, 카드 출처는 본문 제목 기준으로 표기. goodnotes.zip·빈 PDF·손상 PDF는 제외.",
   "terms": [
     {
@@ -3328,6 +3328,303 @@
       "related": [
         "치자",
         "황련"
+      ]
+    },
+    {
+      "id": "baek-mc3-01",
+      "name": "시메티딘 개발",
+      "subject": "의약화학",
+      "stem": "H2 길항(역효능제) cimetidine 개발에서 guanidine 이온화를 줄이면 H2 결합↑. EWG(특히 -CN)로 이온화를 막는다.",
+      "mechanism": "히스타민→metiamide→cimetidine 경로에서 아민에 EWG.\n작용방식: inverse agonist(기출).\n기존 시메티딘 카드와 연결해 SAR 포인트만 보강.",
+      "use": "항궤양 H2 차단제 설계사.",
+      "note": "중간: 이온화 감소 치환기 정답 -CN.",
+      "source": "의약화학(3) 중간 복원 · 기말 기출체크",
+      "related": [
+        "시메티딘",
+        "역효능제",
+        "오메프라졸"
+      ]
+    },
+    {
+      "id": "baek-mc3-02",
+      "name": "테르페나딘",
+      "subject": "의약화학",
+      "stem": "항히스타민. 대사되어 활성 fexofenadine이 된다. 중간에서 활성대사 부위 구조문제로 출제.",
+      "mechanism": "전신 항히스타민 SAR: 두 aryl은 다른 평면, 측쇄 3차아민 pKa≈8.5–10, X=N/CH/CHO 등.\n아릴 2개가 히스타민 imidazole과 동일하다는 보기는 오답.",
+      "use": "2세대 항히스타민·대사 이해.",
+      "note": "자몽주스–terfenadine QT 독성과도 연결.",
+      "source": "의약화학(3) 중간 복원",
+      "related": [
+        "시메티딘 개발",
+        "자몽주스 상호작용",
+        "IgE"
+      ]
+    },
+    {
+      "id": "baek-mc3-03",
+      "name": "이부프로펜",
+      "subject": "의약화학",
+      "stem": "Arylpropionic acid계 NSAID. 광학이성질체 존재. 항염·해열진통.",
+      "mechanism": "arylalkanoic acid 항염증 축. 아세트아미노펜은 항염 없이 해열진통(기출 대비).\n피록시캄: enolic acid·benzothiazine.",
+      "use": "NSAIDs SAR 분류.",
+      "note": "중간: arylpropionic=ibuprofen.",
+      "source": "의약화학(3) 중간 복원",
+      "related": [
+        "피록시캄",
+        "아세트아미노펜",
+        "아스피린"
+      ]
+    },
+    {
+      "id": "baek-mc3-04",
+      "name": "피록시캄",
+      "subject": "의약화학",
+      "stem": "Enolic acid계 항염진통. 분자 내 benzothiazine 구조(기출).",
+      "mechanism": "NSAIDs 화학분류에서 diclofenac·naproxen·indomethacin 등과 구분.",
+      "use": "항염증진통.",
+      "note": "중간 enolic acid+benzothiazine=piroxicam.",
+      "source": "의약화학(3) 중간 복원",
+      "related": [
+        "이부프로펜",
+        "아스피린"
+      ]
+    },
+    {
+      "id": "baek-mc3-05",
+      "name": "베자피브레이트",
+      "subject": "의약화학",
+      "stem": "Aryloxyisobutyric acid 약리단의 fibrate. 중성지방↓에 특히 강함.",
+      "mechanism": "지질단백 lipase 자극·TG 배출↑. isobutyric acid 필수, 생체내 가수분해(prodrug 성격).\npara-Cl이면 반감기↑. 중간 구조문제 정답 bezafibrate.",
+      "use": "고중성지방혈증.",
+      "note": "Ezetimibe는 para-F로 생체안정성↑(기출). Statin 중 atorva는 미생물 유래 HMGRi 아님.",
+      "source": "의약화학(3) 중간 복원 · 중간 정리",
+      "related": [
+        "페노피브레이트",
+        "에제티미브",
+        "심바스타틴"
+      ]
+    },
+    {
+      "id": "baek-mc3-06",
+      "name": "글리메피리드",
+      "subject": "의약화학",
+      "stem": "설포닐유레아. 저혈당 유발 위험이 가장 낮은 SU로 기출.",
+      "mechanism": "Glyburide=SU 계열. 1세대 SU 구조–활성 비교 문제와 함께 출제.\nDPP-IV 억제제 예: sitagliptin. 인슐린 감수성↑: rosiglitazone.",
+      "use": "2형당뇨 경구제 SAR.",
+      "note": "중간 반복 출제: glimepiride.",
+      "source": "의약화학(3) 중간 복원",
+      "related": [
+        "설포닐유레아",
+        "시타글립틴",
+        "로시글리타존",
+        "메트포르민"
+      ]
+    },
+    {
+      "id": "baek-mc3-07",
+      "name": "시타글립틴",
+      "subject": "의약화학",
+      "stem": "DPP-IV 억제제. 중간 구조문제로 출제.",
+      "mechanism": "인크레틴 분해 효소 억제 축(수업 범위). SU·TZD와 대비해 암기.",
+      "use": "2형당뇨.",
+      "note": "GLP-1 작용제 카드와 연결 복습.",
+      "source": "의약화학(3) 중간 복원",
+      "related": [
+        "글리메피리드",
+        "GLP-1 수용체작용제",
+        "메트포르민"
+      ]
+    },
+    {
+      "id": "baek-mc3-08",
+      "name": "로시글리타존",
+      "subject": "의약화학",
+      "stem": "인슐린 감수성을 높이는 TZD. 중간 구조문제 정답.",
+      "mechanism": "당뇨 경구제 중 insulin sensitizer 축.",
+      "use": "2형당뇨.",
+      "note": "SU(저혈당)와 기전 구분.",
+      "source": "의약화학(3) 중간 복원",
+      "related": [
+        "글리메피리드",
+        "시타글립틴",
+        "메트포르민"
+      ]
+    },
+    {
+      "id": "baek-mc3-09",
+      "name": "타목시펜",
+      "subject": "의약화학",
+      "stem": "중심골격 triphenylethylene(기출). SERM 축 유방암 치료.",
+      "mechanism": "중간: Tamoxifen 중심골격=Triphenylethylene.",
+      "use": "호르몬 반응성 유방암.",
+      "note": "의약3 중간 단골 구조.",
+      "source": "의약화학(3) 중간 복원",
+      "related": [
+        "메토트렉세이트",
+        "이매티닙"
+      ]
+    },
+    {
+      "id": "baek-mc3-10",
+      "name": "퀴놀론",
+      "subject": "의약화학",
+      "stem": "DNA gyrase·topo IV 억제로 DNA 합성 저해. C6-F가 투과·항균력↑.",
+      "mechanism": "SAR: 1번 cyclopropyl↑항균, 2번 치환↓, 7번 hetero↑, 6-F 투과↑.\nCipro 활성 우수. Ofloxacin도 기출 구조.\n오답 보기: C6-F가 GABA↓로 CNS↓라는 식의 왜곡 주의.",
+      "use": "항균(광범위).",
+      "note": "기말: gyrase/topo4=퀴놀론.",
+      "source": "의약화학(3) 기말 기출체크 · 사요나라",
+      "related": [
+        "시프로플록사신",
+        "설파메톡사졸-트리메토프림",
+        "약물 상승작용"
+      ]
+    },
+    {
+      "id": "baek-mc3-11",
+      "name": "메트로니다졸",
+      "subject": "의약화학",
+      "stem": "Nitroimidazole 항원충. 혐기미생물이 hydroxylamine 대사체로 활성화→ROS로 DNA 공격.",
+      "mechanism": "전구약물성 활성화. 기생충/혐기 감염.\nPyrimethamine: DHFR↓로 THF 합성 억제(항말라리아). Praziquantel은 항말라리아 아님.",
+      "use": "원충·혐기균.",
+      "note": "기말 nitroimidazole=metronidazole.",
+      "source": "의약화학(3) 기말 기출체크",
+      "related": [
+        "피리메타민",
+        "퀴놀론"
+      ]
+    },
+    {
+      "id": "baek-mc3-12",
+      "name": "피리메타민",
+      "subject": "의약화학",
+      "stem": "강력한 DHFR 저해제. tetrahydrofolate 합성 억제로 원충(말라리아) 사멸.",
+      "mechanism": "엽산 경로: sulfa(DHPS)·trimethoprim/pyrimethamine(DHFR) 순차차단과 대비.",
+      "use": "항말라리아.",
+      "note": "기말 구조문제 단골.",
+      "source": "의약화학(3) 기말 기출체크 · 사요나라",
+      "related": [
+        "메트로니다졸",
+        "설파메톡사졸-트리메토프림",
+        "메토트렉세이트"
+      ]
+    },
+    {
+      "id": "baek-mc3-13",
+      "name": "테르비나핀",
+      "subject": "의약화학",
+      "stem": "Allylamine 항진균. squalene epoxidase 저해→ergosterol 합성↓.",
+      "mechanism": "Azole은 14α-demethylase. Griseofulvin은 ergosterol 경로가 아니라 tubulin·핵분열 억제.\nKetoconazole 약리단: imidazole ring. Fluconazole: 1,2,4-triazole 2개·전신 칸디다.",
+      "use": "피부진균 등.",
+      "note": "기말: squalene epoxidase=terbinafine.",
+      "source": "의약화학(3) 기말 기출체크",
+      "related": [
+        "케토코나졸",
+        "플루코나졸",
+        "그리세오풀빈"
+      ]
+    },
+    {
+      "id": "baek-mc3-14",
+      "name": "케토코나졸",
+      "subject": "의약화학",
+      "stem": "Imidazole azole. 14α-demethylase 저해로 ergosterol↓. 활성에 imidazole ring 필수(기출).",
+      "mechanism": "Azole 공통 작용점 14α-demethylase. Triazole 예: fluconazole, itraconazole.",
+      "use": "항진균.",
+      "note": "CYP 억제·약물상호작용도 약치와 연결.",
+      "source": "의약화학(3) 기말 기출체크",
+      "related": [
+        "테르비나핀",
+        "플루코나졸",
+        "이트라코나졸"
+      ]
+    },
+    {
+      "id": "baek-mc3-15",
+      "name": "다프손",
+      "subject": "의약화학",
+      "stem": "Diaryl sulfone. 나병에 가장 유효한 단일치료제로 기출.",
+      "mechanism": "나병 1차. 2차 예: clofazimine.\n결핵 1차 isoniazid: isonicotinic acid 유도체, 항산성 소실.",
+      "use": "나병.",
+      "note": "기말 diaryl sulfone=dapsone.",
+      "source": "의약화학(3) 기말 기출체크",
+      "related": [
+        "이소니아지드",
+        "리팜핀"
+      ]
+    },
+    {
+      "id": "baek-mc3-16",
+      "name": "이매티닙",
+      "subject": "의약화학",
+      "stem": "CML에 쓰는 Bcr-Abl 신호전달 억제제(Gleevec). 알킬화·유사분열억제가 아님.",
+      "mechanism": "Abl kinase gatekeeper Thr과 H결합 부위, 형태 고정·선택성 부위가 구조문제로 출제.\nGemcitabine: DNA pol 길항(급성 비림프구성 백혈병).",
+      "use": "만성골수성백혈병.",
+      "note": "기말 작용기전=신호전달 억제제.",
+      "source": "의약화학(3) 기말 기출체크",
+      "related": [
+        "겜시타빈",
+        "메토트렉세이트",
+        "사이클로포스파마이드"
+      ]
+    },
+    {
+      "id": "baek-mc3-17",
+      "name": "사이클로포스파마이드",
+      "subject": "의약화학",
+      "stem": "알킬화 항암. 활성형 phosphoramide mustard. CYP 산화·β-elimination 후 표적과 공유결합.",
+      "mechanism": "기말: 활성형=phosphoramide mustard.\n공유결합 활성 약물 보기에도 등장(lansoprazole·cefaclor와 함께).",
+      "use": "항암 화학요법.",
+      "note": "대사길항(6-MP·5-FU·cytarabine)과 구분. Irinotecan은 topo 억제.",
+      "source": "의약화학(3) 기말 기출체크 · 사요나라",
+      "related": [
+        "이매티닙",
+        "메토트렉세이트",
+        "6-메르캅토퓨린"
+      ]
+    },
+    {
+      "id": "baek-mc3-18",
+      "name": "겜시타빈",
+      "subject": "의약화학",
+      "stem": "급성 비림프구성 백혈병 등에 쓰는 DNA 중합효소 길항(대사길항 축).",
+      "mechanism": "기말: gemcitabine 기전=DNA pol antagonist.\nAnthracycline 예: doxorubicin.",
+      "use": "항암.",
+      "note": "Imatinib(신호)과 대비 암기.",
+      "source": "의약화학(3) 기말 기출체크",
+      "related": [
+        "이매티닙",
+        "사이클로포스파마이드",
+        "아시클로버"
+      ]
+    },
+    {
+      "id": "baek-mc3-19",
+      "name": "라미부딘",
+      "subject": "의약화학",
+      "stem": "Cytidine 유도체·oxathiolane. NRTI(역전사효소 대사길항).",
+      "mechanism": "Zidovudine·FTC·ddC 등과 RTI. Nevirapine·acyclovir는 RTI(대사길항)로 묶이면 오답 가능.\nOseltamivir: neuraminidase. Acyclovir: guanosine+개환당, triphosphate 활성, TK/DNA pol.",
+      "use": "HIV/HBV 등 항바이러스.",
+      "note": "Valacyclovir·famciclovir는 esterase로 활성화되는 전구약 축.",
+      "source": "의약화학(3) 기말 기출체크",
+      "related": [
+        "아시클로버",
+        "오셀타미비르",
+        "퀴놀론"
+      ]
+    },
+    {
+      "id": "baek-mc3-20",
+      "name": "그리세오풀빈",
+      "subject": "의약화학",
+      "stem": "항진균이지만 ergosterol 합성을 억제하지 않는다. Tubulin 결합·핵분열(감수분열) 억제.",
+      "mechanism": "Azole·allylamine·amorolfine과 대비되는 기전.\n기말: ergosterol 경로 아닌 항진균=griseofulvin.",
+      "use": "피부진균(경구).",
+      "note": "Terbinafine·ketoconazole과 함께 분류표로 외우기.",
+      "source": "의약화학(3) 기말 기출체크 · 사요나라",
+      "related": [
+        "테르비나핀",
+        "케토코나졸",
+        "플루코나졸"
       ]
     }
   ]
