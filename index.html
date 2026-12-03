@@ -391,6 +391,19 @@ dialog.pdfDlg .pdfBody img{display:block;width:100%;max-width:780px;height:auto;
 .baekCaseChoices button.wrong{border-color:#b42318;background:#fdecec;color:#8a1c14}
 .baekCaseChoices button:disabled{opacity:1;cursor:default}
 #baekPage main,#baekPage{max-width:920px}
+.homeBaek{
+  margin-top:48px;padding-top:28px;border-top:1px solid var(--line);
+  max-width:920px;
+}
+.homeBaek .kicker{margin:0 0 8px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.homeBaek .homeBaekTitle{font-family:var(--serif);font-size:28px;font-weight:700;margin:0 0 6px;letter-spacing:-.02em}
+.homeBaek .homeBaekSubj{margin:0 0 14px;font-size:13px;color:var(--muted)}
+.homeBaek .homeBaekStem{margin:0 0 16px;font-size:16px;line-height:1.7;color:#1d1b18}
+.homeBaek .feats{display:grid;gap:10px;margin:0 0 16px}
+.homeBaek .feat{padding:12px 14px;border-left:3px solid var(--blue);background:var(--blue-soft);border-radius:0 8px 8px 0}
+.homeBaek .feat b{display:block;font-size:12px;letter-spacing:.06em;color:var(--muted);margin-bottom:4px;font-weight:650}
+.homeBaek .feat p{margin:0;font-size:14px;line-height:1.65;white-space:pre-wrap}
+.homeBaek .homeBaekActs{display:flex;flex-wrap:wrap;gap:8px}
 .chipWrap{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .termChip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-size:13px;font-weight:600;border:0}
 .termChip button{border:0;background:transparent;padding:0 2px;color:var(--blue);font-weight:700;line-height:1}
@@ -532,7 +545,19 @@ button.photoThumb:hover{border-color:var(--blue)}
 <a class="magCard colB" href="#money"><div class="magMedia"><img src="images/money.jpg" alt="커튼 그림자가 진 의자 위 커피잔" loading="eager"></div><strong>경제 관념 다듬기</strong></a>
 <a class="magCard colC" href="#dictionary"><div class="magMedia"><img src="images/dictionary.jpg" alt="신문과 노트, 커피가 놓인 나무 테이블" loading="eager"></div><strong>경제 사전</strong></a>
 <a class="magCard colD" href="#baek"><div class="magMedia"><img src="images/baek.jpg" alt="약병과 알약이 놓인 흰색 배경" loading="eager"></div><strong>백천귀해</strong></a>
-</nav></main>
+</nav>
+<section class="homeBaek" id="homeBaek" aria-label="백천귀해 오늘의 약 특징" hidden>
+  <p class="kicker">Baekcheon · Feature</p>
+  <h2 class="homeBaekTitle" id="homeBaekName"></h2>
+  <p class="homeBaekSubj" id="homeBaekSubj"></p>
+  <p class="homeBaekStem" id="homeBaekStem"></p>
+  <div class="feats" id="homeBaekFeats"></div>
+  <div class="homeBaekActs">
+    <a class="primary" id="homeBaekOpen" href="#baek" style="display:inline-block;padding:8px 15px;border-radius:8px;text-decoration:none;color:#fff;background:var(--blue);border:1px solid var(--blue);font-weight:600">카드 전체 보기</a>
+    <button type="button" id="homeBaekReroll">다른 약</button>
+  </div>
+</section>
+</main>
 <main id="dictionary" hidden>
 <h1>경제 사전</h1>
 <div class="dictTabs" role="tablist" aria-label="경제 사전 보기 전환">
@@ -1293,6 +1318,7 @@ function route(){
     dictStart();
   }
   if(isBaek)openBaekPage();
+  if(isHome)homeBaekRender();
   if(isNews)openNewsPage();
   if(isMuseum)renderMuseum();
   if(isMoney)renderLedger();
@@ -2802,7 +2828,59 @@ el('openDailyBtn').onclick=()=>openDailyGate(false);
 })();
 
 /* ---------- 백천귀해: 검색·연관·퀴즈·오늘(SR)·비교·교차연결 ---------- */
-const baekState={terms:null,source:'',loading:null,tab:'search',compareIds:[],quizQueue:[],quizIdx:0,quizCur:null,quizForcedId:null,dailyIds:[],bridgeSeed:0,caseCur:null,caseChoices:[],caseAnswered:false};
+const baekState={terms:null,source:'',loading:null,tab:'search',compareIds:[],quizQueue:[],quizIdx:0,quizCur:null,quizForcedId:null,dailyIds:[],bridgeSeed:0,caseCur:null,caseChoices:[],caseAnswered:false,homePickId:null,homeReroll:0};
+function baekFeaturePool(){
+  return getBaekTerms().filter(t=>{
+    const stem=String(t.stem||'').trim();
+    const use=String(t.use||'').trim();
+    return stem.length>=12&&use.length>=4;
+  });
+}
+function baekPickHomeTerm(force){
+  const pool=baekFeaturePool();
+  if(!pool.length)return null;
+  if(!force&&baekState.homePickId){
+    const kept=pool.find(t=>t.id===baekState.homePickId);
+    if(kept)return kept;
+  }
+  const day=todayStamp().replace(/\D/g,'');
+  const idx=(parseInt(day,10)+baekState.homeReroll)%pool.length;
+  const t=pool[idx];
+  baekState.homePickId=t.id;
+  return t;
+}
+function homeBaekRender(force){
+  const box=el('homeBaek');if(!box)return;
+  const reroll=el('homeBaekReroll');
+  if(reroll&&!reroll._bound){
+    reroll._bound=true;
+    reroll.onclick=()=>{baekState.homeReroll++;baekState.homePickId=null;homeBaekRender(true)};
+  }
+  baekLoad().then(()=>{
+    const t=baekPickHomeTerm(!!force);
+    if(!t){box.hidden=true;return}
+    box.hidden=false;
+    el('homeBaekName').textContent=t.name;
+    el('homeBaekSubj').textContent=(t.subject||'')+' · 백천귀해 '+(getBaekTerms().length)+'장 중';
+    el('homeBaekStem').textContent=t.stem||'';
+    const feats=el('homeBaekFeats');feats.replaceChildren();
+    [['기전',t.mechanism],['주로 쓰는 때',t.use],['메모',t.note]].forEach(([label,val])=>{
+      if(!val)return;
+      const d=document.createElement('div');d.className='feat';
+      d.append(node('b',label));
+      d.append(node('p',String(val).slice(0,420)+(String(val).length>420?'…':'')));
+      feats.append(d);
+    });
+    const open=el('homeBaekOpen');
+    open.onclick=(e)=>{
+      e.preventDefault();
+      baekState.tab='search';
+      location.hash='baek';
+      baekLoad().then(()=>{setBaekTab('search');const hit=baekById(t.id);if(hit){el('baekFind').value=hit.name;renderBaekList();baekOpen(hit)}});
+    };
+  }).catch(()=>{box.hidden=true});
+}
+/* ---------- 백천귀해 core ---------- */
 const BAEK_SR_KEY='baek-sr-v1';
 const BAEK_STREAK_KEY='baek-streak-v1';
 const BAEK_DAILY_N=8;
