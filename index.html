@@ -563,10 +563,10 @@ button.photoThumb:hover{border-color:var(--blue)}
 
 <main id="baekPage" hidden>
 <h1>백천귀해</h1>
-<p class="intro">약리학 · 약물치료학 · 건강기능식품 자료를 카드로 모아 두는 사전입니다. 자료에 있는 내용만 기전·용법으로 정리해 두고, 검색해서 바로 찾아봅니다. (공부 보조용 · 처방 판단용이 아닙니다)</p>
+<p class="intro">경제 사전처럼 약 카드를 모아 두는 공부용 사전입니다. PDF를 주시면 여기서 바로 검색·열람할 수 있게 올려 둡니다. (공부 보조용 · 처방 판단용이 아닙니다)</p>
 <section>
   <div class="formRow2">
-    <label>약 이름 검색<input type="search" id="baekFind" placeholder="예: 메트포르민, ACE 억제제" autocomplete="off"></label>
+    <label>약 이름 검색<input type="search" id="baekFind" placeholder="예: 오메프라졸, 와파린, 클로피도그렐" autocomplete="off"></label>
     <label>과목
       <select id="baekSubjectFilter">
         <option value="">전체</option>
@@ -583,34 +583,21 @@ button.photoThumb:hover{border-color:var(--blue)}
   <section>
     <div class="termHeadRow">
       <h2 id="baekTerm"></h2>
-      <div class="termActions baekOwner">
-        <button type="button" id="baekDeleteBtn" class="artDel">삭제</button>
-      </div>
     </div>
     <p id="baekSubjLabel" class="subj"></p>
+    <h3>한 줄 줄기</h3>
+    <p id="baekStem" class="plain"></p>
     <h3>기전</h3>
-    <p id="baekMech" class="entryText"></p>
+    <p id="baekMech" class="entryText" style="white-space:pre-wrap"></p>
     <h3>주로 쓰는 때</h3>
-    <p id="baekUse" class="entryText"></p>
+    <p id="baekUse" class="entryText" style="white-space:pre-wrap"></p>
     <h3 id="baekNoteH" hidden>메모</h3>
-    <p id="baekNote" class="entryText" hidden></p>
+    <p id="baekNote" class="entryText" hidden style="white-space:pre-wrap"></p>
     <h3>연관</h3>
     <div id="baekRelated" class="relWrap"></div>
     <small id="baekSource" class="baekMeta"></small>
   </section>
 </article>
-<section class="baekImportBox baekOwner">
-  <h2>정리본 불러오기</h2>
-  <p class="formNotice">채팅에서 받은 JSON을 붙여넣거나 파일로 불러오면 카드가 쌓입니다. 같은 이름(또는 같은 id)이 있으면 덮어씁니다.</p>
-  <textarea id="baekImportText" placeholder='[{"name":"약 이름","subject":"약리학","mechanism":"기전","use":"주로 쓰는 때","source":"파일명 p.12","related":[]}]'></textarea>
-  <div class="backupBar" style="margin-top:10px">
-    <button type="button" id="baekImportBtn" class="primary">붙여넣기 저장</button>
-    <button type="button" id="baekImportFileBtn">JSON 파일 불러오기</button>
-    <button type="button" id="baekExportBtn">백업 내려받기</button>
-    <input type="file" id="baekImportFile" accept="application/json" hidden>
-    <small id="baekImportStatus" role="status" style="align-self:center"></small>
-  </div>
-</section>
 </main>
 <main id="newsPage" hidden>
 <h1>신문 요약 및 흐름 형성</h1>
@@ -2683,54 +2670,25 @@ el('openDailyBtn').onclick=()=>openDailyGate(false);
   if(closed!==todayStamp())openDailyGate(false);
 })();
 
-/* ---------- 백천귀해 (pharmacy study dictionary, no AI) ---------- */
-const BAEK_KEY='baek-dict-v1';
+/* ---------- 백천귀해 (like economic dictionary: loads baek.json) ---------- */
 const BAEK_SUBJECTS=['약리학','약물치료학','건강기능식품'];
-function getBaekTerms(){const v=readJsonStore(BAEK_KEY,[]);return Array.isArray(v)?v:[]}
-function writeBaekTerms(list){return writeJsonStore(BAEK_KEY,list)}
+const baekState={terms:null,source:'',loading:null};
 function baekNorm(s){return String(s||'').toLowerCase().replace(/[\s\-·∙・.,()\/]/g,'')}
-function baekNormalizeItem(raw){
-  if(!raw||typeof raw!=='object')return null;
-  const name=String(raw.name||raw.term||'').trim();
-  if(!name)return null;
-  const subject=BAEK_SUBJECTS.includes(raw.subject)?raw.subject:(String(raw.subject||'').trim()||'약리학');
-  const related=Array.isArray(raw.related)?raw.related.map(x=>String(x||'').trim()).filter(Boolean).slice(0,20):[];
-  return {
-    id:String(raw.id||makeId()),
-    name,
-    subject,
-    mechanism:String(raw.mechanism||raw.mech||'').trim(),
-    use:String(raw.use||raw.indication||'').trim(),
-    note:String(raw.note||'').trim(),
-    source:String(raw.source||'').trim(),
-    related,
-    updatedAt:raw.updatedAt||new Date().toISOString()
-  };
-}
-function baekMergeImport(items){
-  const list=getBaekTerms();
-  const byId=new Map(list.map(t=>[t.id,t]));
-  const byName=new Map(list.map(t=>[baekNorm(t.name),t]));
-  let added=0,updated=0;
-  for(const raw of items){
-    const it=baekNormalizeItem(raw);if(!it)continue;
-    const prev=byId.get(it.id)||byName.get(baekNorm(it.name));
-    if(prev){
-      Object.assign(prev,{name:it.name,subject:it.subject,mechanism:it.mechanism,use:it.use,note:it.note,source:it.source,related:it.related,updatedAt:it.updatedAt});
-      byId.set(prev.id,prev);byName.set(baekNorm(prev.name),prev);updated++;
-    }else{
-      list.unshift(it);byId.set(it.id,it);byName.set(baekNorm(it.name),it);added++;
-    }
-  }
-  writeBaekTerms(list);
-  return {added,updated,total:list.length};
+function getBaekTerms(){return Array.isArray(baekState.terms)?baekState.terms:[]}
+function baekLoad(){
+  if(!baekState.loading)baekState.loading=fetch('baek.json').then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(j=>{
+    baekState.terms=Array.isArray(j.terms)?j.terms:[];
+    baekState.source=j.source||'';
+    return baekState.terms;
+  }).catch(err=>{baekState.loading=null;throw err});
+  return baekState.loading;
 }
 function baekSearch(q,subject){
   const n=baekNorm(q);
   return getBaekTerms().filter(t=>{
     if(subject&&t.subject!==subject)return false;
     if(!n)return true;
-    const blob=[t.name,t.mechanism,t.use,t.note,t.source,...(t.related||[])].join(' ');
+    const blob=[t.name,t.stem,t.mechanism,t.use,t.note,t.source,...(t.related||[])].join(' ');
     return baekNorm(blob).includes(n)||baekNorm(t.name).includes(n);
   }).sort((a,b)=>a.name.localeCompare(b.name,'ko'));
 }
@@ -2741,55 +2699,21 @@ function openBaekPage(){
     find._bound=true;
     find.oninput=()=>renderBaekList();
     subj.onchange=()=>renderBaekList();
-    el('baekImportBtn').onclick=()=>{
-      const status=el('baekImportStatus');
-      let data;try{data=JSON.parse(el('baekImportText').value)}catch{status.textContent='JSON 형식이 올바르지 않아요.';return}
-      const arr=Array.isArray(data)?data:(data&&Array.isArray(data.terms)?data.terms:null);
-      if(!arr){status.textContent='배열([]) 또는 {terms:[...]} 형식이어야 해요.';return}
-      const r=baekMergeImport(arr);
-      status.textContent='저장했어요. 새로 '+r.added+'개 · 갱신 '+r.updated+'개 · 전체 '+r.total+'개';
-      el('baekImportText').value='';
-      renderBaekList();
-    };
-    el('baekImportFileBtn').onclick=()=>el('baekImportFile').click();
-    el('baekImportFile').onchange=async e=>{
-      const f=e.target.files&&e.target.files[0];e.target.value='';
-      if(!f)return;
-      const status=el('baekImportStatus');
-      try{
-        const text=await f.text();
-        const data=JSON.parse(text);
-        const arr=Array.isArray(data)?data:(data&&Array.isArray(data.terms)?data.terms:null);
-        if(!arr){status.textContent='배열([]) 또는 {terms:[...]} 형식이어야 해요.';return}
-        const r=baekMergeImport(arr);
-        status.textContent=f.name+' 불러왔어요. 새로 '+r.added+'개 · 갱신 '+r.updated+'개 · 전체 '+r.total+'개';
-        renderBaekList();
-      }catch{status.textContent='파일을 읽지 못했어요.'}
-    };
-    el('baekExportBtn').onclick=()=>{
-      const payload={exportedAt:new Date().toISOString(),terms:getBaekTerms()};
-      downloadBlob(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),'baek-dict-'+todayStamp()+'.json');
-      el('baekImportStatus').textContent='백업 파일을 내려받았어요.';
-    };
-    el('baekDeleteBtn').onclick=()=>{
-      if(!baekOpenId||!confirm('이 카드를 삭제할까요?'))return;
-      writeBaekTerms(getBaekTerms().filter(t=>t.id!==baekOpenId));
-      baekOpenId=null;el('baekView').hidden=true;renderBaekList();
-    };
   }
-  renderBaekList();
+  el('baekCount').textContent='불러오는 중이에요…';
+  baekLoad().then(()=>renderBaekList()).catch(()=>{el('baekCount').textContent='약 카드를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.'});
 }
 function renderBaekList(){
   const q=el('baekFind').value||'',subject=el('baekSubjectFilter').value||'';
   const hits=baekSearch(q,subject);
   const all=getBaekTerms();
-  el('baekCount').textContent=all.length?(q||subject?('검색 결과 '+hits.length+'개 · 전체 '+all.length+'개'):('총 '+all.length+'개 카드. 검색하거나 아래 정리본을 불러오세요.')):'아직 카드가 없어요. 채팅에서 정리한 JSON을 아래에 붙여넣으세요.';
+  el('baekCount').textContent=all.length?(q||subject?('검색 결과 '+hits.length+'개 · 전체 '+all.length+'개'):('총 '+all.length+'개 약 카드. 이름을 누르거나 검색해 보세요.')):'아직 등록된 약이 없어요.';
   const box=el('baekResults');box.replaceChildren();
   hits.slice(0,80).forEach(t=>{
     const row=node('div','');row.className='baekCard';
     row.append(node('h4',t.name));
     const s=node('div',t.subject+(t.source?' · '+t.source:''));s.className='subj';row.append(s);
-    const prev=node('p',(t.mechanism||t.use||'(내용 없음)').slice(0,120));prev.style.cssText='margin:6px 0 0;font-size:14px;line-height:1.55;color:#333';
+    const prev=node('p',(t.stem||t.mechanism||t.use||'(내용 없음)').slice(0,140));prev.style.cssText='margin:6px 0 0;font-size:14px;line-height:1.55;color:#333';
     row.append(prev);
     row.onclick=()=>baekOpen(t);
     row.style.cursor='pointer';
@@ -2803,12 +2727,13 @@ function baekOpen(t){
   el('baekView').hidden=false;
   el('baekTerm').textContent=t.name;
   el('baekSubjLabel').textContent=t.subject||'';
+  el('baekStem').textContent=t.stem||t.mechanism||'자료에 없음';
   el('baekMech').textContent=t.mechanism||'자료에 없음';
   el('baekUse').textContent=t.use||'자료에 없음';
   const hasNote=!!t.note;
   el('baekNoteH').hidden=!hasNote;el('baekNote').hidden=!hasNote;
   if(hasNote)el('baekNote').textContent=t.note;
-  el('baekSource').textContent=t.source?('출처: '+t.source):'출처: (없음)';
+  el('baekSource').textContent=(t.source?('출처: '+t.source):'출처: (없음)')+(baekState.source?' · '+baekState.source:'');
   const rel=el('baekRelated');rel.replaceChildren();
   (t.related||[]).forEach(name=>{
     const hit=getBaekTerms().find(x=>baekNorm(x.name)===baekNorm(name));
