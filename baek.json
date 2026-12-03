@@ -1,6 +1,6 @@
 {
-  "source": "천연물화학 + 의약화학(3) + 생약학(2) + 면역학 + 예방약학(2) + 4-2 RO + 병태3 + 이응석 + PPT/약치 + Temp + 약리유전체학 (공부 보조용)",
-  "count": 262,
+  "source": "병태생리학(1) + 천연물화학 + 의약화학(3) + 생약학(2) + 면역학 + 예방약학(2) + 4-2 RO + 병태3 + 이응석 + PPT/약치 + Temp + 약리유전체학 (공부 보조용)",
+  "count": 280,
   "ingest_note": "Temp PDF 파일명과 본문이 뒤섞인 경우가 있어, 카드 출처는 본문 제목 기준으로 표기. goodnotes.zip·빈 PDF·손상 PDF는 제외.",
   "terms": [
     {
@@ -3892,6 +3892,275 @@
       "related": [
         "De-replication",
         "Bioassay-guided isolation"
+      ]
+    },
+    {
+      "id": "baek-patho1-01",
+      "name": "세포적응",
+      "subject": "병태생리학",
+      "stem": "스트레스에 대한 가역 적응: 비대·증식·위축·화생.",
+      "mechanism": "비대(hypertrophy): 크기↑·분열X(심근·임신 초기 자궁).\n증식(hyperplasia): 분열 가능 세포(건선=과다증식, 병적 전립선비대).\n위축: 크기·수↓. 화생(metaplasia): 세포형 가역 변화(흡연 원주→편평).\n임신 자궁: 비대+증식 동시.",
+      "use": "Ch.2 퀴즈 단골.",
+      "note": "손상 관찰: cell swelling, fatty change → 심하면 괴사/자멸사.",
+      "source": "병태1 징기 압축 · 1차 퀴즈",
+      "related": [
+        "괴사",
+        "세포자멸사",
+        "화생"
+      ]
+    },
+    {
+      "id": "baek-patho1-02",
+      "name": "화생",
+      "subject": "병태생리학",
+      "stem": "한 분화된 세포형이 다른 형으로 가역적으로 바뀌는 적응. 예: 흡연자 기관지 원주상피→편평상피.",
+      "mechanism": "세포적응 4가지 중 하나. Barrett 등 병태2·3과 연결 가능하나 병태1 정의 중심.",
+      "use": "적응 vs 이형성 구분.",
+      "note": "비대/증식/위축과 함께 암기.",
+      "source": "병태1 징기 압축",
+      "related": [
+        "세포적응",
+        "Barrett 식도"
+      ]
+    },
+    {
+      "id": "baek-patho1-03",
+      "name": "괴사",
+      "subject": "병태생리학",
+      "stem": "병적 세포죽음. 유형: 응고·액화·괴저·건락·지방·섬유소괴사.",
+      "mechanism": "응고(coagulative): 심근경색. 액화(liquefactive): 뇌농양·화농. 건락(caseous): 결핵 폐. 지방(fat): 급성췌장염(알코올). 괴저: 사지 혈류차단(dry/wet). 섬유소: 혈관 면역복합체.",
+      "use": "퀴즈 매칭 최다출.",
+      "note": "암기: 심근=응고, 뇌=액화, 결핵=건락, 췌장=지방.",
+      "source": "병태1 퀴즈·끝판왕",
+      "related": [
+        "세포자멸사",
+        "허혈재관류손상",
+        "화농성 수막염"
+      ]
+    },
+    {
+      "id": "baek-patho1-04",
+      "name": "세포자멸사",
+      "subject": "병태생리학",
+      "stem": "프로그램된 죽음. 수축·염색질응축·apoptotic body→대식포식. 염증 거의 없음.",
+      "mechanism": "내인성: BH3-only→BAX/BAK→cyt C→caspase-9. BCL2 과발현→자멸↓·종양↑.\n외인성: Fas–FasL–FADD–caspase-8; TNF 경로.\nAnoikis: 부착 소실→자멸.\nNecroptosis: caspase 비의존(RIP1/3). Pyroptosis: inflammasome·caspase-1·IL-1·발열.",
+      "use": "세포손상·종양 회피.",
+      "note": "잘못접힘 질환 예: CFTR, LDL수용체, 프리온, Aβ 등.",
+      "source": "병태1 징기 압축",
+      "related": [
+        "괴사",
+        "알츠하이머병",
+        "프리온병"
+      ]
+    },
+    {
+      "id": "baek-patho1-05",
+      "name": "허혈재관류손상",
+      "subject": "병태생리학",
+      "stem": "막혔던 혈류가 재개될 때 오히려 손상이 커지는 현상.",
+      "mechanism": "원인: 산화스트레스, 세포내 Ca 과잉, 염증, 보체 활성화.\n허혈: 동맥폐쇄→저산소, HIF-1.\n세포손상 기전 축: ATP고갈, 미토콘드리아, Ca, ROS, 막·DNA손상.",
+      "use": "경색·혈관재개통 맥락.",
+      "note": "ROS 제거: catalase, SOD, GPx; 항산화 vit E/A/C, GSH.",
+      "source": "병태1 징기 압축",
+      "related": [
+        "괴사",
+        "급성염증",
+        "죽상경화증"
+      ]
+    },
+    {
+      "id": "baek-patho1-06",
+      "name": "급성염증",
+      "subject": "병태생리학",
+      "stem": "초기 반응. 주요 세포 호중구. 혈관확장·투과도↑·백혈구 유출.",
+      "mechanism": "인식: PRR–PAMP(TLR), DAMP–inflammasome–IL-1.\n히스타민: 소동맥확장·소정맥 투과도↑. 화학주성: IL-8, C5a, LTB4.\nRolling=selectin, firm=integrin–ICAM/VCAM.\nRespiratory burst: NADPH oxidase. MPO: H2O2→OCl−.\n전신매개: TNF-α, IL-1, IL-6.",
+      "use": "염증 총론.",
+      "note": "급성 종료: lipoxin 전환, TGF-β·IL-10, 콜린성 TNF↓.",
+      "source": "병태1 징기·끝판왕",
+      "related": [
+        "Lipoxin",
+        "육아종성염증",
+        "보체"
+      ]
+    },
+    {
+      "id": "baek-patho1-07",
+      "name": "Lipoxin",
+      "subject": "병태생리학",
+      "stem": "아라키돈산에서 LOX12 경로 등으로 만들어지는 항염증 지질매개체. 백혈구 동원을 방해해 염증을 억제.",
+      "mechanism": "류코트리엔(LOX5) vs 프로스타글란딘(COX) vs Lipoxin.\n급성염증 종료 기전 중 “류코트리엔→lipoxin 전환”.",
+      "use": "Mediator 문제.",
+      "note": "LTB4는 호중구 chemotactic(기출).",
+      "source": "병태1 끝판왕 · 징기",
+      "related": [
+        "급성염증",
+        "이부프로펜",
+        "아스피린"
+      ]
+    },
+    {
+      "id": "baek-patho1-08",
+      "name": "육아종성염증",
+      "subject": "병태생리학",
+      "stem": "만성염증의 한 형태. 대식세포·T세포 침윤, 종종 중심괴사·다핵거대세포.",
+      "mechanism": "이물형 vs 면역형. 질환: 결핵, 한센, 매독, 고양이할큄, 사르코이드, 크론.\nM1(고전, IFN-γ): 살균·급성. M2(IL-4/13): 수복·항염(TGF-β, IL-10).",
+      "use": "만성염증 감별.",
+      "note": "결핵=건락괴사와 함께.",
+      "source": "병태1 징기 압축",
+      "related": [
+        "괴사",
+        "급성염증",
+        "화농성 수막염"
+      ]
+    },
+    {
+      "id": "baek-patho1-09",
+      "name": "부종",
+      "subject": "병태생리학",
+      "stem": "체액 축적. 원인: 정수압↑, 혈장삼투압↓, 림프폐쇄, Na/물 저류, 염증.",
+      "mechanism": "삼출(exudate): 염증·단백풍부. 누출(transudate): 비염증·단백부족(심·간·신).\n폐부종: 주로 좌심부전. 복수: 간경화. 피하부종: 심·신.",
+      "use": "혈역학 총론.",
+      "note": "레닌=사구체옆장치 Na 조절.",
+      "source": "병태1 징기 압축",
+      "related": [
+        "뇌부종",
+        "급성염증",
+        "혈전증"
+      ]
+    },
+    {
+      "id": "baek-patho1-10",
+      "name": "혈전증",
+      "subject": "병태생리학",
+      "stem": "Virchow 3요소(내피손상·혈류이상·과응고)로 혈전이 생긴다.",
+      "mechanism": "일차지혈: vWF–혈소판–ADP/TxA2. 이차: 트롬빈→피브린.\n운명: 증식·색전·용해·기질화. DVT→폐색전 위험. 표재정맥혈전은 색전 드묾.\n후천: HIT 등. 여성호르몬→정맥혈전↑.",
+      "use": "지혈·색전.",
+      "note": "허혈괴사 원인으로 동맥혈전·색전(끝판왕).",
+      "source": "병태1 징기 압축 · 끝판왕",
+      "related": [
+        "DIC",
+        "vWF",
+        "죽상경화증",
+        "알테플라제"
+      ]
+    },
+    {
+      "id": "baek-patho1-11",
+      "name": "DIC",
+      "subject": "병태생리학",
+      "stem": "파종혈관내응고. 응고인자가 소모되어 오히려 출혈. 패혈쇼크의 대표 소견 중 하나.",
+      "mechanism": "패혈쇼크 3: 저혈압쇼크, 대사장애, DIC. 혈류 내 세균→TNF·IL-1 대량.\n지혈장애 축: 출혈성 / 혈전성 / DIC.",
+      "use": "중증감염·쇼크.",
+      "note": "급성기 단백: CRP, fibrinogen, SAA.",
+      "source": "병태1 끝판왕 · 징기",
+      "related": [
+        "혈전증",
+        "급성염증",
+        "화농성 수막염"
+      ]
+    },
+    {
+      "id": "baek-patho1-12",
+      "name": "vWF",
+      "subject": "병태생리학",
+      "stem": "혈관내피에서 생성되는 pro-coagulant. 콜라겐 노출 시 혈소판 부착을 매개해 일차지혈 마개를 만든다.",
+      "mechanism": "GpIIb/IIIa 변화→피브리노겐 친화↑. ADP·TxA2 탈과립. 트롬빈은 PAR로 혈소판 활성.\n조절: t-PA, thrombomodulin.",
+      "use": "지혈 과정.",
+      "note": "끝판왕: 내피 pro-coagulant=vWF.",
+      "source": "병태1 끝판왕 · 징기",
+      "related": [
+        "혈전증",
+        "아스피린",
+        "클로피도그렐"
+      ]
+    },
+    {
+      "id": "baek-patho1-13",
+      "name": "전이성 석회화",
+      "subject": "병태생리학",
+      "stem": "고칼슘혈증이 있는 정상조직에 칼슘이 쌓임. 부갑상선종·PTH 과다 등.",
+      "mechanism": "Dystrophic: 괴사부위(정상 Ca). Metastatic: 고Ca 정상조직(폐·위 등).\n퀴즈: 부갑상선 기능항진 CT 석회=전이성.",
+      "use": "세포축적·석회화.",
+      "note": "지방증·Russell body·헤모시데린과 축적 장에서 함께.",
+      "source": "병태1 1차 퀴즈 · 끝판왕",
+      "related": [
+        "괴사",
+        "세포적응"
+      ]
+    },
+    {
+      "id": "baek-patho1-14",
+      "name": "SLE",
+      "subject": "병태생리학",
+      "stem": "전신홍반루푸스. 다양한 자가항체, 특히 ANA. dsDNA·Smith 항체가 진단적.",
+      "mechanism": "면역복합체 침착→혈관·신·피부·결합조직 병변(3형 과민 축).\n여성↑. 햇빛·에스트로겐 주의.",
+      "use": "자가면역.",
+      "note": "혈청병도 3형. 2형 예: 용혈·굿파스처·중증근무력.",
+      "source": "병태1 끝판왕",
+      "related": [
+        "과민반응",
+        "중증근무력증",
+        "쇼그렌증후군"
+      ]
+    },
+    {
+      "id": "baek-patho1-15",
+      "name": "쇼그렌증후군",
+      "subject": "병태생리학",
+      "stem": "눈물·침샘 등 외분비 만성 자가면역. 눈·입 마름, 이하선 종창, 생검 림프구 침윤, 이동성 관절염 가능.",
+      "mechanism": "끝판왕 증례형 기출.",
+      "use": "자가면역 감별.",
+      "note": "전신경화증 초기: 레이노 현상.",
+      "source": "병태1 끝판왕",
+      "related": [
+        "SLE",
+        "과민반응",
+        "류마티스관절염"
+      ]
+    },
+    {
+      "id": "baek-patho1-16",
+      "name": "자가포식",
+      "subject": "병태생리학",
+      "stem": "Autophagy. 세포 성분 분해·재사용. 관련: 암, AD, HD, 결핵↑, IBD 등.",
+      "mechanism": "샤페론매개 / micro / macro(일반). 세포손상·축적 장에서 자멸·괴사와 대비.",
+      "use": "세포반응 총론.",
+      "note": "징기 Ch.2 요점.",
+      "source": "병태1 징기 압축",
+      "related": [
+        "세포자멸사",
+        "알츠하이머병",
+        "헌팅턴병"
+      ]
+    },
+    {
+      "id": "baek-patho1-17",
+      "name": "충혈과 울혈",
+      "subject": "병태생리학",
+      "stem": "충혈(hyperemia): 동맥성·능동적(염증·운동). 울혈(congestion): 정맥환류장애·수동적→부종.",
+      "mechanism": "만성수동울혈: 만성저산소·허혈손상·모세혈관파열 가능.",
+      "use": "혈역학 용어.",
+      "note": "부종·혈전과 한 세트.",
+      "source": "병태1 징기 압축",
+      "related": [
+        "부종",
+        "혈전증",
+        "허혈심장질환"
+      ]
+    },
+    {
+      "id": "baek-patho1-18",
+      "name": "색전증",
+      "subject": "병태생리학",
+      "stem": "혈전 등이 떨어져 원격 혈관을 막는 것. 폐색전은 대개 DVT 기원.",
+      "mechanism": "폐색전: 큰 폐쇄 시 급사 위험. 전신색전: 종종 심장벽혈전. 지방·골수색전도 언급.\n표재정맥혈전은 색전 드묾 vs DVT 위험.",
+      "use": "혈전 합병증.",
+      "note": "Virchow·혈전 운명과 연결.",
+      "source": "병태1 징기 압축",
+      "related": [
+        "혈전증",
+        "허혈재관류손상",
+        "죽상경화증"
       ]
     }
   ]
