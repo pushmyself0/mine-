@@ -94,6 +94,7 @@ body.is-home .railNav{display:none}
 .magCard.colA{grid-column:span 4}
 .magCard.colB{grid-column:span 4;margin-top:52px}
 .magCard.colC{grid-column:span 4;margin-top:16px}
+.magCard.colD{grid-column:span 4;margin-top:0}
 .magMedia{overflow:hidden;background:#e8e4dc;border-radius:3px;box-shadow:0 10px 30px rgba(23,22,20,.07);transition:box-shadow .35s ease}
 .magCard:hover .magMedia{box-shadow:0 16px 40px rgba(23,22,20,.13)}
 .magMedia img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
@@ -108,7 +109,7 @@ body.is-home .railNav{display:none}
 @media(max-width:980px){
   .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
   .magCard.hero{grid-column:span 2}
-  .magCard.side,.magCard.colA,.magCard.colB,.magCard.colC{grid-column:span 1;margin-top:0}
+  .magCard.side,.magCard.colA,.magCard.colB,.magCard.colC,.magCard.colD{grid-column:span 1;margin-top:0}
 }
 @media(max-width:600px){
   .shelf{grid-template-columns:1fr;gap:28px}
@@ -303,7 +304,7 @@ dialog.museumDlg{width:min(640px,94vw);max-height:88vh;overflow:auto}
 .museumDlgAct{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
 @media(max-width:960px){.museumGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.museumGrid{grid-template-columns:1fr}.calCell{min-height:54px;padding:4px}}
-body.viewer #newsTabBtnWrite,body.viewer #newsTabWrite,body.viewer #newsNextToLine,body.viewer #newsPrevToWrite,body.viewer #flowForm,body.viewer #newsPage .artDel,body.viewer .aiBtn,body.viewer .flowOwner,body.viewer .flowMineBox,body.viewer #museumOpenWrite,body.viewer #museumReadBox .museumDlgAct button:not(.primary),body.viewer #calEventForm,body.viewer #study .primary,body.viewer #study button[onclick*="courseBox"],body.viewer #study #routinePanel details,body.viewer #study .artDel,body.viewer #journal section,body.viewer #dictMentionBtn,body.viewer #importArchiveBtn{display:none!important}
+body.viewer #newsTabBtnWrite,body.viewer #newsTabWrite,body.viewer #newsNextToLine,body.viewer #newsPrevToWrite,body.viewer #flowForm,body.viewer #newsPage .artDel,body.viewer .aiBtn,body.viewer .flowOwner,body.viewer .flowMineBox,body.viewer #museumOpenWrite,body.viewer #museumReadBox .museumDlgAct button:not(.primary),body.viewer #calEventForm,body.viewer #study .primary,body.viewer #study button[onclick*="courseBox"],body.viewer #study #routinePanel details,body.viewer #study .artDel,body.viewer #journal section,body.viewer #dictMentionBtn,body.viewer #importArchiveBtn,body.viewer #baekImportBtn,body.viewer #baekExportBtn,body.viewer #baekAddForm,body.viewer #baekDeleteBtn,body.viewer .baekOwner{display:none!important}
 .dayFile{margin:0 0 10px;padding:12px 16px}
 .dayFile summary{font-weight:650;font-size:14.5px}
 .dayItem{border-top:1px solid var(--line);padding:10px 0 4px;margin-top:10px}
@@ -353,7 +354,16 @@ dialog.pdfDlg .pdfBody img{display:block;width:100%;max-width:780px;height:auto;
 .formRow2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .formNotice{display:block;margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.5}
 .dictFormBox{margin-top:16px;background:#fafaf8;padding:16px 18px;border:1px solid var(--line);border-radius:8px}
-#dictionary textarea,#newsPage textarea{width:100%;min-height:86px;display:block}
+#dictionary textarea,#newsPage textarea,#baekPage textarea{width:100%;min-height:86px;display:block}
+.baekSubj{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+.baekSubj button{font-size:13px;padding:5px 12px}
+.baekSubj button.on{border-color:var(--blue);color:var(--blue);font-weight:650}
+.baekCard{border-top:1px solid var(--line);padding:14px 0}
+.baekCard h4{margin:0 0 4px;font-size:16px}
+.baekCard .subj{font-size:12.5px;color:var(--muted)}
+.baekMeta{font-size:12.5px;color:var(--muted);margin-top:10px}
+.baekImportBox{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.baekImportBox textarea{min-height:120px}
 .chipWrap{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .termChip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-size:13px;font-weight:600;border:0}
 .termChip button{border:0;background:transparent;padding:0 2px;color:var(--blue);font-weight:700;line-height:1}
@@ -471,6 +481,7 @@ button.photoThumb:hover{border-color:var(--blue)}
       <a href="#museum" data-route="museum">박물관</a>
       <a href="#money" data-route="money">경제 관념 다듬기</a>
       <a href="#dictionary" data-route="dictionary">경제 사전</a>
+      <a href="#baek" data-route="baek">백천귀해</a>
       <a href="#flow" data-route="flow">신문 요약 및 흐름 형성</a>
       <div class="railDivider" aria-hidden="true"></div>
       <button type="button" id="openDailyBtn" class="dailyTrigger">오늘의 경제용어</button>
@@ -492,6 +503,7 @@ button.photoThumb:hover{border-color:var(--blue)}
 <a class="magCard colA" href="#museum"><div class="magMedia"><img src="images/memo.jpg" alt="손글씨가 적힌 노트와 만년필" loading="eager"></div><strong>박물관</strong></a>
 <a class="magCard colB" href="#money"><div class="magMedia"><img src="images/money.jpg" alt="커튼 그림자가 진 의자 위 커피잔" loading="eager"></div><strong>경제 관념 다듬기</strong></a>
 <a class="magCard colC" href="#dictionary"><div class="magMedia"><img src="images/dictionary.jpg" alt="신문과 노트, 커피가 놓인 나무 테이블" loading="eager"></div><strong>경제 사전</strong></a>
+<a class="magCard colD" href="#baek"><div class="magMedia"><img src="images/baek.jpg" alt="약병과 알약이 놓인 흰색 배경" loading="eager"></div><strong>백천귀해</strong></a>
 </nav></main>
 <main id="dictionary" hidden>
 <h1>경제 사전</h1>
@@ -547,6 +559,58 @@ button.photoThumb:hover{border-color:var(--blue)}
     </div>
   </section>
 </div>
+</main>
+
+<main id="baekPage" hidden>
+<h1>백천귀해</h1>
+<p class="intro">약리학 · 약물치료학 · 건강기능식품 자료를 카드로 모아 두는 사전입니다. 자료에 있는 내용만 기전·용법으로 정리해 두고, 검색해서 바로 찾아봅니다. (공부 보조용 · 처방 판단용이 아닙니다)</p>
+<section>
+  <div class="formRow2">
+    <label>약 이름 검색<input type="search" id="baekFind" placeholder="예: 메트포르민, ACE 억제제" autocomplete="off"></label>
+    <label>과목
+      <select id="baekSubjectFilter">
+        <option value="">전체</option>
+        <option value="약리학">약리학</option>
+        <option value="약물치료학">약물치료학</option>
+        <option value="건강기능식품">건강기능식품</option>
+      </select>
+    </label>
+  </div>
+  <p id="baekCount" role="status" class="formNotice"></p>
+  <div id="baekResults"></div>
+</section>
+<article id="baekView" hidden>
+  <section>
+    <div class="termHeadRow">
+      <h2 id="baekTerm"></h2>
+      <div class="termActions baekOwner">
+        <button type="button" id="baekDeleteBtn" class="artDel">삭제</button>
+      </div>
+    </div>
+    <p id="baekSubjLabel" class="subj"></p>
+    <h3>기전</h3>
+    <p id="baekMech" class="entryText"></p>
+    <h3>주로 쓰는 때</h3>
+    <p id="baekUse" class="entryText"></p>
+    <h3 id="baekNoteH" hidden>메모</h3>
+    <p id="baekNote" class="entryText" hidden></p>
+    <h3>연관</h3>
+    <div id="baekRelated" class="relWrap"></div>
+    <small id="baekSource" class="baekMeta"></small>
+  </section>
+</article>
+<section class="baekImportBox baekOwner">
+  <h2>정리본 불러오기</h2>
+  <p class="formNotice">채팅에서 받은 JSON을 붙여넣거나 파일로 불러오면 카드가 쌓입니다. 같은 이름(또는 같은 id)이 있으면 덮어씁니다.</p>
+  <textarea id="baekImportText" placeholder='[{"name":"약 이름","subject":"약리학","mechanism":"기전","use":"주로 쓰는 때","source":"파일명 p.12","related":[]}]'></textarea>
+  <div class="backupBar" style="margin-top:10px">
+    <button type="button" id="baekImportBtn" class="primary">붙여넣기 저장</button>
+    <button type="button" id="baekImportFileBtn">JSON 파일 불러오기</button>
+    <button type="button" id="baekExportBtn">백업 내려받기</button>
+    <input type="file" id="baekImportFile" accept="application/json" hidden>
+    <small id="baekImportStatus" role="status" style="align-self:center"></small>
+  </div>
+</section>
 </main>
 <main id="newsPage" hidden>
 <h1>신문 요약 및 흐름 형성</h1>
@@ -818,7 +882,7 @@ function writeJsonStore(k,v){try{localStorage.setItem(k,JSON.stringify(v));retur
 
 /* ---------- device sync (records follow you to phone / iPad) ---------- */
 const SYNC_PUBLIC=['dict-news-memos-v1','flow-analyses-v1','dict-user-articles-v1','dict-term-mentions-v1'];
-const SYNC_PRIVATE_RE=/^(campus-note-v1|taste-[a-z0-9-]{1,40})$/;
+const SYNC_PRIVATE_RE=/^(campus-note-v1|taste-[a-z0-9-]{1,40}|baek-[a-z0-9-]{1,40})$/;
 const SYNC_PASS_KEY='sync-pass-v1',SYNC_META_KEY='sync-meta-v1';
 const _lsSet=Storage.prototype.setItem;
 const syncState={timer:0,busy:false,last:0,error:'',pendingReload:false};
@@ -1086,9 +1150,10 @@ function route(){
     k=raw==='memo'?'museum':raw,
     isMoney=k==='money',
     isDict=k==='dictionary',
+    isBaek=k==='baek',
     isNews=k==='flow'||k==='news',
     isMuseum=k==='museum',
-    isHome=k!=='study'&&!isMuseum&&!isMoney&&!isDict&&!isNews;
+    isHome=k!=='study'&&!isMuseum&&!isMoney&&!isDict&&!isBaek&&!isNews;
   if(k==='study'){renderRoutines();renderStudyCal()}
   el('home').hidden=!isHome;
   document.body.classList.toggle('is-home',isHome);
@@ -1098,6 +1163,7 @@ function route(){
   el('subTopBar').hidden=isHome;
   el('backHome').hidden=isHome;
   el('dictionary').hidden=!isDict;
+  el('baekPage').hidden=!isBaek;
   el('newsPage').hidden=!isNews;
   const active=isHome?'home':(isNews?'flow':k);
   document.querySelectorAll('.railNav a[data-route]').forEach(a=>{
@@ -1108,6 +1174,7 @@ function route(){
     setDictTab('search');
     dictStart();
   }
+  if(isBaek)openBaekPage();
   if(isNews)openNewsPage();
   if(isMuseum)renderMuseum();
   if(isMoney)renderLedger();
@@ -2615,5 +2682,141 @@ el('openDailyBtn').onclick=()=>openDailyGate(false);
   try{closed=localStorage.getItem(dailyClosedKey)||''}catch{}
   if(closed!==todayStamp())openDailyGate(false);
 })();
+
+/* ---------- 백천귀해 (pharmacy study dictionary, no AI) ---------- */
+const BAEK_KEY='baek-dict-v1';
+const BAEK_SUBJECTS=['약리학','약물치료학','건강기능식품'];
+function getBaekTerms(){const v=readJsonStore(BAEK_KEY,[]);return Array.isArray(v)?v:[]}
+function writeBaekTerms(list){return writeJsonStore(BAEK_KEY,list)}
+function baekNorm(s){return String(s||'').toLowerCase().replace(/[\s\-·∙・.,()\/]/g,'')}
+function baekNormalizeItem(raw){
+  if(!raw||typeof raw!=='object')return null;
+  const name=String(raw.name||raw.term||'').trim();
+  if(!name)return null;
+  const subject=BAEK_SUBJECTS.includes(raw.subject)?raw.subject:(String(raw.subject||'').trim()||'약리학');
+  const related=Array.isArray(raw.related)?raw.related.map(x=>String(x||'').trim()).filter(Boolean).slice(0,20):[];
+  return {
+    id:String(raw.id||makeId()),
+    name,
+    subject,
+    mechanism:String(raw.mechanism||raw.mech||'').trim(),
+    use:String(raw.use||raw.indication||'').trim(),
+    note:String(raw.note||'').trim(),
+    source:String(raw.source||'').trim(),
+    related,
+    updatedAt:raw.updatedAt||new Date().toISOString()
+  };
+}
+function baekMergeImport(items){
+  const list=getBaekTerms();
+  const byId=new Map(list.map(t=>[t.id,t]));
+  const byName=new Map(list.map(t=>[baekNorm(t.name),t]));
+  let added=0,updated=0;
+  for(const raw of items){
+    const it=baekNormalizeItem(raw);if(!it)continue;
+    const prev=byId.get(it.id)||byName.get(baekNorm(it.name));
+    if(prev){
+      Object.assign(prev,{name:it.name,subject:it.subject,mechanism:it.mechanism,use:it.use,note:it.note,source:it.source,related:it.related,updatedAt:it.updatedAt});
+      byId.set(prev.id,prev);byName.set(baekNorm(prev.name),prev);updated++;
+    }else{
+      list.unshift(it);byId.set(it.id,it);byName.set(baekNorm(it.name),it);added++;
+    }
+  }
+  writeBaekTerms(list);
+  return {added,updated,total:list.length};
+}
+function baekSearch(q,subject){
+  const n=baekNorm(q);
+  return getBaekTerms().filter(t=>{
+    if(subject&&t.subject!==subject)return false;
+    if(!n)return true;
+    const blob=[t.name,t.mechanism,t.use,t.note,t.source,...(t.related||[])].join(' ');
+    return baekNorm(blob).includes(n)||baekNorm(t.name).includes(n);
+  }).sort((a,b)=>a.name.localeCompare(b.name,'ko'));
+}
+let baekOpenId=null;
+function openBaekPage(){
+  const find=el('baekFind'),subj=el('baekSubjectFilter');
+  if(find&&!find._bound){
+    find._bound=true;
+    find.oninput=()=>renderBaekList();
+    subj.onchange=()=>renderBaekList();
+    el('baekImportBtn').onclick=()=>{
+      const status=el('baekImportStatus');
+      let data;try{data=JSON.parse(el('baekImportText').value)}catch{status.textContent='JSON 형식이 올바르지 않아요.';return}
+      const arr=Array.isArray(data)?data:(data&&Array.isArray(data.terms)?data.terms:null);
+      if(!arr){status.textContent='배열([]) 또는 {terms:[...]} 형식이어야 해요.';return}
+      const r=baekMergeImport(arr);
+      status.textContent='저장했어요. 새로 '+r.added+'개 · 갱신 '+r.updated+'개 · 전체 '+r.total+'개';
+      el('baekImportText').value='';
+      renderBaekList();
+    };
+    el('baekImportFileBtn').onclick=()=>el('baekImportFile').click();
+    el('baekImportFile').onchange=async e=>{
+      const f=e.target.files&&e.target.files[0];e.target.value='';
+      if(!f)return;
+      const status=el('baekImportStatus');
+      try{
+        const text=await f.text();
+        const data=JSON.parse(text);
+        const arr=Array.isArray(data)?data:(data&&Array.isArray(data.terms)?data.terms:null);
+        if(!arr){status.textContent='배열([]) 또는 {terms:[...]} 형식이어야 해요.';return}
+        const r=baekMergeImport(arr);
+        status.textContent=f.name+' 불러왔어요. 새로 '+r.added+'개 · 갱신 '+r.updated+'개 · 전체 '+r.total+'개';
+        renderBaekList();
+      }catch{status.textContent='파일을 읽지 못했어요.'}
+    };
+    el('baekExportBtn').onclick=()=>{
+      const payload={exportedAt:new Date().toISOString(),terms:getBaekTerms()};
+      downloadBlob(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),'baek-dict-'+todayStamp()+'.json');
+      el('baekImportStatus').textContent='백업 파일을 내려받았어요.';
+    };
+    el('baekDeleteBtn').onclick=()=>{
+      if(!baekOpenId||!confirm('이 카드를 삭제할까요?'))return;
+      writeBaekTerms(getBaekTerms().filter(t=>t.id!==baekOpenId));
+      baekOpenId=null;el('baekView').hidden=true;renderBaekList();
+    };
+  }
+  renderBaekList();
+}
+function renderBaekList(){
+  const q=el('baekFind').value||'',subject=el('baekSubjectFilter').value||'';
+  const hits=baekSearch(q,subject);
+  const all=getBaekTerms();
+  el('baekCount').textContent=all.length?(q||subject?('검색 결과 '+hits.length+'개 · 전체 '+all.length+'개'):('총 '+all.length+'개 카드. 검색하거나 아래 정리본을 불러오세요.')):'아직 카드가 없어요. 채팅에서 정리한 JSON을 아래에 붙여넣으세요.';
+  const box=el('baekResults');box.replaceChildren();
+  hits.slice(0,80).forEach(t=>{
+    const row=node('div','');row.className='baekCard';
+    row.append(node('h4',t.name));
+    const s=node('div',t.subject+(t.source?' · '+t.source:''));s.className='subj';row.append(s);
+    const prev=node('p',(t.mechanism||t.use||'(내용 없음)').slice(0,120));prev.style.cssText='margin:6px 0 0;font-size:14px;line-height:1.55;color:#333';
+    row.append(prev);
+    row.onclick=()=>baekOpen(t);
+    row.style.cursor='pointer';
+    box.append(row);
+  });
+  if(hits.length>80){const more=node('p','상위 80개만 보여 줘요. 검색어를 더 구체적으로 적어 주세요.');more.className='formNotice';box.append(more)}
+  if(baekOpenId){const t=all.find(x=>x.id===baekOpenId);if(t)baekOpen(t);else{baekOpenId=null;el('baekView').hidden=true}}
+}
+function baekOpen(t){
+  baekOpenId=t.id;
+  el('baekView').hidden=false;
+  el('baekTerm').textContent=t.name;
+  el('baekSubjLabel').textContent=t.subject||'';
+  el('baekMech').textContent=t.mechanism||'자료에 없음';
+  el('baekUse').textContent=t.use||'자료에 없음';
+  const hasNote=!!t.note;
+  el('baekNoteH').hidden=!hasNote;el('baekNote').hidden=!hasNote;
+  if(hasNote)el('baekNote').textContent=t.note;
+  el('baekSource').textContent=t.source?('출처: '+t.source):'출처: (없음)';
+  const rel=el('baekRelated');rel.replaceChildren();
+  (t.related||[]).forEach(name=>{
+    const hit=getBaekTerms().find(x=>baekNorm(x.name)===baekNorm(name));
+    rel.append(hit?button(name,()=>baekOpen(hit)):node('span',name));
+  });
+  if(!(t.related||[]).length)rel.append(node('span','(없음)'));
+  el('baekView').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
 window.addEventListener('hashchange',route);route();
 </script></html>
