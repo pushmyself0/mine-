@@ -1,6 +1,6 @@
 {
-  "source": "병태생리학3 + 이응석 Fin/Mid + PPT_2025 + 약물학/약치 + Temp + 약리유전체학 (공부 보조용)",
-  "count": 150,
+  "source": "4-2 RO 전과목 + 병태3 + 이응석 Fin/Mid + PPT/약치/약물학 + Temp + 약리유전체학 (공부 보조용)",
+  "count": 170,
   "ingest_note": "Temp PDF 파일명과 본문이 뒤섞인 경우가 있어, 카드 출처는 본문 제목 기준으로 표기. goodnotes.zip·빈 PDF·손상 PDF는 제외.",
   "terms": [
     {
@@ -2229,6 +2229,310 @@
         "알츠하이머병",
         "파킨슨병",
         "다발경화증"
+      ]
+    },
+    {
+      "id": "baek-ro42-01",
+      "name": "급성신손상",
+      "subject": "약물치료학",
+      "stem": "신장 기능이 급격히 감소(SCr↑·BUN↑·소변↓). 신전성·신성·신후성으로 나누며, 발병 후 치료 수단이 적어 예방이 핵심이다.",
+      "mechanism": "신전성: 유효혈류↓·저관류 → GFR↓(실질 손상 없이). ACEi/ARB는 원심성 소동맥 수축 억제→확장→GFR↓. NSAID는 PG↓로 구심성 확장 억제.\n신성: 약물·감염·침윤으로 실질(특히 세뇨관) 손상.\n신후성: 결석·혈괴·약물 등으로 배뇨로 폐색.\n기준: RIFLE/AKIN/KDIGO(SCr·소변량). 7일↑ 지속→AKD, 90일↑→CKD.",
+      "use": "원인 제거·수분·RRT. loop 이뇨로 체액 균형. RRT 환자는 약물 용량·모니터링 조절.",
+      "note": "조영제 AKI는 예방이 중요(발생 후 치료 소용 적음). 생리식염수 IV 등.",
+      "source": "약물치료학(2) 중간 정리 22RO",
+      "related": [
+        "만성콩팥병",
+        "조영제신독성",
+        "약물유발신질환",
+        "ACE 억제제",
+        "SGLT2 억제제"
+      ]
+    },
+    {
+      "id": "baek-ro42-02",
+      "name": "만성콩팥병",
+      "subject": "약물치료학",
+      "stem": "GFR 감소 또는 구조·기능 손상이 ≥3개월. 단계(1–5)와 알부민뇨로 예후를 본다. ESKD 원인은 당뇨가 약 절반.",
+      "mechanism": "네프론↓ → 과여과·단백뇨·RAAS 활성 → 섬유화·경화 → GFR↓.\n진행지연: 혈압·혈당·단백·염분 제한. 알부민뇨 A2–A3면 ACEi/ARB 1차.\nSGLT2i: 2형당뇨·알부민뇨 CKD에서 후기·ESKD 진행 예방(최신 축).\n합병증: 고K, 대사산증, 빈혈(철·EPO, Hb≤11), CKD-MBD(고P·저Ca), CVD.",
+      "use": "진행 지연 + 합병증 관리. 요독 심하면 RRT(혈액·복막·이식).",
+      "note": "아픈 날(구토·설사) ACEi/ARB 일시 중단 — 체액↓ 시 혈역학적 신손상↑.",
+      "source": "약물치료학(2) 중간 정리 22RO",
+      "related": [
+        "급성신손상",
+        "SGLT2 억제제",
+        "ACE 억제제",
+        "ARB",
+        "푸로세미드"
+      ]
+    },
+    {
+      "id": "baek-ro42-03",
+      "name": "조영제신독성",
+      "subject": "약물치료학",
+      "stem": "요오드 조영제 노출 후 AKI. SCr은 약 48시간에 최고, 5–7일경 정상화되는 경과가 정리된다. 예방이 치료보다 중요하다.",
+      "mechanism": "외인성 독성 세뇨관손상 축(aminoglycoside·cisplatin·amphotericin·PPI·NSAID·cyclosporine과 함께 열거).\n예방: 가능하면 조영 시술 회피/대안, 노출 전 isotonic saline IV.\n조영제는 투여 직후 독성 → 투여 후 투석으로 예방 불가. N-AcCys·theophylline 등은 근거 제한적으로 언급.",
+      "use": "고위험(CKD 등)에서 시술 전 수분·약물 점검.",
+      "note": "투석 환자는 투석 후 ≥6시간 뒤 시술 언급.",
+      "source": "약물치료학(2) 중간 정리 22RO",
+      "related": [
+        "급성신손상",
+        "약물유발신질환",
+        "만성콩팥병"
+      ]
+    },
+    {
+      "id": "baek-ro42-04",
+      "name": "약물유발신질환",
+      "subject": "약물치료학",
+      "stem": "약물이 신전성 혈역학 변화 또는 실질(세뇨관 등) 독성으로 AKI/신손상을 일으킨다.",
+      "mechanism": "혈역학: NSAID(구심성 PG 확장 억제) + ACEi/ARB(원심성 수축 억제) → GFR↓ 위험↑.\n독성 ATN 예: 요오드조영제, aminoglycosides, cisplatin, amphotericin B, PPI, NSAID, cyclosporine.\n병원·ICU AKI는 약물 등 ATN이 흔하고, 지역사회는 신전성이 많다(정리).",
+      "use": "신독성약 중단·수분·원인 치료. 예방이 치료보다 우선.",
+      "note": "가성 AKI(pseudorenal): 신기능은 유지되나 SCr만 올리는 경우 구분.",
+      "source": "약물치료학(2) 중간 정리 22RO",
+      "related": [
+        "급성신손상",
+        "조영제신독성",
+        "ACE 억제제",
+        "와파린"
+      ]
+    },
+    {
+      "id": "baek-ro42-05",
+      "name": "골관절염",
+      "subject": "약물치료학",
+      "stem": "연골 손상·변형·골극. 비대칭·큰 관절. 통증 조절이 중심이고 비약물요법을 약물과 병행한다.",
+      "mechanism": "약물: acetaminophen 3–4 g/day로 시작 가능. NSAID가 효과 더 우수해 주요 치료축.\n국소 NSAID·capsaicin(C fiber substance P↓). tramadol 등 조건부.\nSYSADOA(콘드로이틴 등)는 가이드라인마다 권고 강도 다름.",
+      "use": "통증·기능. GI 위험 시 PPI·H.pylori 평가 등 NSAID 안전성.",
+      "note": "COX-2 선택제는 기전상 혈전 가능성↑ 언급. RA와 달리 노화·비대칭.",
+      "source": "약물치료학(2) 기말 정리 22RO",
+      "related": [
+        "류마티스관절염",
+        "아세트아미노펜",
+        "아스피린",
+        "오메프라졸"
+      ]
+    },
+    {
+      "id": "baek-ro42-06",
+      "name": "류마티스관절염",
+      "subject": "약물치료학",
+      "stem": "대칭적 소관절 활막염의 전신 자가면역. pannus가 연골·뼈를 미란시켜 관절을 파괴한다.",
+      "mechanism": "HLA-DR4 등. RF 등 자가항체(B세포→rituximab 축). TNF-α·IL-1·IL-6·T세포 표적.\n치료: 진단 후 빨리 DMARD, treat-to-target. NSAID·스테로이드는 초기/보조.\n단독 실패 시 DMARD 병용 또는 bDMARD/tsDMARD 추가. DAS28으로 활성도.",
+      "use": "관해 또는 낮은 질병활성도.",
+      "note": "OA보다 드묾. 전구: 피로(오후↑)·미열·관절통. 관절외(결절·혈관염 등) 가능.",
+      "source": "약물치료학(2) 기말 정리 22RO",
+      "related": [
+        "골관절염",
+        "메토트렉세이트",
+        "인플릭시맙",
+        "설파살라진"
+      ]
+    },
+    {
+      "id": "baek-ro42-07",
+      "name": "죽상경화증",
+      "subject": "병태생리학",
+      "stem": "내피 활성화→LDL·대식세포→foam cell→fatty streak→plaque. 한 번 생기면 되돌리기 어렵고 진행한다.",
+      "mechanism": "자극: turbulent flow, 고혈압, 지질, 흡연 → ICAM/VCAM↑·투과↑.\n수정 가능 위험: 고지혈·고혈압·흡연·당뇨·염증.\n결과: aneurysm/rupture, 혈전 폐쇄, critical stenosis. HDL은 cholesterol efflux(예방요인).\n치료축으로 statin·ezetimibe·PCSK9i 언급.",
+      "use": "협심증·MI·뇌·말초혈관 병인의 공통 기반.",
+      "note": "관상 75% 막힐 때까지 증상 적을 수 있음. IHD=수요·공급 불균형.",
+      "source": "병태생리학(2) 중간 정리 22RO",
+      "related": [
+        "심바스타틴",
+        "에제티미브",
+        "알리로쿠맙",
+        "니트로글리세린"
+      ]
+    },
+    {
+      "id": "baek-ro42-08",
+      "name": "허혈심장질환",
+      "subject": "병태생리학",
+      "stem": "심근의 산소 수요·공급 불균형. 안정형·불안정형 협심증과 심근경색으로 나타난다.",
+      "mechanism": "만성 폐쇄(죽상경화) + plaque 급성변화 + 혈관수축.\nstable / unstable angina(니트로 비상약 언급) / MI(괴사).\n심장병 두 원인: 수축 실패, 관상동맥 내경↓.",
+      "use": "위험인자 관리·급성 흉통 대응 개념.",
+      "note": "한국 사망 순환기계 2위 맥락, 혈압·당뇨·지질·금연·염증 관리.",
+      "source": "병태생리학(2) 중간 정리 22RO",
+      "related": [
+        "죽상경화증",
+        "니트로글리세린",
+        "아스피린",
+        "클로피도그렐"
+      ]
+    },
+    {
+      "id": "baek-ro42-09",
+      "name": "히르슈스푸룽병",
+      "subject": "병태생리학",
+      "stem": "선천성 무신경절 거대결장. 장관운동신경 결손으로 정체·폐색·변비. GI 선천질환 중 가장 중요하게 정리.",
+      "mechanism": "약 1/5000 출생, 10%는 다운증후군 동반.\n진단 단서: 신생아 태변(meconium) 없음.\n치료: 신경 없는 구간 절제 후 연결(참고).",
+      "use": "신생아 장폐색 감별.",
+      "note": "메켈게실: 가장 흔한 진성 diverticulum. TEF: 식도-기도 연결.",
+      "source": "병태생리학(2) 기말 정리 22RO",
+      "related": [
+        "Barrett 식도",
+        "화농성 수막염"
+      ]
+    },
+    {
+      "id": "baek-ro42-10",
+      "name": "Barrett 식도",
+      "subject": "병태생리학",
+      "stem": "이소위점막·만성 산 노출 축에서 식도염·이형성을 거쳐 식도암 위험으로 이어지는 경과가 정리된다.",
+      "mechanism": "ectopic gastric mucosa가 이소증 중 흔함. 위벽세포가 식도에 → 산 생성 시 식도 손상.\nPlummer-Vinson: mucosal web + 연하장애 + Fe결핍빈혈 + 설염(특징적).\nachalasia: LES 불완전 이완 → 삼킴 장애.",
+      "use": "식도 병태·암 전단계 개념.",
+      "note": "Fin GI 범위(17장) 기출 포인트와 연결.",
+      "source": "병태생리학(2) 기말 정리 22RO",
+      "related": [
+        "오메프라졸",
+        "히르슈스푸룽병",
+        "화농성 수막염"
+      ]
+    },
+    {
+      "id": "baek-ro42-11",
+      "name": "유인성 식인성병해",
+      "subject": "예방약학",
+      "stem": "원래 없던 유해물질이 제조·가공·저장·유통·섭취 과정에서 생기거나 유도되는 식인성 병해.",
+      "mechanism": "내인성=원재료 고유 독, 외인성=외부 혼입·오염, 유인성=과정에서 생성.\n유인성 예: 유지 산패(과산화물) 등 물리·화학 생성물.\n외인 예: aflatoxin, 살모넬라(균체형), 황색포도상구균(독소형), 수은(미나마타), Cd(이타이이타이).",
+      "use": "식중독·식품위생 분류 문제.",
+      "note": "복어독 TTX: vibrio가 장에서 생성, 난소·피부에 많음(내인).",
+      "source": "예방약학(2) 중간 정리본",
+      "related": [
+        "아플라톡신",
+        "의약품 영양고갈"
+      ]
+    },
+    {
+      "id": "baek-ro42-12",
+      "name": "아플라톡신",
+      "subject": "예방약학",
+      "stem": "Aspergillus flavus가 만드는 mycotoxin. 간장장해를 유발하며 단일물질이 아니다.",
+      "mechanism": "곰팡이독 중독=mycotoxicosis. patulin은 신경독으로 대비.\ncycasin·ptaquiloside는 대사체가 발암인 2차 발암물질(내인 변이원).",
+      "use": "식품 곰팡이독·간독성.",
+      "note": "예방약학 식인성 병해 외인성-생물 축.",
+      "source": "예방약학(2) 중간 정리본",
+      "related": [
+        "유인성 식인성병해",
+        "밀크씨슬 추출물"
+      ]
+    },
+    {
+      "id": "baek-ro42-13",
+      "name": "의약품 영양고갈",
+      "subject": "예방약학",
+      "stem": "특정 약이 영양소 흡수·대사·배설을 바꿔 결핍을 유발한다. 시험에 표로 자주 나온다.",
+      "mechanism": "예(정리표): 제산제(NaHCO3·Al(OH)3)→B9·phosphate·Ca·Cu.\nphenytoin·phenobarbital·primidone→Vit D·K.\ntetracycline→Ca; gentamicin→K·Mg.\nisoniazid→B6·B3·D.\nsulfasalazine→B9; aspirin→C·B9·iron; prednisone→Ca.\nmethotrexate→B9·zinc; cisplatin→Mg.",
+      "use": "장기복용 환자 영양·보충 점검.",
+      "note": "출제 강조(★★ 1–2문제)로 표시된 범위.",
+      "source": "예방약학(2) 중간 정리본",
+      "related": [
+        "메토트렉세이트",
+        "이소니아지드",
+        "설파살라진",
+        "아스피린"
+      ]
+    },
+    {
+      "id": "baek-ro42-14",
+      "name": "MeSH",
+      "subject": "근거중심약학",
+      "stem": "PubMed 색인용 계층적 통제 의학주제어. 검색 민감도·특이도를 조절하는 핵심 도구.",
+      "mechanism": "Boolean: AND(특이↑)·OR(민감↑)·NOT.\n절단: * /$ 무제한, # 한 글자, ? 한 글자 이하.\n정보원: tertiary(교과서·신뢰↑최신↓), secondary(DB), primary(논문).",
+      "use": "근거검색·과제·실무 문헌 찾기.",
+      "note": "약사 역량: questioning→searching→evaluation→reporting.",
+      "source": "근거중심약학 중간 정리",
+      "related": [
+        "RCT",
+        "체계적 문헌고찰"
+      ]
+    },
+    {
+      "id": "baek-ro42-15",
+      "name": "RCT",
+      "subject": "근거중심약학",
+      "stem": "무작위배정 비교임상시험. 연구방법론 중 통제된 실험으로 신뢰도가 가장 높게 정리된다.",
+      "mechanism": "근거중심약학 4방법: RCT, 약물역학(시판 후), 체계적 문헌고찰, 경제성평가.\n정의: 과학적 근거를 비평적으로 평가해 약 관련 의사결정에 쓰는 접근.",
+      "use": "가이드라인·논문 평가의 기본 단위.",
+      "note": "경험(감)→근거 중심으로의 전환이 배경.",
+      "source": "근거중심약학 중간 정리",
+      "related": [
+        "MeSH",
+        "체계적 문헌고찰"
+      ]
+    },
+    {
+      "id": "baek-ro42-16",
+      "name": "체계적 문헌고찰",
+      "subject": "근거중심약학",
+      "stem": "근거 생성·통합의 한 축. RCT 등과 함께 최상의 근거를 모아 의사결정에 쓴다.",
+      "mechanism": "근거중심 4방법론에 포함(동물실험 가능하다고도 언급).\nPubMed에서 article type으로 SR·RCT 제한해 specificity↑.",
+      "use": "과제·실무에서 단일 연구보다 종합 근거 찾을 때.",
+      "note": "secondary DB로 찾고 primary 논문으로 내려가는 흐름.",
+      "source": "근거중심약학 중간·기말 정리",
+      "related": [
+        "RCT",
+        "MeSH"
+      ]
+    },
+    {
+      "id": "baek-ro42-17",
+      "name": "PDE5 억제제",
+      "subject": "의약화학",
+      "stem": "cGMP를 분해하는 PDE5를 막아 NO–GC–cGMP 경로의 혈관이완 효과를 유지·강화한다.",
+      "mechanism": "의약화학(2)에서 PDE5/4/3 저해 기전이 구분되어 정리.\n유기질산염: 체내 NO→GC→cGMP(협심증). PDE5는 같은 cGMP 축과 연결해 이해.",
+      "use": "발기부전·폐고혈압 등(수업 범위의 PDE 분류 맥락).",
+      "note": "니트로글리세린 등 nitrate와 병용 금기는 약치/약리와 함께 복습.",
+      "source": "의약화학(2) 중간 정리",
+      "related": [
+        "니트로글리세린",
+        "실로스타졸",
+        "디피리다몰"
+      ]
+    },
+    {
+      "id": "baek-ro42-18",
+      "name": "강심배당체",
+      "subject": "의약화학",
+      "stem": "Na+/K+-ATPase 억제로 심근 수축력을 올리는 cardenolide 계열. C17 락톤이 비당부의 중요 구조로 정리된다.",
+      "mechanism": "Excitation–contraction coupling과 연결해 작용기전 설명.\nCardenolide 이중결합 중요. digoxin 축으로 임상 연결.",
+      "use": "심부전·심박 조절 맥락의 화학구조–작용.",
+      "note": "PDE3·아드레날린 효능제의 강심 기전과 비교 출제 가능.",
+      "source": "의약화학(2) 중간 정리",
+      "related": [
+        "푸로세미드",
+        "니트로글리세린",
+        "스피로노락톤"
+      ]
+    },
+    {
+      "id": "baek-ro42-19",
+      "name": "엔트레스토",
+      "subject": "병태생리학",
+      "stem": "sacubitril(neprilysin 억제)+valsartan(ARB). ANP 분해를 줄여 Na·물 배설·혈관이완을 돕는 축.",
+      "mechanism": "혈압↑→심장 ANP→이뇨·혈관이완. neprilysin이 ANP 분해.\n신장: 혈압↓→renin→AngII→aldosterone·수축. ACEi(-pril)/ARB(-sartan)과 대비해 정리.",
+      "use": "심부전 약치와 병태 RAAS–ANP 항상성.",
+      "note": "병태2 혈관 장에서 ARNI 상품명으로 명시.",
+      "source": "병태생리학(2) 중간 정리 22RO",
+      "related": [
+        "ARNI",
+        "ARB",
+        "ACE 억제제",
+        "죽상경화증"
+      ]
+    },
+    {
+      "id": "baek-ro42-20",
+      "name": "메켈게실",
+      "subject": "병태생리학",
+      "stem": "장에 생기는 가장 흔한 진성 diverticulum. 음식물 정체→게실염 가능.",
+      "mechanism": "유전성 장 게실. 치료: 수술 제거 및/또는 항생제(게실염).",
+      "use": "GI 선천이상 감별(히르슈스푸룽·TEF와 함께).",
+      "note": "diverticulum=막구조 주머니.",
+      "source": "병태생리학(2) 기말 정리 22RO",
+      "related": [
+        "히르슈스푸룽병",
+        "Barrett 식도"
       ]
     }
   ]
