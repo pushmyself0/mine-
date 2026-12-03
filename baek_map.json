@@ -1,0 +1,461 @@
+{
+  "version": 1,
+  "source": "약물학(1) ANS 수용체 정리 · 약물학(2) CNS/마취/오피오이드 · 기존 baek 카드",
+  "note": "공부 보조용 그룹핑. 실제 처방 판단용이 아님.",
+  "receptors": [
+    {
+      "id": "a1",
+      "name": "α1 아드레날린 수용체",
+      "family": "아드레날린성",
+      "type": "GPCR (Gq)",
+      "signal": "Gq → PLC → IP3/DAG → Ca²⁺↑",
+      "where": "혈관 평활근(메인), 홍채 방사근 등",
+      "feature": "카테콜아민에 반응해 혈관 수축 → TPR·혈압↑. α1이 혈관의 주된 아형.",
+      "mechanism": "리간드(NE/Epi) 결합 → Gq 활성 → 세포내 Ca²⁺ 상승 → 평활근 수축.",
+      "agonistNote": "Phenylephrine 등 α1 효능 → 비충혈제거·혈압 지지.",
+      "antagonistNote": "Prazosin 등 α1 길항 → 혈관이완·고혈압/BPH.",
+      "drugs": ["프라조신", "페녹시벤자민", "테라조신", "페니레프린(의화)", "에피네프린(용량의존 혈관)"]
+    },
+    {
+      "id": "a2",
+      "name": "α2 아드레날린 수용체",
+      "family": "아드레날린성",
+      "type": "GPCR (Gi)",
+      "signal": "Gi → AC↓ → cAMP↓ / 절전 autoreceptor",
+      "where": "교감 절전 말단(autoreceptor), CNS, 일부 혈관·췌장",
+      "feature": "NE가 과도하면 음성피드백으로 NE 분비↓. 중추 α2 자극은 교감 유출↓ → 혈압↓.",
+      "mechanism": "절전 α2 활성 → 추가 NE 유리 억제. 중추 α2 → 교감신경성 긴장↓.",
+      "agonistNote": "Clonidine, Dexmedetomidine, Methyldopa.",
+      "antagonistNote": "Yohimbine 등(저혈압 맥락으로 강의에서 언급).",
+      "drugs": ["클로니딘", "덱스메데토미딘"]
+    },
+    {
+      "id": "b1",
+      "name": "β1 아드레날린 수용체",
+      "family": "아드레날린성",
+      "type": "GPCR (Gs)",
+      "signal": "Gs → AC → cAMP → PKA",
+      "where": "심장(동방·심근), 신장 JG 세포",
+      "feature": "심박·수축력·전도↑. 신장에서 레닌 분비↑. 과도 시 부정맥.",
+      "mechanism": "PKA가 Ca 채널·수축 기구를 조절 → CO·BP↑. 신장 β1 → 레닌→AngII.",
+      "agonistNote": "Dobutamine — 심부전 단기 수축력 지지.",
+      "antagonistNote": "β차단(선택 β1 선호 시 천식에 β2 억제↓). 허혈성심질환에서 산소요구↓.",
+      "drugs": ["도부타민", "베타차단제", "프로프라놀롤", "티몰롤", "디곡신"]
+    },
+    {
+      "id": "b2",
+      "name": "β2 아드레날린 수용체",
+      "family": "아드레날린성",
+      "type": "GPCR (Gs)",
+      "signal": "Gs → cAMP/PKA → MLCK 인산화(비활성) → 평활근 이완",
+      "where": "기관지 평활근, 일부 혈관, 자궁, 간(당신생 등)",
+      "feature": "Epi는 β2 선택성 있음(NE는 약). 기관지·혈관 이완. 천식 치료 핵심 타깃.",
+      "mechanism": "PKA → MLCK 인산화로 actin-myosin 결합↓ → 이완.",
+      "agonistNote": "Albuterol(천식), Terbutaline(조산방지 맥락).",
+      "antagonistNote": "비선택 β차단은 β2도 막아 천식 악화 가능 → β1 선택 강조.",
+      "drugs": ["알부테롤", "에피네프린(용량의존 혈관)", "테오필린"]
+    },
+    {
+      "id": "m1",
+      "name": "M1 무스카린 수용체",
+      "family": "콜린성(무스카린)",
+      "type": "GPCR (Gq)",
+      "signal": "Gq → IP3/DAG → Ca²⁺↑",
+      "where": "자율신경절, 중추(뇌·척수)",
+      "feature": "중추·신경절 쪽 콜린 신호. PD 보조 항콜린(M1)과 연결.",
+      "mechanism": "Ach → M1(Gq) → 세포내 Ca/신호 증가.",
+      "agonistNote": "선택적 임상약 적음(강의: m 선택 조절 약물 전반적으로 드묾).",
+      "antagonistNote": "Biperiden 등 중추 항콜린 — PD 보조.",
+      "drugs": ["비페리덴", "아트로핀", "스코폴라민"]
+    },
+    {
+      "id": "m2",
+      "name": "M2 무스카린 수용체",
+      "family": "콜린성(무스카린)",
+      "type": "GPCR (Gi)",
+      "signal": "Gi → AC↓ / βγ → K⁺ 채널 open → 과분극",
+      "where": "심장(동방·방실결절, 심방 위주)",
+      "feature": "부교감 → 심박↓·심방 수축력↓. 심실 분포는 상대적으로 적음.",
+      "mechanism": "K⁺ 유출·cAMP↓ → 박동·전도 억제.",
+      "agonistNote": "Ach/유사체 — 서맥.",
+      "antagonistNote": "Atropine — 서맥 완화·분비 억제 등.",
+      "drugs": ["아트로핀", "스코폴라민", "베타네콜"]
+    },
+    {
+      "id": "m3",
+      "name": "M3 무스카린 수용체",
+      "family": "콜린성(무스카린)",
+      "type": "GPCR (Gq)",
+      "signal": "Gq → Ca²⁺↑. 혈관 내피에서는 eNOS→NO→cGMP→이완",
+      "where": "샘, 기관지·GI·방광 평활근, 눈(축동), 혈관 내피",
+      "feature": "분비↑·평활근 수축(기관지/GI/방광). 내피 M3는 NO로 혈관이완(평활근 직접 수축과 구분).",
+      "mechanism": "내장 평활근: 수축. 내피: NO 경로로 이완.",
+      "agonistNote": "Bethanechol(장·방광), Pilocarpine(녹내장), Methacholine(진단).",
+      "antagonistNote": "Ipratropium(기도), Oxybutynin 계(방광), Atropine 비선택.",
+      "drugs": ["베타네콜", "필로카르핀", "이프라트로피움", "아트로핀"]
+    },
+    {
+      "id": "nn",
+      "name": "니코틴성 Ach 수용체(nAChR)",
+      "family": "콜린성(니코틴)",
+      "type": "리간드개폐 이온채널",
+      "signal": "Ach 결합 → Na⁺/양이온 유입 → 탈분극",
+      "where": "자율신경절, 신경근접합부(골격근)",
+      "feature": "절전 Ach가 절후 nAChR을 켬. 골격근 nAChR은 수축. 탈분극 차단(숙시닐콜린) vs 비탈분극 차단(큐라레).",
+      "mechanism": "이온채널 개방 → 흥전도. 지속 탈분극 시 차단(탈감작/탈분극성 마비).",
+      "agonistNote": "Nicotine(절 흥분 후 마비), Succinylcholine(탈분극 근이완).",
+      "antagonistNote": "Hexamethonium(신경절), Curare/비탈분극 근이완.",
+      "drugs": ["숙시닐콜린", "피소스티그민·네오스티그민"]
+    },
+    {
+      "id": "gabaa",
+      "name": "GABAA 수용체",
+      "family": "아미노산(억제)",
+      "type": "리간드개폐 Cl⁻ 채널",
+      "signal": "Cl⁻ 유입 → 과분극·억제",
+      "where": "중추 광범위",
+      "feature": "주된 빠른 억제성 수용체. BDZ·barbiturate·프로포폴·에토미데이트·zolpidem(α1)이 여기를 강화.",
+      "mechanism": "GABA(또는 약물)로 Cl⁻ 전도↑ → 신경흥분↓. Newer hypnotics는 α1 소단위 선호.",
+      "agonistNote": "직접 agonist보다 positive modulator가 임상 중심.",
+      "antagonistNote": "Flumazenil — BDZ 결합부위 길항.",
+      "drugs": ["벤조디아제핀", "졸피뎀(수면)", "프로포폴", "에토미데이트", "플루마제닐"]
+    },
+    {
+      "id": "gabab",
+      "name": "GABAB 수용체",
+      "family": "아미노산(억제)",
+      "type": "GPCR (Gi)",
+      "signal": "Gi → K⁺↑ / Ca²⁺↓ → 억제",
+      "where": "척수 등",
+      "feature": "GABAA(이온채널)와 구분. Baclofen이 대표 임상 타깃.",
+      "mechanism": "대사성 억제 → 척수반사·경직 ↓.",
+      "agonistNote": "Baclofen — 경직.",
+      "antagonistNote": "강의 범위에서 치료 핵심은 agonist(baclofen).",
+      "drugs": ["바클로펜"]
+    },
+    {
+      "id": "nmda",
+      "name": "NMDA 글루타메이트 수용체",
+      "family": "아미노산(흥분)",
+      "type": "리간드개폐 이온채널 (Ca²⁺ 투과)",
+      "signal": "Glu(+glycine) → Ca²⁺/Na⁺ 유입",
+      "where": "중추 시냅스",
+      "feature": "학습·흥분독성·통증·해리마취와 연결. Ketamine·Memantine이 길항.",
+      "mechanism": "채널 차단/길항 → 흥분 전달↓. Ketamine: 해리마취·진통. Memantine: AD.",
+      "agonistNote": "내인성 glutamate.",
+      "antagonistNote": "Ketamine, Memantine. (Amantadine도 NMDA 관련 언급)",
+      "drugs": ["케타민", "메만틴", "아만타딘(의화)"]
+    },
+    {
+      "id": "d2",
+      "name": "도파민 D2 수용체",
+      "family": "도파민",
+      "type": "GPCR (Gi 계열)",
+      "signal": "Gi 경로 — 경로·뇌영역별 효과 상이",
+      "where": "흑질선조체, 중뇌변연, CTZ 등",
+      "feature": "조현병(양성)·PD·구역(CTZ)·고프로락틴과 연결. 전형 항정신병은 D2 차단 → EPS.",
+      "mechanism": "차단: 항정신·항구토. 효능: PD. 부분효능(아리피프라졸)은 EPS↓.",
+      "agonistNote": "Ropinirole, Apomorphine, L-DOPA 경로로 DA↑.",
+      "antagonistNote": "Haloperidol·전형약 EPS. Clozapine은 EPS 최저군.",
+      "drugs": ["클로자핀", "아리피프라졸", "로피니롤", "레보도파·카르비도파", "메토클로프라미드"]
+    },
+    {
+      "id": "mu",
+      "name": "μ 오피오이드 수용체",
+      "family": "오피오이드",
+      "type": "GPCR",
+      "signal": "시냅스전 VGCC↓ / 시냅스후 K⁺↑ · 하행로 탈억제",
+      "where": "통각 경로, 호흡중추, GI",
+      "feature": "진통·호흡억제·축동·변비·진정. 내성 안 생기는 대표: 축동·변비.",
+      "mechanism": "상행 억제 + 하행( GABA↓ → 탈억제)으로 진통. β-arrestin 경로와 호흡억제 연관 강의.",
+      "agonistNote": "Morphine, Fentanyl, Codeine(→morphine).",
+      "antagonistNote": "Naloxone(주사 해독), Naltrexone(경구).",
+      "drugs": ["모르핀(오피오이드)", "코데인(CYP2D6)", "날록손·날트렉손"]
+    },
+    {
+      "id": "h2",
+      "name": "히스타민 H2 수용체",
+      "family": "히스타민",
+      "type": "GPCR (Gs)",
+      "signal": "벽세포에서 산분비 신호",
+      "where": "위 벽세포",
+      "feature": "산분비 자극. H2RA가 경쟁 차단. PPI(펌프)와 세대·기전 층위가 다름.",
+      "mechanism": "H2 차단 → cAMP성 산분비↓.",
+      "agonistNote": "내인성 histamine.",
+      "antagonistNote": "Cimetidine, Famotidine.",
+      "drugs": ["시메티딘", "파모티딘", "오메프라졸", "판토프라졸"]
+    },
+    {
+      "id": "sert",
+      "name": "SERT (세로토닌 수송체)",
+      "family": "모노아민 수송체",
+      "type": "재흡수 수송체 (수용체 아님·기능 타깃)",
+      "signal": "시냅스 5-HT 재흡수",
+      "where": "세로토닌 신경 말단",
+      "feature": "SSRI 타깃. 수용체는 아니지만 ‘표적별 표’에 반드시 넣어야 하는 짝.",
+      "mechanism": "SERT 억제 → 시냅스 5-HT↑. MAOI와 병용 시 serotonin syndrome.",
+      "agonistNote": "—",
+      "antagonistNote": "Fluoxetine 등 SSRI. TCA도 SERT±NET.",
+      "drugs": ["플루옥세틴"]
+    },
+    {
+      "id": "5ht3",
+      "name": "5-HT3 수용체",
+      "family": "세로토닌",
+      "type": "리간드개폐 이온채널",
+      "signal": "양이온 유입 — CTZ/미주 경로 구역",
+      "where": "CTZ, GI 구심로",
+      "feature": "구역·구토 경로. Setron 계 길항이 항구토.",
+      "mechanism": "5-HT3 차단 → 화학수용·항암구토 억제.",
+      "agonistNote": "내인성 5-HT.",
+      "antagonistNote": "Ondansetron.",
+      "drugs": ["온단세트론"]
+    }
+  ],
+  "groups": [
+    {
+      "id": "adr-alpha",
+      "name": "α 아드레날린 약물",
+      "kind": "계열",
+      "summary": "α1=혈관수축/길항은 이완. α2=절전·중추 억제성.",
+      "source": "약물학(1) ANS 수용체·JJM",
+      "generations": [
+        {
+          "name": "α1 효능",
+          "point": "Phenylephrine형 — 비충혈·혈압",
+          "drugs": ["페니레프린(의화)"]
+        },
+        {
+          "name": "α1 길항",
+          "point": "~zosin — 고혈압·BPH. Phenoxybenzamine은 비가역 α.",
+          "drugs": ["프라조신", "테라조신", "페녹시벤자민"]
+        },
+        {
+          "name": "α2 효능",
+          "point": "Clonidine(고혈압), Dexmedetomidine(진정·마취)",
+          "drugs": ["클로니딘", "덱스메데토미딘"]
+        }
+      ]
+    },
+    {
+      "id": "adr-beta",
+      "name": "β 아드레날린 약물",
+      "kind": "계열",
+      "summary": "β1=심장·레닌. β2=기관지·자궁·일부 혈관. 비선택 차단은 천식 주의.",
+      "source": "약물학(1) ANS",
+      "generations": [
+        {
+          "name": "β1 효능",
+          "point": "Dobutamine — 수축력↑",
+          "drugs": ["도부타민"]
+        },
+        {
+          "name": "β2 효능",
+          "point": "~terol — 천식 속효/지속",
+          "drugs": ["알부테롤"]
+        },
+        {
+          "name": "β 차단",
+          "point": "비선택(Propranolol) vs 선택 β1. Timolol 녹내장.",
+          "drugs": ["베타차단제", "프로프라놀롤", "티몰롤"]
+        }
+      ]
+    },
+    {
+      "id": "cholino",
+      "name": "콜린성 약물",
+      "kind": "계열",
+      "summary": "직접(mAChR agonist) vs 간접(AChE i) vs 항무스카린 vs 신경근.",
+      "source": "약물학(1) JJM·나윤",
+      "generations": [
+        {
+          "name": "직접 무스카린 효능",
+          "point": "Bethanechol(장·방광), Pilocarpine(눈), Methacholine(진단)",
+          "drugs": ["베타네콜", "필로카르핀"]
+        },
+        {
+          "name": "간접(AChE 억제)",
+          "point": "Physostigmine(3급·중추), Neostigmine(4급·말초), 유기인·2-PAM",
+          "drugs": ["피소스티그민·네오스티그민", "피소스티그민", "유기인제·프라리독심"]
+        },
+        {
+          "name": "항무스카린",
+          "point": "Atropine/Scopolamine 비선택. Ipratropium 흡입 M3.",
+          "drugs": ["아트로핀", "스코폴라민", "이프라트로피움", "비페리덴"]
+        },
+        {
+          "name": "신경근",
+          "point": "Succinylcholine 탈분극. Pseudocholinesterase 결핍 주의.",
+          "drugs": ["숙시닐콜린"]
+        }
+      ]
+    },
+    {
+      "id": "sedative",
+      "name": "진정·수면·정맥마취 (GABAA)",
+      "kind": "세대/층위",
+      "summary": "Barbiturate → BDZ → newer hypnotics(α1) → 정맥마취(propofol 등). 해독은 flumazenil(BDZ쪽).",
+      "source": "약물학(2) 진정수면·마취",
+      "generations": [
+        {
+          "name": "BDZ",
+          "point": "GABAA 양성조절. 항불안·진정·전향기억상실. 해독 flumazenil.",
+          "drugs": ["벤조디아제핀", "플루마제닐"]
+        },
+        {
+          "name": "Newer hypnotics",
+          "point": "α1 선호 — Zolpidem. 수면 위주.",
+          "drugs": ["졸피뎀(수면)", "졸피뎀"]
+        },
+        {
+          "name": "정맥마취 (GABAA)",
+          "point": "Propofol(유지·항구토), Etomidate(혈역학 안정·부신억제)",
+          "drugs": ["프로포폴", "에토미데이트"]
+        },
+        {
+          "name": "비-GABA 진정",
+          "point": "Dexmedetomidine = α2. Ketamine = NMDA.",
+          "drugs": ["덱스메데토미딘", "케타민"]
+        }
+      ]
+    },
+    {
+      "id": "antipsych",
+      "name": "항정신병약",
+      "kind": "세대",
+      "summary": "1세대(전형·D2 강차단·EPS↑) vs 2세대(비정형·5-HT2 등·대사/특수독성).",
+      "source": "약물학(2) 항정신병 기출",
+      "generations": [
+        {
+          "name": "1세대(전형) 포인트",
+          "point": "D2 차단 ↑ → EPS. Haloperidol EPS 시 항콜린.",
+          "drugs": []
+        },
+        {
+          "name": "2세대(비정형)",
+          "point": "Clozapine EPS↓·무과립구증. Aripiprazole D2 부분효능.",
+          "drugs": ["클로자핀", "아리피프라졸"]
+        }
+      ]
+    },
+    {
+      "id": "antidepress",
+      "name": "항우울약",
+      "kind": "세대/기전층",
+      "summary": "TCA → SSRI/SNRI → 기타(mirtazapine 등). 수송체 타깃이 핵심.",
+      "source": "약물학(2) 항우울",
+      "generations": [
+        {
+          "name": "SSRI",
+          "point": "SERT. Fluoxetine·norfluoxetine 반감기↑ → MAOI washout.",
+          "drugs": ["플루옥세틴"]
+        },
+        {
+          "name": "관련 경고",
+          "point": "MAOI+SSRI = serotonin syndrome. Tyramine+MAOI = 고혈압위기.",
+          "drugs": []
+        }
+      ]
+    },
+    {
+      "id": "pd",
+      "name": "파킨슨 치료 층위",
+      "kind": "전략층",
+      "summary": "DA 보충(L-DOPA+carbidopa) → COMT/MAO-B → DA agonist → 항콜린·amantadine.",
+      "source": "약물학(2)·의약화학(2)",
+      "generations": [
+        {
+          "name": "L-DOPA 축",
+          "point": "Carbidopa 말초 DDC 억제. Entacapone/Tolcapone COMT.",
+          "drugs": ["레보도파·카르비도파", "엔타카폰·톨카폰"]
+        },
+        {
+          "name": "MAO-B / agonist / 기타",
+          "point": "Selegiline. Ropinirole(D2/D3). Amantadine. Biperiden(항콜린).",
+          "drugs": ["셀레길린(의화)", "로피니롤", "아만타딘(의화)", "비페리덴"]
+        }
+      ]
+    },
+    {
+      "id": "opioid",
+      "name": "오피오이드",
+      "kind": "효능 계층",
+      "summary": "완전효능(μ) · 부분 · 혼합 · 길항. 표준 비교약=morphine.",
+      "source": "약물학(2) Opioid",
+      "generations": [
+        {
+          "name": "완전효능 / 활성대사",
+          "point": "Morphine. Codeine→(CYP2D6)→morphine.",
+          "drugs": ["모르핀(오피오이드)", "코데인(CYP2D6)"]
+        },
+        {
+          "name": "길항·중독치료",
+          "point": "Naloxone 해독. Methadone/Buprenorphine±naloxone 유지.",
+          "drugs": ["날록손·날트렉손"]
+        }
+      ]
+    },
+    {
+      "id": "acid",
+      "name": "위산 억제 층위",
+      "kind": "세대/층위",
+      "summary": "제산 → H2RA → PPI(펌프 비가역). 시메티딘은 CYP 상호작용 이슈.",
+      "source": "약리·의화 소화기",
+      "generations": [
+        {
+          "name": "H2RA",
+          "point": "수용체 차단. Famotidine, Cimetidine.",
+          "drugs": ["파모티딘", "시메티딘"]
+        },
+        {
+          "name": "PPI",
+          "point": "H+/K+-ATPase 비가역. Omeprazole, Pantoprazole.",
+          "drugs": ["오메프라졸", "판토프라졸"]
+        }
+      ]
+    },
+    {
+      "id": "ras",
+      "name": "RAAS 억제",
+      "kind": "계열",
+      "summary": "ACEI(-pril, -SH vs ester 프로드럭) → ARB(-sartan) → ARNI.",
+      "source": "약물치료·의화",
+      "generations": [
+        {
+          "name": "ACEI",
+          "point": "Captopril(-SH), Enalapril 등 프로드럭",
+          "drugs": ["ACE 억제제", "캡토프릴", "에날라프릴"]
+        },
+        {
+          "name": "ARB / ARNI",
+          "point": "Losartan 등 AT1 차단. ARNI 별도.",
+          "drugs": ["ARB", "로사르탄", "ARNI"]
+        }
+      ]
+    },
+    {
+      "id": "pde",
+      "name": "PDE 억제제",
+      "kind": "아형",
+      "summary": "PDE3(강심·항혈소판) · PDE4(COPD) · PDE5(ED).",
+      "source": "의약화학(2) 구조모음",
+      "generations": [
+        {
+          "name": "PDE3",
+          "point": "Milrinone, Cilostazol",
+          "drugs": ["밀리논", "실로스타졸"]
+        },
+        {
+          "name": "PDE4",
+          "point": "Roflumilast",
+          "drugs": ["로플루밀라스트"]
+        },
+        {
+          "name": "PDE5",
+          "point": "Sildenafil 계",
+          "drugs": ["PDE5 억제제"]
+        }
+      ]
+    }
+  ]
+}

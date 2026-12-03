@@ -404,6 +404,20 @@ dialog.pdfDlg .pdfBody img{display:block;width:100%;max-width:780px;height:auto;
 .homeBaek .feat b{display:block;font-size:12px;letter-spacing:.06em;color:var(--muted);margin-bottom:4px;font-weight:650}
 .homeBaek .feat p{margin:0;font-size:14px;line-height:1.65;white-space:pre-wrap}
 .homeBaek .homeBaekActs{display:flex;flex-wrap:wrap;gap:8px}
+.baekGroupBlock{margin:0 0 22px;padding:0 0 8px;border-bottom:1px solid var(--line)}
+.baekGroupBlock h3{margin:0 0 6px;font-size:18px}
+.baekGroupBlock .sum{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.6}
+.baekGenTable{width:100%;border-collapse:collapse;font-size:14px}
+.baekGenTable th,.baekGenTable td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;text-align:left}
+.baekGenTable th{background:#f3f1eb;font-size:13px;letter-spacing:.02em}
+.baekGenTable .genName{font-weight:700;white-space:nowrap}
+.baekRecCard{border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 14px;background:#fff}
+.baekRecCard h3{margin:0 0 4px;font-size:17px}
+.baekRecCard .tag{display:inline-block;margin:0 6px 10px 0;padding:3px 8px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.baekRecGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0 12px}
+.baekRecGrid div{padding:10px 12px;background:#f7f5f0;border-radius:8px}
+.baekRecGrid b{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.baekRecGrid p{margin:0;font-size:13.5px;line-height:1.55;white-space:pre-wrap}
 .chipWrap{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .termChip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-size:13px;font-weight:600;border:0}
 .termChip button{border:0;background:transparent;padding:0 2px;color:var(--blue);font-weight:700;line-height:1}
@@ -624,6 +638,8 @@ button.photoThumb:hover{border-color:var(--blue)}
   <button type="button" role="tab" id="baekTabBtnDaily" aria-selected="false">오늘</button>
   <button type="button" role="tab" id="baekTabBtnCompare" aria-selected="false">비교</button>
   <button type="button" role="tab" id="baekTabBtnBridge" aria-selected="false">연결</button>
+  <button type="button" role="tab" id="baekTabBtnGroup" aria-selected="false">계열</button>
+  <button type="button" role="tab" id="baekTabBtnReceptor" aria-selected="false">수용체</button>
 </div>
 <div id="baekTabSearch">
 <section>
@@ -752,6 +768,19 @@ button.photoThumb:hover{border-color:var(--blue)}
   <label>기준 카드 검색<input type="search" id="baekBridgeFind" placeholder="예: 모르핀, 프로포폴, 사중극자" autocomplete="off"></label>
   <div id="baekBridgeSuggest" class="baekPickList"></div>
   <div id="baekBridgeFromCard"></div>
+</section>
+</div>
+<div id="baekTabGroup" hidden>
+<section>
+  <p class="intro" style="margin-top:0">약리학 표처럼 계열·세대·층위로 묶었습니다. 칸을 누르면 카드로 이어집니다.</p>
+  <div id="baekGroupList"></div>
+</section>
+</div>
+<div id="baekTabReceptor" hidden>
+<section>
+  <p class="intro" style="margin-top:0">수용체별 유형·신호·특징·기전을 먼저 보고, 관련 약으로 연결합니다.</p>
+  <div class="baekSubj" id="baekReceptorFam"></div>
+  <div id="baekReceptorList"></div>
 </section>
 </div>
 </main>
@@ -2828,7 +2857,7 @@ el('openDailyBtn').onclick=()=>openDailyGate(false);
 })();
 
 /* ---------- 백천귀해: 검색·연관·퀴즈·오늘(SR)·비교·교차연결 ---------- */
-const baekState={terms:null,source:'',loading:null,tab:'search',compareIds:[],quizQueue:[],quizIdx:0,quizCur:null,quizForcedId:null,dailyIds:[],bridgeSeed:0,caseCur:null,caseChoices:[],caseAnswered:false,homePickId:null,homeReroll:0};
+const baekState={terms:null,source:'',loading:null,map:null,mapLoading:null,tab:'search',compareIds:[],quizQueue:[],quizIdx:0,quizCur:null,quizForcedId:null,dailyIds:[],bridgeSeed:0,caseCur:null,caseChoices:[],caseAnswered:false,homePickId:null,homeReroll:0,receptorFam:'전체'};
 function baekFeaturePool(){
   return getBaekTerms().filter(t=>{
     const stem=String(t.stem||'').trim();
@@ -2905,6 +2934,87 @@ function baekLoad(){
     return baekState.terms;
   }).catch(err=>{baekState.loading=null;throw err});
   return baekState.loading;
+}
+function baekMapLoad(){
+  if(!baekState.mapLoading)baekState.mapLoading=fetch('baek_map.json').then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(j=>{
+    baekState.map=j;return j;
+  }).catch(err=>{baekState.mapLoading=null;throw err});
+  return baekState.mapLoading;
+}
+function baekOpenByName(name){
+  const hit=baekByName(name);
+  if(hit){setBaekTab('search');if(el('baekFind'))el('baekFind').value=hit.name;renderBaekList();baekOpen(hit);return}
+  setBaekTab('search');
+  if(el('baekFind')){el('baekFind').value=name;renderBaekList()}
+}
+function baekDrugChips(names,parent){
+  (names||[]).forEach(n=>{
+    const hit=baekByName(n);
+    parent.append(hit?button(n,()=>baekOpenByName(n)):Object.assign(node('span',n),{className:'baekStatChip'}));
+  });
+  if(!(names||[]).length)parent.append(Object.assign(node('span','(카드 연결 예정)'),{className:'baekStatChip'}));
+}
+function baekRenderGroups(){
+  const box=el('baekGroupList');if(!box)return;
+  box.replaceChildren();
+  const map=baekState.map;if(!map||!map.groups){box.append(Object.assign(node('p','계열 표를 불러오지 못했어요.'),{className:'formNotice'}));return}
+  map.groups.forEach(g=>{
+    const block=node('div','');block.className='baekGroupBlock';
+    block.append(node('h3',g.name));
+    const sum=node('p',(g.kind?g.kind+' · ':'')+(g.summary||''));sum.className='sum';block.append(sum);
+    if(g.source)block.append(Object.assign(node('p','출처: '+g.source),{className:'baekMeta'}));
+    const table=document.createElement('table');table.className='baekGenTable';
+    const thead=document.createElement('thead');
+    thead.innerHTML='<tr><th>세대·층위</th><th>포인트</th><th>관련 약</th></tr>';
+    table.append(thead);
+    const tb=document.createElement('tbody');
+    (g.generations||[]).forEach(gen=>{
+      const tr=document.createElement('tr');
+      const td1=document.createElement('td');td1.className='genName';td1.textContent=gen.name||'';
+      const td2=document.createElement('td');td2.textContent=gen.point||'';
+      const td3=document.createElement('td');
+      const wrap=node('div','');wrap.className='baekPickList';
+      baekDrugChips(gen.drugs,wrap);
+      td3.append(wrap);
+      tr.append(td1,td2,td3);tb.append(tr);
+    });
+    table.append(tb);block.append(table);box.append(block);
+  });
+}
+function baekRenderReceptors(){
+  const box=el('baekReceptorList');if(!box)return;
+  box.replaceChildren();
+  const map=baekState.map;if(!map||!map.receptors){box.append(Object.assign(node('p','수용체 표를 불러오지 못했어요.'),{className:'formNotice'}));return}
+  const fams=['전체',...new Set(map.receptors.map(r=>r.family))];
+  const famBox=el('baekReceptorFam');
+  if(famBox){
+    famBox.replaceChildren();
+    fams.forEach(f=>{
+      const b=button(f,()=>{baekState.receptorFam=f;baekRenderReceptors()});
+      if(f===baekState.receptorFam)b.classList.add('on');
+      famBox.append(b);
+    });
+  }
+  map.receptors.filter(r=>baekState.receptorFam==='전체'||r.family===baekState.receptorFam).forEach(r=>{
+    const card=node('div','');card.className='baekRecCard';
+    card.append(node('h3',r.name));
+    card.append(Object.assign(node('span',r.family||''),{className:'tag'}));
+    card.append(Object.assign(node('span',r.type||''),{className:'tag'}));
+    const grid=node('div','');grid.className='baekRecGrid';
+    [['신호',r.signal],['위치',r.where],['특징',r.feature],['기전',r.mechanism],['효능제',r.agonistNote],['길항제',r.antagonistNote]].forEach(([lab,val])=>{
+      if(!val)return;
+      const cell=node('div','');
+      cell.append(node('b',lab));
+      cell.append(node('p',val));
+      grid.append(cell);
+    });
+    card.append(grid);
+    card.append(node('h4','관련 약'));
+    const drugs=node('div','');drugs.className='baekPickList';
+    baekDrugChips(r.drugs,drugs);
+    card.append(drugs);
+    box.append(card);
+  });
 }
 function baekQueryTokens(q){
   const n=baekNorm(q);if(!n)return [];
@@ -3063,8 +3173,8 @@ function baekBridgePairs(){
 let baekOpenId=null;
 function setBaekTab(tab){
   baekState.tab=tab;
-  const map={search:'baekTabSearch',quiz:'baekTabQuiz',case:'baekTabCase',daily:'baekTabDaily',compare:'baekTabCompare',bridge:'baekTabBridge'};
-  const btns={search:'baekTabBtnSearch',quiz:'baekTabBtnQuiz',case:'baekTabBtnCase',daily:'baekTabBtnDaily',compare:'baekTabBtnCompare',bridge:'baekTabBtnBridge'};
+  const map={search:'baekTabSearch',quiz:'baekTabQuiz',case:'baekTabCase',daily:'baekTabDaily',compare:'baekTabCompare',bridge:'baekTabBridge',group:'baekTabGroup',receptor:'baekTabReceptor'};
+  const btns={search:'baekTabBtnSearch',quiz:'baekTabBtnQuiz',case:'baekTabBtnCase',daily:'baekTabBtnDaily',compare:'baekTabBtnCompare',bridge:'baekTabBtnBridge',group:'baekTabBtnGroup',receptor:'baekTabBtnReceptor'};
   Object.keys(map).forEach(k=>{
     const p=el(map[k]);if(p)p.hidden=k!==tab;
     const b=el(btns[k]);if(b)b.setAttribute('aria-selected',k===tab?'true':'false');
@@ -3074,10 +3184,12 @@ function setBaekTab(tab){
   if(tab==='daily')baekRenderDaily();
   if(tab==='compare')baekRenderCompare();
   if(tab==='bridge')baekRenderBridge();
+  if(tab==='group')baekMapLoad().then(()=>baekRenderGroups()).catch(()=>baekRenderGroups());
+  if(tab==='receptor')baekMapLoad().then(()=>baekRenderReceptors()).catch(()=>baekRenderReceptors());
 }
 function openBaekPage(opts){
   opts=opts||{};
-  [['baekTabBtnSearch','search'],['baekTabBtnQuiz','quiz'],['baekTabBtnCase','case'],['baekTabBtnDaily','daily'],['baekTabBtnCompare','compare'],['baekTabBtnBridge','bridge']].forEach(([id,tab])=>{
+  [['baekTabBtnSearch','search'],['baekTabBtnQuiz','quiz'],['baekTabBtnCase','case'],['baekTabBtnDaily','daily'],['baekTabBtnCompare','compare'],['baekTabBtnBridge','bridge'],['baekTabBtnGroup','group'],['baekTabBtnReceptor','receptor']].forEach(([id,tab])=>{
     const b=el(id);if(b&&!b._bound){b._bound=true;b.onclick=()=>setBaekTab(tab)}
   });
   const find=el('baekFind');
