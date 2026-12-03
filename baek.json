@@ -1,6 +1,6 @@
 {
-  "source": "약물학(3)+약물치료학(1) Desktop · Temp 중간기말 · 약리유전체학 (공부 보조용)",
-  "count": 70,
+  "source": "약물학(2023·3)+약물치료학(1)+Temp 배치+약리유전체학 (공부 보조용)",
+  "count": 94,
   "ingest_note": "Temp PDF 파일명과 본문이 뒤섞인 경우가 있어, 카드 출처는 본문 제목 기준으로 표기. goodnotes.zip·빈 PDF·손상 PDF는 제외.",
   "terms": [
     {
@@ -1027,6 +1027,352 @@
       "related": [
         "온단세트론",
         "메토클로프라미드"
+      ]
+    },
+    {
+      "id": "baek-yak4-01",
+      "name": "페니실린",
+      "subject": "약리학",
+      "stem": "β-lactam. PBP(transpeptidase)에 붙어 peptidoglycan 교차결합(transpeptidation)을 막아 세포벽을 붕괴시킨다.",
+      "mechanism": "PBP 결합 → 말단 Ala 제거·crosslink 저해. 내성: ①β-lactamase ②PBP 변형(MRSA) ③porin↓ ④efflux.\nExtended spectrum(ampicillin·amoxicillin)은 G(−)↑ but β-lactamase에 취약 → clavulanic acid 등과 병용.",
+      "use": "세포벽 합성 저해 항생제의 기본. G(+)에 결합이 더 용이(outer membrane 없음).",
+      "note": "화학요법계수=최대내약량/최소유효량. MIC vs MBC.",
+      "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · Antibiotics-1",
+      "related": [
+        "반코마이신",
+        "이미페넴",
+        "아목시실린"
+      ]
+    },
+    {
+      "id": "baek-yak4-02",
+      "name": "아목시실린",
+      "subject": "약리학",
+      "stem": "광범위 페니실린. PC 활성+G(−) 향상, 다만 β-lactamase에 깨지기 쉽다.",
+      "mechanism": "Extended spectrum PC(ampicillin·amoxicillin·ticarcillin). β-lactamase susceptible.\nClavulanic acid·sulbactam·tazobactam은 단독 살균 약하고, β-lactamase 막아 병용.",
+      "use": "광범위 세균 감염(정리 범위).",
+      "note": "Penicillinase-resistant PC와 구분. Ampicillin과 같은 축.",
+      "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · Antibiotics-1",
+      "related": [
+        "페니실린",
+        "반코마이신"
+      ]
+    },
+    {
+      "id": "baek-yak4-03",
+      "name": "세프트리악손",
+      "subject": "약리학",
+      "stem": "3세대 세팔로스포린. G(−) 범위↑·BBB 통과 → 수막염에 쓴다.",
+      "mechanism": "3세대(cefoperazone·cefotaxime·ceftazidime·ceftriaxone·cefixime): expanded G(−), BBB penetrate.\nChromosomal β-lactamase에는 가수분해될 수 있음. 4세대 cefepime은 chromosomal β-lactamase에 더 강함.",
+      "use": "중증 감염, pneumococci·meningococci·H.influenza 수막염. Ceftazidime은 P.aeruginosa.",
+      "note": "세대별 스펙트럼·BBB가 출제 포인트.",
+      "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · Antibiotics-1",
+      "related": [
+        "페니실린",
+        "이미페넴"
+      ]
+    },
+    {
+      "id": "baek-yak4-04",
+      "name": "이미페넴",
+      "subject": "약리학",
+      "stem": "Carbapenem. penicillinase·cephalosporinase에는 강하고, carbapenemase에는 깨진다.",
+      "mechanism": "Carbapenem 대표. Carbapenemase로 분해( pen/ceph lactamase로는 ×).",
+      "use": "광범위 β-lactam이 필요할 때(정리).",
+      "note": "세포벽 저해 3형제: PC–ceph–carbapenem + vancomycin(β-lactam 구조×).",
+      "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · Antibiotics-1",
+      "related": [
+        "페니실린",
+        "반코마이신"
+      ]
+    },
+    {
+      "id": "baek-yak4-05",
+      "name": "반코마이신",
+      "subject": "약리학",
+      "stem": "Glycopeptide. D-Ala-D-Ala에 붙어 glucosyltransferase 쪽 세포벽 합성을 막는다(PC는 TP).",
+      "mechanism": "β-lactam 구조 없음. GT(glucosyltransferase) target(정리: PC=TP, vanco=GT).\nRed man syndrome: 히스타민 유리 → flushing. Teicoplanin 유사. Daptomycin은 Ca의존 membrane pore·K efflux.",
+      "use": "MRSA 등 β-lactam 내성 그람양성(정리 맥락).",
+      "note": "신독·이독과 아미노글리코사이드 병용 주의 언급.",
+      "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · Antibiotics-1",
+      "related": [
+        "페니실린",
+        "겐타마이신"
+      ]
+    },
+    {
+      "id": "baek-yak4-06",
+      "name": "테트라사이클린",
+      "subject": "약리학",
+      "stem": "30S에 붙어 aminoacyl-tRNA 진입을 막아 정균한다. Ca 킬레이트로 치아·뼈에 침착.",
+      "mechanism": "세균 70S(30S) 선택. TC: acceptor site tRNA 진입 저지. CM·macrolide는 50S·peptide bond/translocation.",
+      "use": "광범위 정균(정리).",
+      "note": "임신·8세 미만 금기(치아 착색·뼈). GI 자극 흔함. 제산 2가/3가 이온과 흡수 방해(퀴놀론과 유사 포인트).",
+      "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · Antibiotics-2",
+      "related": [
+        "에리트로마이신",
+        "겐타마이신",
+        "시프로플록사신"
+      ]
+    },
+    {
+      "id": "baek-yak4-07",
+      "name": "에리트로마이신",
+      "subject": "약리학",
+      "stem": "Macrolide. 50S에 결합해 peptide bond 형성을 방해하는 정균제.",
+      "mechanism": "50S 결합(CM과 유사 단계). Clindamycin도 50S·macrolide와 교차내성.",
+      "use": "광범위 단백질합성 저해 축.",
+      "note": "사람 80S vs 세균 70S 선택성이 안전의 핵심.",
+      "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · Antibiotics-2",
+      "related": [
+        "테트라사이클린",
+        "클린다마이신"
+      ]
+    },
+    {
+      "id": "baek-yak4-08",
+      "name": "클린다마이신",
+      "subject": "약리학",
+      "stem": "Lincomycin 염소유도체. 50S 결합. 혐기성·연조직 감염에 쓰고 macrolide와 교차내성.",
+      "mechanism": "50S bind. CNS 제외 조직 투과 좋음. 간대사·뇨·담즙 배설.",
+      "use": "피부·연조직, 복강/장 상처 혐기감염, 심내막염 예방.",
+      "note": "GI(오심·설사), 간기능↓, 호중구감소.",
+      "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · Antibiotics-2",
+      "related": [
+        "에리트로마이신",
+        "메트로니다졸"
+      ]
+    },
+    {
+      "id": "baek-yak4-09",
+      "name": "겐타마이신",
+      "subject": "약리학",
+      "stem": "Aminoglycoside. 30S 결합·다기전 살균. G(−)에 강하고 혐기에는 약하다. β-lactam과 상승.",
+      "mechanism": "Porin+능동수송으로 유입 → 30S. PC와 병용 시 세포벽 손상으로 유입↑(synergy).\n내성: 약물 불활성 효소(아세틸·인산).",
+      "use": "G(−)·포도상구균. Streptomycin은 전정독·임부×, 결핵 2차.",
+      "note": "신독·이독. Neomycin 국소/경구. Spectinomycin은 임균·PC내성/알레르기.",
+      "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · Antibiotics-3",
+      "related": [
+        "반코마이신",
+        "페니실린",
+        "이소니아지드"
+      ]
+    },
+    {
+      "id": "baek-yak4-10",
+      "name": "시프로플록사신",
+      "subject": "약리학",
+      "stem": "Fluoroquinolone. DNA gyrase·topo IV를 막아 세균 DNA 합성을 차단한다.",
+      "mechanism": "Topo II(DNA gyrase)+topo IV 억제. G(−) 호기 강, G(+)는 중등(cipro 등). Moxi 등은 G(+)↑.\n경구 BA≈90%, 2·3가 양이온(제산)에 흡수↓. Levo는 반감기 길어 QD.",
+      "use": "세균 DNA 합성 저해 항생.",
+      "note": "내성: gyrase 보호·약물변형효소.",
+      "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · Antibiotics-3",
+      "related": [
+        "설파메톡사졸-트리메토프림",
+        "테트라사이클린"
+      ]
+    },
+    {
+      "id": "baek-yak4-11",
+      "name": "설파메톡사졸-트리메토프림",
+      "subject": "약리학",
+      "stem": "엽산 경로 이중차단. Sulfonamide=PABA 경쟁(DHPS), trimethoprim=DHFR.",
+      "mechanism": "Sulfonamide: dihydropteroate synthase. TMP: DHF→THF 억제. 병용이 효과↑·내성↓.\nPyrimethamine는 원충(말라리아) 쪽.",
+      "use": "요로감염 등(sulfamethoxazole 축). 광범위 G(+)/(−).",
+      "note": "사람에는 DHPS 경로가 달라 선택독성.",
+      "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · Antibiotics-3",
+      "related": [
+        "시프로플록사신",
+        "메토트렉세이트"
+      ]
+    },
+    {
+      "id": "baek-yak4-12",
+      "name": "이소니아지드",
+      "subject": "약리학",
+      "stem": "결핵 1차. KatG가 활성화하는 전구약으로 mycolic acid 합성을 막는다.",
+      "mechanism": "Prodrug ← KatG(catalase-peroxidase). Mycolic acid↓ → 세포벽.\nINH+RIF 내성=MDR 정의.",
+      "use": "1차 4제(초기 2개월 INH+RIF+PZA+EMB) 후 4개월 INH+RIF(6개월 요법).\n잠복결핵·예방은 단독·저용량 가능.",
+      "note": "간염(나이·임신·알코올↑). 말초신경병(slow acetylator, B6 결핍) → pyridoxine 병용. CNS: 기억↓·정신병.",
+      "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · Antimycobacterial",
+      "related": [
+        "리팜핀",
+        "에탐부톨",
+        "피라진아마이드"
+      ]
+    },
+    {
+      "id": "baek-yak4-13",
+      "name": "리팜핀",
+      "subject": "약리학",
+      "stem": "결핵 1차. 균 DNA-의존 RNA polymerase에 붙어 살균한다. 대식세포 안까지 들어간다.",
+      "mechanism": "Bacterial RNA pol 결합(포유류 선택성 낮음 언급). RNA pol 돌연변이로 내성 흔→반드시 병용.\n경구흡수↑, 단백결합↑, 담즙·장관순환(INH는 신장).",
+      "use": "Mycobacterial infection, INH와 병용. 600 mg daily 병용 요법(정리).",
+      "note": "Itraconazole BA를 rifamycin이 떨어뜨림(항진균 정리와 연결).",
+      "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · Antimycobacterial",
+      "related": [
+        "이소니아지드",
+        "에탐부톨",
+        "이트라코나졸"
+      ]
+    },
+    {
+      "id": "baek-yak4-14",
+      "name": "에탐부톨",
+      "subject": "약리학",
+      "stem": "결핵 1차. arabinosyl transferase를 막아 arabinoglycan·세포벽을 끊는다(균 선택).",
+      "mechanism": "Arabinosyl transferase(emb) 억제 → arabinoglycan↓. 내성=emb 돌연변이.\n경구, BBB 통과, 뇨·변 배설.",
+      "use": "초기 4제 요법 구성.",
+      "note": "피라진아마이드와 함께 초기 2개월 강화 후 INH+RIF 유지.",
+      "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · Antimycobacterial",
+      "related": [
+        "이소니아지드",
+        "리팜핀",
+        "피라진아마이드"
+      ]
+    },
+    {
+      "id": "baek-yak4-15",
+      "name": "피라진아마이드",
+      "subject": "약리학",
+      "stem": "결핵 1차 4제에 넣어 치료 기간을 9→6개월로 줄이는 축.",
+      "mechanism": "(정리본은 1차 목록·요법 중심으로 기술. 세부 효소기전은 해당 페이지에 약함)",
+      "use": "초기 2개월 4제에 포함 후 유지기에서는 빼고 INH+RIF.",
+      "note": "2차: streptomycin·amikacin·kanamycin·cycloserine(독↑·효과↓).",
+      "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · Antimycobacterial",
+      "related": [
+        "이소니아지드",
+        "리팜핀",
+        "에탐부톨"
+      ]
+    },
+    {
+      "id": "baek-yak4-16",
+      "name": "암포테리신 B",
+      "subject": "약리학",
+      "stem": "Polyene. Ergosterol에 붙어 막에 구멍을 내 이온이 새게 한다. 사람 cholesterol에도 약하게 붙어 독성이 난다.",
+      "mechanism": "Ergosterol binding → pore → leakage. 내성: ergosterol↓·sterol 변형.\n경구흡수↓, 단백결합 90%, t½≈15일, CNS 분포↓(수막염 시 척수강내).",
+      "use": "전신 진균(Candida, Cryptococcus 등).",
+      "note": "주입 관련 즉시 독성. A형은 임상 미사용, B만.",
+      "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · Antifungal",
+      "related": [
+        "플루코나졸",
+        "이트라코나졸"
+      ]
+    },
+    {
+      "id": "baek-yak4-17",
+      "name": "플루코나졸",
+      "subject": "약리학",
+      "stem": "Triazole. 경구/IV, BA↑·BBB 통과·상호작용 상대적으로 적고 azole 중 치료계수가 넓다.",
+      "mechanism": "Azole: 진균 P450 경로로 ergosterol 합성 억제(triazole이 선택성↑). Fluconazole: high BA, BBB+, less DI.",
+      "use": "전신 항진균.",
+      "note": "Ketoconazole은 포유류 P450 선택성↓→전신 거의×·국소. Itraconazole은 산·음식에 흡수↑, BBB↓, 조갑진균, rifamycin과 BA↓.",
+      "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · Antifungal",
+      "related": [
+        "암포테리신 B",
+        "이트라코나졸",
+        "리팜핀"
+      ]
+    },
+    {
+      "id": "baek-yak4-18",
+      "name": "이트라코나졸",
+      "subject": "약리학",
+      "stem": "Triazole. 산·음식에 흡수↑, P450 억제는 상대적↓, 조갑진균에 쓴다. BBB는 약하다.",
+      "mechanism": "Oral/IV. Food·acidity↑ absorption. Less P450 inhibition than keto. Rifamycin과 BA↓.",
+      "use": "Onychomycosis 등.",
+      "note": "Voriconazole·posaconazole도 triazole 축.",
+      "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · Antifungal",
+      "related": [
+        "플루코나졸",
+        "암포테리신 B",
+        "리팜핀"
+      ]
+    },
+    {
+      "id": "baek-yak4-19",
+      "name": "메트포르민",
+      "subject": "약리학",
+      "stem": "Biguanide. AMPK를 켜 간 당신생을 줄인다. SU와 달리 K채널로 인슐린을 억지로 짜지 않는다.",
+      "mechanism": "AMPK activator → 간 gluconeogenesis↓(정리). SU/meglitinide는 KATP 억제→탈분극→Ca→인슐린(저혈당).",
+      "use": "2형당뇨 경구 기본 축(표에 metformin).",
+      "note": "같은 표: DPP-4i(sita 등), SGLT2i(cana·dapa·empa), GLP-1RA(exena·lira), TZD, α-glucosidase i.",
+      "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · 췌장호르몬과 항당뇨병약",
+      "related": [
+        "설포닐유레아",
+        "SGLT2 억제제",
+        "GLP-1 수용체작용제"
+      ]
+    },
+    {
+      "id": "baek-yak4-20",
+      "name": "설포닐유레아",
+      "subject": "약리학",
+      "stem": "β세포 KATP를 막아 인슐린을 분비시킨다. 혈당과 무관하게도 자극 → 저혈당.",
+      "mechanism": "K채널 결합억제 → K축적·탈분극·Ca유입·인슐린. 2세대 위주. Meglitinide도 유사·결합부위 일부만 겹침.",
+      "use": "인슐린분비촉진 경구약.",
+      "note": "인슐린분비억제: diazoxide, phenytoin 등.",
+      "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · 췌장호르몬과 항당뇨병약",
+      "related": [
+        "메트포르민",
+        "GLP-1 수용체작용제"
+      ]
+    },
+    {
+      "id": "baek-yak4-21",
+      "name": "SGLT2 억제제",
+      "subject": "약리학",
+      "stem": "신장에서 포도당 재흡수를 줄여 소변으로 당을 버린다(canagliflozin·dapagliflozin·empagliflozin).",
+      "mechanism": "SGLT2 억제(표 분류). 인슐린 비의존 경로.",
+      "use": "2형당뇨. 약치 HF 정리와도 연결.",
+      "note": "DPP-4i·GLP-1RA와 인크레틴 축으로 함께 표에 있음.",
+      "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · 췌장호르몬과 항당뇨병약",
+      "related": [
+        "메트포르민",
+        "GLP-1 수용체작용제",
+        "ARNI"
+      ]
+    },
+    {
+      "id": "baek-yak4-22",
+      "name": "GLP-1 수용체작용제",
+      "subject": "약리학",
+      "stem": "GLP-1 수용체를 켜 혈당을 낮춘다. 인크레틴·인슐린분비촉진 축.",
+      "mechanism": "GLP-1 RA(exenatide·liraglutide·albiglutide·dulaglutide). GLP-1·GIP는 인슐린분비자극인자.\nDPP-4i는 GLP-1 분해 억제(sitagliptin 등).",
+      "use": "2형당뇨.",
+      "note": "포도당이 가장 강한 인슐린분비 자극인자.",
+      "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · 췌장호르몬과 항당뇨병약",
+      "related": [
+        "메트포르민",
+        "SGLT2 억제제",
+        "설포닐유레아"
+      ]
+    },
+    {
+      "id": "baek-yak4-23",
+      "name": "아시클로버",
+      "subject": "약리학",
+      "stem": "항헤르페스 뉴클레오시드. 강의 Antiviral agents에 핵심으로 등장.",
+      "mechanism": "(강의 PDF 텍스트 밀도 낮음. 정리: herpes 항바이러스 대표로 배치)",
+      "use": "Herpesvirus 감염(강의 범위).",
+      "note": "Oseltamivir는 neuraminidase 억제 항인플루엔자(같은 강의).",
+      "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · Antiviral agents",
+      "related": [
+        "오셀타미비르"
+      ]
+    },
+    {
+      "id": "baek-yak4-24",
+      "name": "오셀타미비르",
+      "subject": "약리학",
+      "stem": "Neuraminidase 억제 항인플루엔자제.",
+      "mechanism": "Neuraminidase inhibition(강의).",
+      "use": "인플루엔자.",
+      "note": "아시클로버(헤르페스)와 계열 구분.",
+      "source": "약물학(2023 자료)/약물학4 정리본 · Desktop · Antiviral agents",
+      "related": [
+        "아시클로버"
       ]
     }
   ]
