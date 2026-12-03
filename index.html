@@ -572,6 +572,8 @@ button.photoThumb:hover{border-color:var(--blue)}
         <option value="">전체</option>
         <option value="약리학">약리학</option>
         <option value="약물치료학">약물치료학</option>
+        <option value="의약화학">의약화학</option>
+        <option value="신약개발론">신약개발론</option>
         <option value="건강기능식품">건강기능식품</option>
       </select>
     </label>
@@ -2671,7 +2673,7 @@ el('openDailyBtn').onclick=()=>openDailyGate(false);
 })();
 
 /* ---------- 백천귀해 (like economic dictionary: loads baek.json) ---------- */
-const BAEK_SUBJECTS=['약리학','약물치료학','건강기능식품'];
+const BAEK_SUBJECTS=['약리학','약물치료학','의약화학','신약개발론','건강기능식품'];
 const baekState={terms:null,source:'',loading:null};
 function baekNorm(s){return String(s||'').toLowerCase().replace(/[\s\-·∙・.,()\/]/g,'')}
 function getBaekTerms(){return Array.isArray(baekState.terms)?baekState.terms:[]}

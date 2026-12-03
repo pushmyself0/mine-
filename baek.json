@@ -1,6 +1,7 @@
 {
-  "source": "약리유전체학 강의 PDF 정리 (Fall 2026) · 백천귀해",
-  "count": 5,
+  "source": "중간·기말 정리 PDF 배치 + 약리유전체학 강의 (공부 보조용 · 처방 판단용 아님)",
+  "count": 37,
+  "ingest_note": "Temp PDF 파일명과 본문이 뒤섞인 경우가 있어, 카드 출처는 본문 제목 기준으로 표기. goodnotes.zip·빈 PDF·손상 PDF는 제외.",
   "terms": [
     {
       "id": "baek-day1-01",
@@ -9,9 +10,9 @@
       "stem": "위벽세포 H+/K+-ATPase(프로톤펌프)를 비가역적으로 억제해 위산 분비를 길게 낮춘다. 간 CYP2C19이 분해한다.",
       "mechanism": "소장 흡수 → 벽세포 펌프 비가역 결합 → 산분비↓(최대 ~72시간).\n대사: 주로 CYP2C19(+CYP3A4).\nPM(*2/*3)은 농도↑·산억제↑, RM(*17 등)은 농도↓·GERD/제균 실패↑.",
       "use": "소화성궤양, GERD, Zollinger-Ellison, 항생제와 병용한 H. pylori 제균.\nRM에서 난치 GERD면 용량↑·분할투여·H2RA 병용을 강의에서 언급.",
-      "note": "같은 PPI 계열: 란소·판토·에소메·라베프라졸.\n클로피도그렐과 CYP2C19 억제 PPI 병용 시 항혈소판 효과↓ 보고(CV-1).",
-      "source": "10. PPIs..pdf · 7. CV-1..pdf",
-      "related": ["클로피도그렐", "심바스타틴"]
+      "note": "같은 PPI 계열: 란소·판토·에소메·라베프라졸.\n클로피도그렐과 CYP2C19 억제 PPI 병용 시 항혈소판 효과↓ 보고 → 판토·라베 선호(궤양 정리본).",
+      "source": "10. PPIs..pdf · 소화성궤양 치료약물 정리",
+      "related": ["클로피도그렐", "파모티딘", "판토프라졸"]
     },
     {
       "id": "baek-day1-02",
@@ -19,10 +20,10 @@
       "subject": "약물치료학",
       "stem": "전구약이다. CYP2C19이 활성대사체로 바꿔야 P2Y12를 비가역 억제해 혈소판 응집을 막는다.",
       "mechanism": "85%는 에스터라제로 비활성. 15%만 간에서 2단계 산화 → 활성대사체가 혈소판 P2Y12에 비가역 결합 → ADP 매개 응집↓.\nCYP2C19*2/*3=기능상실(아시아 *2 흔함), *17=기능증가.\nPM은 활성대사체 ≈55%↓.",
-      "use": "최근 MI·뇌졸중·PAD, 스텐트 후 혈전 예방.\nIM/PM: 표준 용량 클로피도그렐을 피하고 프라수그렐·티카그렐러 등 대안 고려(강의/CPIC).",
+      "use": "최근 MI·뇌졸중·PAD, 스텐트 후 혈전 예방. 아스피린 금기 시 대체. PCI 후 DAPT(아스피린+P2Y12) 구성.\nIM/PM: 프라수그렐·티카그렐러 등 대안 고려.",
       "note": "반감기는 짧아도(~2시간) 비가역 결합이라 효과가 길다.\n오메프라졸 등 CYP2C19 억제 PPI 병용 주의.",
-      "source": "7. CV-1..pdf",
-      "related": ["오메프라졸", "와파린"]
+      "source": "7. CV-1..pdf · 약물치료학(1) 중간 정리",
+      "related": ["오메프라졸", "아스피린", "프라수그렐", "티카그렐러", "와파린"]
     },
     {
       "id": "baek-day1-03",
@@ -30,10 +31,10 @@
       "subject": "약물치료학",
       "stem": "용량 = 얼마나 분해되나(CYP2C9) × 표적이 얼마나 민감하나(VKORC1).",
       "mechanism": "VKORC1 억제 → 비타민K 의존 응고인자(II, VII, IX, X)의 γ-카르복실화↓ → 항응고.\nS-와파린은 CYP2C9이 대사. *2/*3 → 대사↓ → 유지용량↓·출혈↑.\nVKORC1 -1639G>A → 발현↓ → 용량↓(민감).",
-      "use": "혈전성 질환의 치료·예방. INR 목표 보통 2.0–3.0.\n강의/라벨: 초기 2–5 mg, 유지 2–10 mg 범위에서 개인화.",
-      "note": "치료역이 좁아 혈전(INR<2)과 출혈(INR≥4) 사이이다.\nCYP4F2 T대립유전자는 용량↑ 경향.",
-      "source": "8. CV-2..pdf",
-      "related": ["클로피도그렐"]
+      "use": "혈전성 질환의 치료·예방. INR 목표 보통 2.0–3.0.\n주사 항응고제에서 전환 시 INR≥2가 될 때까지 ≥5일 중복, INR 2 도달 후 ≥24시간 유지(VTE 정리).",
+      "note": "치료역이 좁아 혈전(INR<2)과 출혈(INR≥4) 사이이다.\n심방세동에서는 DOAC이 와파린보다 선호되는 경우가 많음(약물치료학 중간).",
+      "source": "8. CV-2..pdf · 약물치료학(1) 기말 VTE",
+      "related": ["클로피도그렐", "리바록사반", "다비가트란"]
     },
     {
       "id": "baek-day1-04",
@@ -42,9 +43,9 @@
       "stem": "간 HMG-CoA 환원효소를 막아 콜레스테롤 합성을 줄이는데, 간에 들어가려면 OATP1B1(SLCO1B1)이 필요하다.",
       "mechanism": "HMG-CoA reductase 경쟁 억제 → LDL↓.\nSLCO1B1 *5/*15(c.521T>C) 기능저하 → 간 유입↓, 혈장 AUC↑ → 근병증 위험↑.\nCYP3A4 강한 억제(클라리스로마이신, 이트라코나졸, 자몽)도 노출↑.",
       "use": "이상지질혈증.\n기능저하형: 다른 스타틴 권고, 심바 필요 시 ≤20 mg. 불량형: 다른 스타틴.\n플루바스타틴은 SLCO1B1 영향이 상대적으로 작다(강의).",
-      "note": "시클로스포린·겜피브로질은 유전자형이 정상이어도 OATP1B1을 막아 독성 가능.",
-      "source": "5. Drug transporters.pdf · 7. CV-1..pdf",
-      "related": ["오메프라졸", "6-메르캅토퓨린"]
+      "note": "시클로스포린·겜피브로질은 유전자형이 정상이어도 OATP1B1을 막아 독성 가능.\n아토르바·로수바와 함께 강도·CYP 경로를 비교해 두기.",
+      "source": "5. Drug transporters.pdf · 7. CV-1..pdf · 약물치료학(1) 기말 지질",
+      "related": ["아토르바스타틴", "로수바스타틴", "에제티미브", "오메프라졸", "6-메르캅토퓨린"]
     },
     {
       "id": "baek-day1-05",
@@ -56,6 +57,358 @@
       "note": "아자티오프린·티오구아닌도 같은 티오퓨린 축. 투여 전 유전자형이 용량을 바꾸는 대표 사례.",
       "source": "9. Oncology..pdf",
       "related": ["심바스타틴"]
+    },
+    {
+      "id": "baek-exam-01",
+      "name": "ACE 억제제",
+      "subject": "약물치료학",
+      "stem": "ACE를 막아 안지오텐신 II↓·알도스테론↓, 브래디키닌 분해↓로 혈관을 확장한다. 마른기침은 ARB로 바꾼다.",
+      "mechanism": "angiotensin II 생성 억제 → 알도스테론↓, bradykinin 분해 억제·PGE2↑ → 혈관확장.\n수출세동맥 이완 → GFR↓·Scr↑ 가능(급성신부전 모니터).\n예: captopril, enalapril, lisinopril, ramipril 등.",
+      "use": "고혈압 일차약. 당뇨·CKD·CAD·좌심실기능부전·뇌졸중 병력에서 renal sparing.\n젊은 환자 단독에 효과 좋고, 노인·CKD·체액고갈·이뇨제·심부전 악화 시 더 낮은 용량으로 시작.\nHFrEF는 금기 없으면 증상 유무와 관계없이 권장(ARNI가 더 선호되는 근거 있음).",
+      "note": "부작용: 마른기침, 고K, 발진, 혈관부종(<1%), 최기형성(임신 절대금기).\nScr·K 필수 모니터.",
+      "source": "약물치료학(1) 중간 · 고혈압/심부전",
+      "related": ["ARB", "ARNI", "암로디핀"]
+    },
+    {
+      "id": "baek-exam-02",
+      "name": "ARB",
+      "subject": "약물치료학",
+      "stem": "안지오텐신 II 수용체를 막아 혈관수축·알도스테론을 줄인다. 브래디키닌에는 거의 안 건드려 기침이 적다.",
+      "mechanism": "AT1 수용체 차단 → Ang II 매개 혈관수축↓, 알도스테론↓ (bradykinin 영향 없음).\n예: candesartan, losartan, valsartan.",
+      "use": "고혈압에서 흔히 처방. 적응증은 ACEi와 동일.\nHFrEF에서 권장 ARB는 candesartan, valsartan, losartan.",
+      "note": "부작용: 급성신부전, 고K, 기립성 저혈압, 최기형성. 기침·혈관부종은 ACEi보다 적음.\nScr·K 모니터.",
+      "source": "약물치료학(1) 중간 · 고혈압/심부전",
+      "related": ["ACE 억제제", "ARNI"]
+    },
+    {
+      "id": "baek-exam-03",
+      "name": "암로디핀",
+      "subject": "약물치료학",
+      "stem": "디히드로피리딘 CCB다. 혈관 쪽 L형 칼슘통로를 막아 강하게 확장한다.",
+      "mechanism": "DHP(nifedipine·amlodipine) → 혈관 평활근 Ca 유입↓ → 혈관확장.\n비DHP(verapamil·diltiazem)는 심장 쪽(HR·SV↓).",
+      "use": "고혈압 일차약. 뇌졸중 등 심뇌혈관 예방에 큰 효과. 당뇨·CAD·수축기단독고혈압에도.\n속방성 니페디핀은 사용하지 않는다.",
+      "note": "부작용: 반사빈맥, 어지러움, 두통, 홍조, 말초부종.\n비DHP는 서맥·AV차단·심부전 악화, 베라파밀 변비·CYP3A4 억제.",
+      "source": "약물치료학(1) 중간 · 고혈압",
+      "related": ["ACE 억제제", "베타차단제"]
+    },
+    {
+      "id": "baek-exam-04",
+      "name": "베타차단제",
+      "subject": "약물치료학",
+      "stem": "β 수용체를 막아 HR·SV·레닌을 낮춘다. 고혈압 단독 1차로는 약하다는 보고가 있어, 협심증·MI·빈맥 부정맥에 강점이 있다.",
+      "mechanism": "교감신경 β 차단 → HR↓, SV↓, 말초 NE↓, 신장 레닌↓.\nβ1 선택성 선호: atenolol, betaxolol, bisoprolol(고용량이면 선택성↓).\nISA 없는 제제(bisoprolol, metoprolol, carvedilol)가 MI 후 속발 MI/돌연사 감소에 선호.",
+      "use": "협심증, 심근경색, 빈맥성 부정맥 동반 고혈압.\n좌심실기능부전/수축기 심부전: carvedilol, metoprolol succinate, bisoprolol.\n미국 지침에서는 고혈압 1차에서 빠지는 경향.",
+      "note": "부작용: 서맥, 심차단, 급성 심부전, 기관지연축, 저혈당 증상 은폐, 지질이상, 중단 시 upregulation → 점감.\n지용성(propranolol, carvedilol, metoprolol)은 편두통 예방 가능하나 CNS 부작용↑.",
+      "source": "약물치료학(1) 중간 · 고혈압/CAD/HF",
+      "related": ["암로디핀", "아스피린", "ARNI"]
+    },
+    {
+      "id": "baek-exam-05",
+      "name": "아스피린",
+      "subject": "약물치료학",
+      "stem": "저용량으로 혈소판 COX를 비가역 억제해 1차 예방·CAD 예후의 기본 항혈소판이다.",
+      "mechanism": "혈소판 COX-1 억제 → TXA2↓ → 응집↓(정리본은 저용량 항혈소판 요법으로 기술).",
+      "use": "안정형 협심증·CAD: 금기 없으면 aspirin. 불내성 시 clopidogrel.\n용량 예: 75–100 mg/day.\nPCI 후 DAPT의 한 축.",
+      "note": "DAPT·경구항응고제와 함께 위장관출혈 고위험이면 PPI 권장.\nDOAC+아스피린/NSAID는 출혈 약 2배 → 병용 주의(VTE 정리).",
+      "source": "약물치료학(1) 중간 · SIHD/ACS",
+      "related": ["클로피도그렐", "프라수그렐", "티카그렐러"]
+    },
+    {
+      "id": "baek-exam-06",
+      "name": "프라수그렐",
+      "subject": "약물치료학",
+      "stem": "P2Y12 억제제. 클로피도그렐보다 환자 간 효과 차이가 적다.",
+      "mechanism": "ADP에 의한 혈소판 활성화를 선택적으로 차단(P2Y12). 클로피도그렐 대비 유전적 변이 영향이 상대적으로 작다고 정리.",
+      "use": "PCI 후 아스피린과 DAPT(클로피도그렐·티카그렐러와 함께 선택지). 스텐트 후 약 6개월 DAPT(정리본).",
+      "note": "클로피도그렐 PM(CYP2C19*2, 동양인에 흔함)에서 대안 후보.",
+      "source": "약물치료학(1) 중간 · SIHD/ACS",
+      "related": ["클로피도그렐", "티카그렐러", "아스피린"]
+    },
+    {
+      "id": "baek-exam-07",
+      "name": "티카그렐러",
+      "subject": "약물치료학",
+      "stem": "P2Y12 억제제. 대사효소 변이에 덜 의존해 쓸 수 있다고 정리되어 있다.",
+      "mechanism": "ADP 매개 혈소판 활성화 선택적 차단. 정리본: 대사효소 변이에 무관하게 사용 가능.",
+      "use": "PCI 후 DAPT 구성(아스피린+티카그렐러). 클로피도그렐 대안.",
+      "note": "70세 이상에서는 출혈 때문에 클로피도그렐이 더 안전하다는 언급도 있음(ACS 정리).",
+      "source": "약물치료학(1) 중간 · SIHD/ACS",
+      "related": ["클로피도그렐", "프라수그렐", "아스피린"]
+    },
+    {
+      "id": "baek-exam-08",
+      "name": "ARNI",
+      "subject": "약물치료학",
+      "stem": "사쿠비트릴(네프릴리신 억제)+발사르탄(ARB). 나트륨이뇨펩티드를 지키며 RAAS도 막는다.",
+      "mechanism": "neprilysin은 BNP 등 나트륨이뇨펩티드·브래디키닌을 분해.\nsacubitril이 이를 억제 → 혈관확장·나트륨 배설↑.\nvalsartan이 ARB 축.\nACEi와 바로 겹치면 브래디키닌↑ → 혈관부종 위험↑.",
+      "use": "HFrEF에서 ACEi/ARB보다 선호되는 근거. 초기 치료로 사용 가능.\nHFpEF에도 유익하다고 정리.",
+      "note": "ACEi에서 전환 시 washout 필요(브래디키닌·혈관부종). 혈압·신기능·K 평가.",
+      "source": "약물치료학(1) 중간 · 만성심부전",
+      "related": ["ACE 억제제", "ARB", "베타차단제"]
+    },
+    {
+      "id": "baek-exam-09",
+      "name": "아토르바스타틴",
+      "subject": "약물치료학",
+      "stem": "고강도 스타틴. HMG-CoA 환원효소를 경쟁 억제해 LDL을 크게 낮춘다. CYP3A4 경로.",
+      "mechanism": "HMG-CoA reductase 경쟁 억제 → 간 콜레스테롤 합성↓ → LDL-C 제거↑.\n고강도: 일일 용법으로 LDL 평균 ≥50% 감소(아토르바·로수바).\n반감기 길어 복용시간 제한이 비교적 적음.\n대사: CYP3A4. P-gp 기질.",
+      "use": "이상지질혈증 1차(스타틴). 초고위험·고위험군에 고강도 선호.\nCAD 환자 statin class I.",
+      "note": "3A4 억제제(클라리스로마이신, 전신 케토코나졸, PI, cobicistat 등)·P-gp 약물과 근육독성↑.\n임신·수유 금기. 장기 사용 시 당뇨 발생 위험↑ 언급.",
+      "source": "약물치료학(1) 기말 · 이상지질혈증",
+      "related": ["로수바스타틴", "심바스타틴", "에제티미브"]
+    },
+    {
+      "id": "baek-exam-10",
+      "name": "로수바스타틴",
+      "subject": "약물치료학",
+      "stem": "고강도 스타틴. 아토르바와 함께 LDL ≥50% 감소군. 대사는 주로 CYP2C9.",
+      "mechanism": "HMG-CoA reductase 경쟁 억제.\n고강도(아토르바·로수바). 반감기 길어 복용시간 제한 적음.\n대사: CYP2C9(플루바·피타바·로수바 축).",
+      "use": "이상지질혈증·고위험 ASCVD. 스타틴 최대용량에도 부족하면 에제티미브→PCSK9i.",
+      "note": "콩팥기능 저하 시 용량조절 필요(로수바·피타바·프라바·심바 등).\n근육독성·간독성 모니터.",
+      "source": "약물치료학(1) 기말 · 이상지질혈증",
+      "related": ["아토르바스타틴", "심바스타틴", "에제티미브"]
+    },
+    {
+      "id": "baek-exam-11",
+      "name": "에제티미브",
+      "subject": "약물치료학",
+      "stem": "스타틴 단독으로 부족할 때 병용하는 비스타틴 지질저하제. 다음 단계는 PCSK9 억제제.",
+      "mechanism": "정리본: 스타틴 단일 반응 부족 시 ezetimibe·PCSK9i 병용.\nPCSK9i(alirocumab, evolocumab)는 LDL 수용체 발현 억제로 기술.",
+      "use": "스타틴 최대용량에도 목표 미달 → 에제티미브 병용 권장. 그래도 부족하면 PCSK9i.\nCKD 3–5(투석 전)에서 스타틴±에제티미브 권고 언급.",
+      "note": "일차 약물은 여전히 스타틴(순응도·효과).",
+      "source": "약물치료학(1) 중간·기말 · 지질",
+      "related": ["아토르바스타틴", "로수바스타틴", "심바스타틴"]
+    },
+    {
+      "id": "baek-exam-12",
+      "name": "리바록사반",
+      "subject": "약물치료학",
+      "stem": "경구 Factor Xa 억제제(DOAC). VTE에서 급성기를 주사 없이 경구로 시작할 수 있는 축.",
+      "mechanism": "Factor Xa 직접 억제. DOAC는 모두 P-gp 기질. CYP3A4 유도제(리팜핀, 페니토인 등)와 병용 시 효과↓·병용×. 강한 3A4/P-gp 억제제는 출혈↑.",
+      "use": "VTE 초기·유지. 경구 경로: 급성기 rivaroxaban 21일 → 유지기 감량 90일 → 연장기 추가 감량 검토.\n심방세동에서 DOAC > 와파린 경향.",
+      "note": "말기 신질환(CrCl<15)에서 제한 언급. 출혈 시 andexanet alfa(Xa 억제제 길항) 언급.",
+      "source": "약물치료학(1) 기말 · VTE",
+      "related": ["아픽사반", "다비가트란", "와파린", "에녹사파린"]
+    },
+    {
+      "id": "baek-exam-13",
+      "name": "아픽사반",
+      "subject": "약물치료학",
+      "stem": "경구 Factor Xa 억제제. VTE 경구 시작 경로에서 급성기 7일 후 유지로 이어진다.",
+      "mechanism": "Factor Xa 억제. DOAC 공통: P-gp 기질, 3A4 유도제와 병용×, NSAID/아스피린 병용 시 출혈↑.",
+      "use": "VTE: 급성기 apixaban 7일 → 유지기 감량 90일.\nDOAC 못 쓰면 와파린이 이차.",
+      "note": "정기적 농도 모니터 보통 불필요. 신기능 저하 시 반감기 연장·출혈 주의.",
+      "source": "약물치료학(1) 기말 · VTE",
+      "related": ["리바록사반", "다비가트란", "와파린"]
+    },
+    {
+      "id": "baek-exam-14",
+      "name": "다비가트란",
+      "subject": "약물치료학",
+      "stem": "경구 직접 트롬빈 억제제(DTI). 주사 항응고 5일 후 유지기로 넘기는 경로에 쓴다.",
+      "mechanism": "Direct thrombin inhibitor. 3A4 대사는 적고 P-gp 기질. SSRI/SNRI 병용 시 출혈↑.",
+      "use": "주사(UFH/LMWH) 5일 → 유지기 dabigatran 또는 edoxaban.\nCrCl 30–50 감량, <30 사용×.",
+      "note": "해독제: idarucizumab(DTI 길항). Xa 억제제는 andexanet alfa.",
+      "source": "약물치료학(1) 기말 · VTE",
+      "related": ["리바록사반", "아픽사반", "와파린", "에녹사파린"]
+    },
+    {
+      "id": "baek-exam-15",
+      "name": "에녹사파린",
+      "subject": "약물치료학",
+      "stem": "LMWH. 주로 Xa를 억제하고, 용량-반응이 비교적 예측되어 일상 모니터가 적다.",
+      "mechanism": "UFH를 쪼갠 헤파린 단편. antithrombin 경유, Xa:thrombin ≈2–4:1로 주로 Xa.\n피하 후 3–5시간 최고, 반감기 3–6시간, 신장 소실.",
+      "use": "VTE 치료 예: enoxaparin 1 mg/kg 12시간마다 sc.\nCrCl<30이면 사용×(정리). 신장애·고도비만·소아·임부는 모니터하며 용량.",
+      "note": "길항: 프로타민(완전 중화는 아님; 8시간 이내 enoxaparin 1mg당 프로타민 1mg).\nHIT 과거면 헤파린 항체 교차반응 가능.",
+      "source": "약물치료학(1) 기말 · VTE",
+      "related": ["폰다파리눅스", "리바록사반", "다비가트란"]
+    },
+    {
+      "id": "baek-exam-16",
+      "name": "폰다파리눅스",
+      "subject": "약물치료학",
+      "stem": "합성 5당. antithrombin을 통해 Factor Xa만 선택 억제한다.",
+      "mechanism": "Antithrombin 활성화 → Xa만 선택 저해. 반감기 17–21시간.",
+      "use": "국내: 수술 후 VTE 예방 허가(치료 목적 사용도 언급).\n예방 2.5 mg q24h sc(체중<50kg 비추천). 치료 고정용량 예 7.5 mg q24h(체중 범위).",
+      "note": "CrCl<30 금기. HIT type II에서 사용 금지 → 주사용 DTI.\n척추/경막외 혈종 위험.",
+      "source": "약물치료학(1) 기말 · VTE",
+      "related": ["에녹사파린", "리바록사반"]
+    },
+    {
+      "id": "baek-exam-17",
+      "name": "파모티딘",
+      "subject": "약리학",
+      "stem": "벽세포 H2 수용체만 막아 산분비를 줄인다. H2RA 중 potency가 가장 높다.",
+      "mechanism": "선택적 H2 억제(H1·H3 영향 없음).\npotency: cimetidine < ranitidine < nizatidine < famotidine.\n상용량에서 산분비 약 60–70% 억제. 야간 산분비에 특히 효과적.",
+      "use": "GERD, 소화성궤양, 비궤양성 소화불량, 스트레스 관련 위염 출혈.",
+      "note": "CYP 상호작용 거의 없음(시메티딘과 대비). 초회대사로 BA≈50%(니자티딘 예외).",
+      "source": "소화성궤양 치료약물 정리",
+      "related": ["시메티딘", "오메프라졸", "판토프라졸"]
+    },
+    {
+      "id": "baek-exam-18",
+      "name": "시메티딘",
+      "subject": "약리학",
+      "stem": "초기 H2RA. CYP450을 억제하고 항안드로겐·프로락틴 관련 부작용이 특징이다.",
+      "mechanism": "벽세포 H2 선택 억제. CYP450 억제가 가장 강함(라니티딘은 4–10배 약함).",
+      "use": "GERD·소화성궤양 등(현재는 PPI·다른 H2RA에 밀림).",
+      "note": "DHT 수용체 결합 방해, estradiol 대사 억제, prolactin↑ → 여성형유방·발기부전·유즙분비.\nICU 노인 iv에서 정신착란·환각이 더 흔함.",
+      "source": "소화성궤양 치료약물 정리",
+      "related": ["파모티딘", "오메프라졸"]
+    },
+    {
+      "id": "baek-exam-19",
+      "name": "판토프라졸",
+      "subject": "약리학",
+      "stem": "PPI. 클로피도그렐과 쓸 때 CYP2C19 억제가 상대적으로 약한 쪽으로 선호된다.",
+      "mechanism": "장용 전구약 → 벽세포 canaliculi에서 양성자화·농축 → 펌프와 비가역 이황화 결합.\niv 제형 있음(에소메·판토). 공복(식전 1시간) 복용, 음식 시 BA≈50%↓.",
+      "use": "GERD, 소화성궤양, H. pylori 제균(PPI+clarithromycin+amoxicillin/metronidazole 등).",
+      "note": "클로피도그렐 병용 시 판토·라베 선호. 산도 의존 흡수 약물(케토코나졸, 아타자나비르, 철분) 주의.",
+      "source": "소화성궤양 치료약물 정리",
+      "related": ["오메프라졸", "클로피도그렐", "파모티딘"]
+    },
+    {
+      "id": "baek-exam-20",
+      "name": "수크랄페이트",
+      "subject": "약리학",
+      "stem": "궤양 바닥에 붙는 점막보호제. 전신 흡수 거의 없이 방어벽을 만든다.",
+      "mechanism": "sulfated Al(OH)3–sucrose 염. 산성에서 점성 paste → 음전하 sucrose sulfate가 양전하 궤양 단백질에 결합(최대 ~6시간). PG·bicarbonate 분비 촉진.",
+      "use": "공복 1g×4/day. ICU 상부 GI 출혈 예방(산억제가 병원폐렴 우려될 때 대안으로 사용 언급).",
+      "note": "변비(~2%, Al). 신부전에서 Al 흡수·신기능↓ 위험 → 장기 사용 피함. 다른 약 흡수 방해 가능.",
+      "source": "소화성궤양 치료약물 정리",
+      "related": ["미소프로스톨", "오메프라졸"]
+    },
+    {
+      "id": "baek-exam-21",
+      "name": "미소프로스톨",
+      "subject": "약리학",
+      "stem": "PGE1 메틸 유사체. 산분비↓와 점막보호로 NSAID 궤양을 줄인다.",
+      "mechanism": "경구 흡수 → free acid 활성형. 벽세포 PG 수용체 → histamine성 cAMP↓. 점액·HCO3·점막혈류↑.",
+      "use": "NSAID 궤양 빈도 3% 미만으로 감소(정리). 단점: 유해효과 다양, 하루 여러 번.",
+      "note": "점막보호제 축에서 수크랄페이트·비스무트와 함께 비교.",
+      "source": "소화성궤양 치료약물 정리",
+      "related": ["수크랄페이트", "오메프라졸"]
+    },
+    {
+      "id": "baek-exam-22",
+      "name": "졸피뎀",
+      "subject": "의약화학",
+      "stem": "이미다조피리딘계 수면제. GABAA의 α1에 상대적으로 선택적이다.",
+      "mechanism": "imidazopyridine(zolpidem=Ambien). SAR: alpidem(비선택) vs zolpidem(α1 선택).",
+      "use": "수면제(의약화학 중간 정리 범위: 전신마취·수면제 장).",
+      "note": "같은 장에서 zaleplon(pyrazolopyrimidine), benzodiazepine·barbiturate와 함께 GABAA 축으로 묶임.",
+      "source": "의약화학(1) 중간 타이핑",
+      "related": ["벤조디아제핀", "전구약물"]
+    },
+    {
+      "id": "baek-exam-23",
+      "name": "벤조디아제핀",
+      "subject": "의약화학",
+      "stem": "GABAA에 작용하는 항불안·수면·항경련 골격. 우연 발견(클로르디아제폭시드)에서 출발했다.",
+      "mechanism": "GABAA 수용체 작용. 예: diazepam → N-탈알킬화 → nordazepam.\n흡수속도 예: flurazepam > triazolam > temazepam. triazolam은 메틸 triazole.",
+      "use": "항불안·수면·항경련(정리 범위). 신약 발견 사례로도 언급.",
+      "note": "개량·유도체와 함께 구조-활성(SAR)을 보는 대표 계열.",
+      "source": "의약화학(1) 중간 타이핑",
+      "related": ["졸피뎀", "전구약물"]
+    },
+    {
+      "id": "baek-exam-24",
+      "name": "전구약물",
+      "subject": "의약화학",
+      "stem": "모약물은 거의 효과 없고, 체내(스스로 또는 효소)에서 활성형으로 바뀐다.",
+      "mechanism": "예: enalapril(ethyl ester) → enalaprilat. clindamycin 긴사슬 에스터(쓴맛↓).\nacyclovir 등도 대사/활성 전환 맥락에서 등장.",
+      "use": "흡수·맛·안정성·선택적 활성화를 위한 설계 전략. 신약개발·의약화학 핵심 개념.",
+      "note": "캡토프릴은 ACE 효소 표적 설계 사례로도 함께 나옴.",
+      "source": "의약화학(1) 중간 타이핑",
+      "related": ["벤조디아제핀", "클로피도그렐", "오메프라졸"]
+    },
+    {
+      "id": "baek-exam-25",
+      "name": "CRISPR-Cas9",
+      "subject": "신약개발론",
+      "stem": "특정 DNA를 찾아 자르는 유전자 편집. Cas9이 가위, 세포 복구 과정에서 교정·삽입이 일어난다.",
+      "mechanism": "잘못된 유전자 절단 → 복구 중 정상 서열 삽입/교체.\nBase editing: 염기변환효소로 단일 염기 교정(겸상적혈구 예).\nPrime editing: 서열 정밀 재작성.",
+      "use": "체세포 유전자 치료의 돌연변이 교정 기법. 2020 노벨화학상.",
+      "note": "장점: 세포 분열 후에도 유지. 생식세포 대상은 윤리·기술 난이도↑(designer baby 논란).",
+      "source": "신약개발론 기말 · 첨단 바이오",
+      "related": ["유전자치료"]
+    },
+    {
+      "id": "baek-exam-26",
+      "name": "유전자치료",
+      "subject": "신약개발론",
+      "stem": "치료 목적으로 DNA/RNA를 넣는 것. 벡터가 운반하고, 증대·교정·발현억제로 나뉜다.",
+      "mechanism": "gene augmentation(정상 유전자 삽입), mutation 교정(CRISPR 등), expression 억제(RNAi: siRNA/shRNA).\nVector: 바이러스/비바이러스(LNP). Adenovirus 예: DNA·큰 insert·증식.",
+      "use": "세포·유전자 기반 첨단 바이오의약품. 체세포 치료가 빠르게 발달.",
+      "note": "생식세포 대상은 난이도·윤리 문제. Central dogma: DNA↔RNA→protein.",
+      "source": "신약개발론 기말 · 첨단 바이오",
+      "related": ["CRISPR-Cas9"]
+    },
+    {
+      "id": "baek-exam-27",
+      "name": "은행잎 추출물",
+      "subject": "건강기능식품",
+      "stem": "고시형·공전에서 ‘기억력 개선에 도움’으로 잡히는 기능성 원료.",
+      "mechanism": "(정리표는 기능성 표시·원료 목록 중심. 세부 분자기전은 해당 페이지에 없음)",
+      "use": "기억력 개선에 도움(고시형/공전 표).",
+      "note": "같은 축: EPA·DHA 유지, 피브로인 BF-7 등.",
+      "source": "건기식 기능성원료 표",
+      "related": ["EPA 및 DHA 함유 유지", "홍삼"]
+    },
+    {
+      "id": "baek-exam-28",
+      "name": "EPA 및 DHA 함유 유지",
+      "subject": "건강기능식품",
+      "stem": "여러 기능에 걸친 고시형 원료: 기억력·눈·중성지질·혈행.",
+      "mechanism": "(표 기반. 기능성 표시만 명시)",
+      "use": "기억력 개선, 눈 건강(건조한 눈 포함), 혈중 중성지질 개선, 혈액 순환장애 도움.",
+      "note": "질환별 공전/개별인정형 표와 함께 외울 핵심 원료.",
+      "source": "건기식 기능성원료 표",
+      "related": ["은행잎 추출물", "밀크씨슬 추출물"]
+    },
+    {
+      "id": "baek-exam-29",
+      "name": "밀크씨슬 추출물",
+      "subject": "건강기능식품",
+      "stem": "카르두스 마리아누스. ‘간 개선에 도움’ 고시·공전 원료.",
+      "mechanism": "(표 기반)",
+      "use": "간 개선에 도움.",
+      "note": "같은 간 축: 표고버섯균사체, 헛개나무과병, 구기자 등.",
+      "source": "건기식 기능성원료 표",
+      "related": ["EPA 및 DHA 함유 유지", "프로바이오틱스"]
+    },
+    {
+      "id": "baek-exam-30",
+      "name": "홍삼",
+      "subject": "건강기능식품",
+      "stem": "기억력·피로 개선 등 여러 칸에 등장하는 대표 원료.",
+      "mechanism": "(표 기반)",
+      "use": "기억력 개선에 도움, 피로 개선에 도움(표).",
+      "note": "인삼·홍경천과도 피로 축에서 함께 출제.",
+      "source": "건기식 기능성원료 표",
+      "related": ["은행잎 추출물"]
+    },
+    {
+      "id": "baek-exam-31",
+      "name": "프로바이오틱스",
+      "subject": "건강기능식품",
+      "stem": "장건강 고시·공전 핵심. 유익균↑·유해균↓·배변·장건강.",
+      "mechanism": "(표 기반)",
+      "use": "유산균 증식·유해균 억제, 배변활동, 장건강.",
+      "note": "식이섬유·올리고당·알로에 등과 장건강 표에서 묶여 나옴.",
+      "source": "건기식 기능성원료 표 · 예방/건기식 기말 표",
+      "related": ["밀크씨슬 추출물"]
+    },
+    {
+      "id": "baek-exam-32",
+      "name": "루테인",
+      "subject": "건강기능식품",
+      "stem": "마리골드꽃추출물·루테인/지아잔틴 복합. 눈 건강(황반밀도) 축.",
+      "mechanism": "(표 기반)",
+      "use": "눈 건강에 도움. 루테인/지아잔틴 복합은 황반밀도 관련 표기.",
+      "note": "같은 감각계: 헤마토코쿠스, 빌베리(눈 피로).",
+      "source": "건기식 기능성원료 표",
+      "related": ["EPA 및 DHA 함유 유지"]
     }
   ]
 }
