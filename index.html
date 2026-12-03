@@ -563,21 +563,9 @@ button.photoThumb:hover{border-color:var(--blue)}
 
 <main id="baekPage" hidden>
 <h1>백천귀해</h1>
-<p class="intro">경제 사전처럼 약 카드를 모아 두는 공부용 사전입니다. PDF를 주시면 여기서 바로 검색·열람할 수 있게 올려 둡니다. (공부 보조용 · 처방 판단용이 아닙니다)</p>
+<p class="intro">약은 검색할 때만 보여 줍니다. 이름이나 계열(예: 항혈전제)로 찾아보세요. (공부 보조용 · 처방 판단용이 아닙니다)</p>
 <section>
-  <div class="formRow2">
-    <label>약 이름 검색<input type="search" id="baekFind" placeholder="예: 오메프라졸, 와파린, 클로피도그렐" autocomplete="off"></label>
-    <label>과목
-      <select id="baekSubjectFilter">
-        <option value="">전체</option>
-        <option value="약리학">약리학</option>
-        <option value="약물치료학">약물치료학</option>
-        <option value="의약화학">의약화학</option>
-        <option value="신약개발론">신약개발론</option>
-        <option value="건강기능식품">건강기능식품</option>
-      </select>
-    </label>
-  </div>
+  <label>검색<input type="search" id="baekFind" placeholder="예: 항혈전제, 와파린, PPI, CYP2C19" autocomplete="off"></label>
   <p id="baekCount" role="status" class="formNotice"></p>
   <div id="baekResults"></div>
 </section>
@@ -2672,9 +2660,15 @@ el('openDailyBtn').onclick=()=>openDailyGate(false);
   if(closed!==todayStamp())openDailyGate(false);
 })();
 
-/* ---------- 백천귀해 (like economic dictionary: loads baek.json) ---------- */
-const BAEK_SUBJECTS=['약리학','약물치료학','의약화학','신약개발론','건강기능식품'];
+/* ---------- 백천귀해 (search-only: loads baek.json, no full dump) ---------- */
 const baekState={terms:null,source:'',loading:null};
+const BAEK_SYNONYMS=[
+  {keys:['항혈전','항혈전제'],expand:['항혈전','항혈소판','항응고','혈전','dapt','p2y12','doac','vte','응고','혈소판']},
+  {keys:['항혈소판','항혈소판제'],expand:['항혈소판','혈소판','dapt','p2y12','아스피린','클로피도그렐']},
+  {keys:['항응고','항응고제'],expand:['항응고','응고','와파린','doac','헤파린','vte','트롬빈','factor xa']},
+  {keys:['ppi','프로톤펌프'],expand:['ppi','프로톤펌프','h+/k+','위산','궤양','gerd']},
+  {keys:['스타틴'],expand:['스타틴','hmg-coa','지질','ldl','근병증']},
+];
 function baekNorm(s){return String(s||'').toLowerCase().replace(/[\s\-·∙・.,()\/]/g,'')}
 function getBaekTerms(){return Array.isArray(baekState.terms)?baekState.terms:[]}
 function baekLoad(){
@@ -2685,50 +2679,72 @@ function baekLoad(){
   }).catch(err=>{baekState.loading=null;throw err});
   return baekState.loading;
 }
-function baekSearch(q,subject){
-  const n=baekNorm(q);
-  return getBaekTerms().filter(t=>{
-    if(subject&&t.subject!==subject)return false;
-    if(!n)return true;
-    const blob=[t.name,t.stem,t.mechanism,t.use,t.note,t.source,...(t.related||[])].join(' ');
-    return baekNorm(blob).includes(n)||baekNorm(t.name).includes(n);
-  }).sort((a,b)=>a.name.localeCompare(b.name,'ko'));
+function baekQueryTokens(q){
+  const n=baekNorm(q);if(!n)return [];
+  const out=new Set([n]);
+  for(const row of BAEK_SYNONYMS){
+    if(row.keys.some(k=>n.includes(baekNorm(k))||baekNorm(k).includes(n))){
+      for(const e of row.expand)out.add(baekNorm(e));
+    }
+  }
+  return [...out].filter(t=>t.length>=2);
+}
+function baekSearch(q){
+  const tokens=baekQueryTokens(q);if(!tokens.length)return [];
+  const scored=[];
+  for(const t of getBaekTerms()){
+    const name=baekNorm(t.name);
+    const blob=baekNorm([t.name,t.stem,t.mechanism,t.use,t.note,t.source,...(t.related||[])].join(' '));
+    let s=0;
+    for(const tok of tokens){
+      if(name===tok)s=Math.max(s,100);
+      else if(name.includes(tok)||tok.includes(name))s=Math.max(s,80);
+      else if(blob.includes(tok))s=Math.max(s,tok===baekNorm(q)?45:30);
+    }
+    if(s)scored.push([s,t]);
+  }
+  scored.sort((a,b)=>b[0]-a[0]||a[1].name.localeCompare(b[1].name,'ko'));
+  return scored.map(x=>x[1]);
 }
 let baekOpenId=null;
 function openBaekPage(){
-  const find=el('baekFind'),subj=el('baekSubjectFilter');
+  const find=el('baekFind');
   if(find&&!find._bound){
     find._bound=true;
     find.oninput=()=>renderBaekList();
-    subj.onchange=()=>renderBaekList();
   }
   el('baekCount').textContent='불러오는 중이에요…';
   baekLoad().then(()=>renderBaekList()).catch(()=>{el('baekCount').textContent='약 카드를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.'});
 }
 function renderBaekList(){
-  const q=el('baekFind').value||'',subject=el('baekSubjectFilter').value||'';
-  const hits=baekSearch(q,subject);
+  const q=el('baekFind').value||'';
   const all=getBaekTerms();
-  el('baekCount').textContent=all.length?(q||subject?('검색 결과 '+hits.length+'개 · 전체 '+all.length+'개'):('총 '+all.length+'개 약 카드. 이름을 누르거나 검색해 보세요.')):'아직 등록된 약이 없어요.';
   const box=el('baekResults');box.replaceChildren();
-  hits.slice(0,80).forEach(t=>{
+  el('baekView').hidden=true;baekOpenId=null;
+  if(!all.length){el('baekCount').textContent='아직 등록된 약이 없어요.';return}
+  if(!baekNorm(q)){
+    el('baekCount').textContent='검색어를 입력하면 관련 약이 나와요. (예: 항혈전제, 와파린)';
+    return;
+  }
+  const hits=baekSearch(q);
+  el('baekCount').textContent=hits.length?hits.length+'개 찾았어요.':'관련 약이 없어요. 다른 이름·계열로 다시 찾아보세요.';
+  hits.slice(0,40).forEach(t=>{
     const row=node('div','');row.className='baekCard';
     row.append(node('h4',t.name));
-    const s=node('div',t.subject+(t.source?' · '+t.source:''));s.className='subj';row.append(s);
-    const prev=node('p',(t.stem||t.mechanism||t.use||'(내용 없음)').slice(0,140));prev.style.cssText='margin:6px 0 0;font-size:14px;line-height:1.55;color:#333';
+    const prev=node('p',(t.stem||t.mechanism||t.use||'(내용 없음)').slice(0,120));
+    prev.style.cssText='margin:6px 0 0;font-size:14px;line-height:1.55;color:#333';
     row.append(prev);
     row.onclick=()=>baekOpen(t);
     row.style.cursor='pointer';
     box.append(row);
   });
-  if(hits.length>80){const more=node('p','상위 80개만 보여 줘요. 검색어를 더 구체적으로 적어 주세요.');more.className='formNotice';box.append(more)}
-  if(baekOpenId){const t=all.find(x=>x.id===baekOpenId);if(t)baekOpen(t);else{baekOpenId=null;el('baekView').hidden=true}}
+  if(hits.length>40){const more=node('p','상위 40개만 보여 줘요. 검색어를 더 구체적으로 적어 주세요.');more.className='formNotice';box.append(more)}
 }
 function baekOpen(t){
   baekOpenId=t.id;
   el('baekView').hidden=false;
   el('baekTerm').textContent=t.name;
-  el('baekSubjLabel').textContent=t.subject||'';
+  el('baekSubjLabel').textContent='';
   el('baekStem').textContent=t.stem||t.mechanism||'자료에 없음';
   el('baekMech').textContent=t.mechanism||'자료에 없음';
   el('baekUse').textContent=t.use||'자료에 없음';
