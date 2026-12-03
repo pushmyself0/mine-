@@ -1,6 +1,6 @@
 {
-  "source": "면역학 + 예방약학(2) + 4-2 RO + 병태3 + 이응석 + PPT/약치 + Temp + 약리유전체학 (공부 보조용)",
-  "count": 206,
+  "source": "생약학(2) + 면역학 + 예방약학(2) + 4-2 RO + 병태3 + 이응석 + PPT/약치 + Temp + 약리유전체학 (공부 보조용)",
+  "count": 224,
   "ingest_note": "Temp PDF 파일명과 본문이 뒤섞인 경우가 있어, 카드 출처는 본문 제목 기준으로 표기. goodnotes.zip·빈 PDF·손상 PDF는 제외.",
   "terms": [
     {
@@ -3072,6 +3072,262 @@
         "과민반응",
         "다발경화증",
         "인플릭시맙"
+      ]
+    },
+    {
+      "id": "baek-saeng-01",
+      "name": "대황",
+      "subject": "생약학",
+      "stem": "마디풀과 Rheum. 약용(금문계)은 sennoside 등 dianthrone glycoside로 대장성 사하, 소량은 건위.",
+      "mechanism": "Sennoside A가 대장 세균에 의해 Rhein anthrone(활성)으로 가수분해 → 연동↑·수분/Na 흡수↓·점액↑.\n배당체(수용성)라야 대장까지 이행. 결합당↑면 약효↑. 신선 anthranol은 구토·출혈 → 채취 후 1년 경과품.\n비약용 종대황: rhaponticin(stilbene) — 순도시험에서 검출되면 안 됨.",
+      "use": "대장성 사하제(대량), 소염성 건위(소량).",
+      "note": "임산·수유 금기. K 결핍·알부민뇨·혈뇨 가능. Borntrager·승화·TLC(sennoside A).",
+      "source": "생약학(2) 중간 외우기 · 야마 복원",
+      "related": [
+        "건강",
+        "반하",
+        "밀크씨슬 추출물"
+      ]
+    },
+    {
+      "id": "baek-saeng-02",
+      "name": "건강",
+      "subject": "생약학",
+      "stem": "생강(Zingiber officinale) 주피를 벗겨 쪄서 말린 것(Zingiberis Rhizoma). 신미는 gingerol·shogaol·zingerone.",
+      "mechanism": "생강에는 6-gingerol 위주·shogaol 적고, 건강은 dehydration으로 shogaol↑(기출).\n발한: 생강>건강. 방향성 건위·항균(매운성분).",
+      "use": "방향성 건위, 교미, 향신료.",
+      "note": "담석 신중, 공복 다량 시 위자극. Gingerol≈diarylheptanoid 유사(고추 capsaicin과 계열 구분).",
+      "source": "생약학(2) 중간 외우기 · 야마 복원",
+      "related": [
+        "대산",
+        "반하",
+        "산초"
+      ]
+    },
+    {
+      "id": "baek-saeng-03",
+      "name": "대산",
+      "subject": "생약학",
+      "stem": "마늘(Allium sativum) 비늘줄기. alliin→alliinase→allicin. Vit B1과 결합해 allithiamine으로 흡수↑.",
+      "mechanism": "allicin이 효소 thiol과 반응 → 항미생물. 정유: allicin, diallyl-disulfide.\n한방: 건위·발한·이뇨·정장·살균·구충. 이질 보조.",
+      "use": "항미생물·향신·건위.",
+      "note": "중간 주관: Vit B1 작용을 원활하게 하는 생약=대산. 양파 N-propyl disulfide는 동물 빈혈 사례.",
+      "source": "생약학(2) 중간 외우기 · 야마 복원",
+      "related": [
+        "건강",
+        "의약품 영양고갈"
+      ]
+    },
+    {
+      "id": "baek-saeng-04",
+      "name": "반하",
+      "subject": "생약학",
+      "stem": "끼무릇(Pinellia ternata) 덩이줄기. 법제 안 하면 최토, 생강·백반 법제 시 진토.",
+      "mechanism": "아린맛: homogentisic acid(기출).\n진해·거담·진토·진정. 법제: 생/법/강/청반하(백반·감초·생강 조합).",
+      "use": "진토·거담약(반드시 법제).",
+      "note": "중간 주관식 단골.",
+      "source": "생약학(2) 야마 복원 · 중간 외우기",
+      "related": [
+        "건강",
+        "대황"
+      ]
+    },
+    {
+      "id": "baek-saeng-05",
+      "name": "방기",
+      "subject": "생약학",
+      "stem": "Sinomenium acutum. phenanthrene alkaloid sinomenine(몰핀 유사). 항과민·항염(히스타민 유리 억제).",
+      "mechanism": "관절통·류머티즘 소염진통. Dragendorff 검출.\n광방기(Aristolochia): aristolochic acid → 발암·신독성(주의).",
+      "use": "소염진통.",
+      "note": "중간: sinomenine 진통소염·항히스타민.",
+      "source": "생약학(2) 중간 외우기 · 야마 복원",
+      "related": [
+        "류마티스관절염",
+        "스코폴리아근"
+      ]
+    },
+    {
+      "id": "baek-saeng-06",
+      "name": "백출",
+      "subject": "생약학",
+      "stem": "삽주류. atractylon(sesquiterpenoid). 지한. 창출은 atractylodin(polyacetylene)·발한.",
+      "mechanism": "건위·정장·이뇨. atractylon: 간보호·궤양억제·세뇨관 Na/K-ATPase 억제(이뇨)·항미생물·항염.\nVanillin-HCl: 백출 지속 적색(atractylon). 창출 주성분은 polyacetylene(정색 물질과 다름).",
+      "use": "방향성 건위, 수독·비위.",
+      "note": "공통: 수독 제거·비위 건전. 차이: 창출 발한 / 백출 지한.",
+      "source": "생약학(2) 중간 외우기 · 야마 복원",
+      "related": [
+        "건강",
+        "산약"
+      ]
+    },
+    {
+      "id": "baek-saeng-07",
+      "name": "산약",
+      "subject": "생약학",
+      "stem": "마(Dioscorea). steroidal saponin dioscin → aglycone diosgenin이 반합성 스테로이드 호르몬 원료.",
+      "mechanism": "자양강장. 장기간 노출 시 IgE 매개 기관지경련·접촉피부염 가능(금기 메모).",
+      "use": "diosgenin 원료·강장.",
+      "note": "중간: 반합성 스테로이드 전구체 생약=산약.",
+      "source": "생약학(2) 야마 복원 · 중간 외우기",
+      "related": [
+        "백출",
+        "승마"
+      ]
+    },
+    {
+      "id": "baek-saeng-08",
+      "name": "천마",
+      "subject": "생약학",
+      "stem": "Gastrodia elata. GABA 분해효소 억제로 진정·진경(기출).",
+      "mechanism": "채취 시기 메모(10–12월 등)와 함께 표로 암기.\n진정·진경 생약축.",
+      "use": "진정·진경.",
+      "note": "천궁은 진정+사물탕·phthalide. 천마와 구분.",
+      "source": "생약학(2) 야마 복원",
+      "related": [
+        "천궁",
+        "스코폴리아근"
+      ]
+    },
+    {
+      "id": "baek-saeng-09",
+      "name": "천궁",
+      "subject": "생약학",
+      "stem": "Cnidium. 진정작용, 사물탕 재료. 일당귀와 공통성분 phthalide(기출).",
+      "mechanism": "정유·phthalide 계열. 보혈·진통과 함께 정리되는 뿌리줄기류.",
+      "use": "진정·보혈 처방 구성.",
+      "note": "중간: 진정+사물탕=천궁.",
+      "source": "생약학(2) 야마 복원",
+      "related": [
+        "천마",
+        "당귀"
+      ]
+    },
+    {
+      "id": "baek-saeng-10",
+      "name": "스코폴리아근",
+      "subject": "생약학",
+      "stem": "미치광이풀. Tropane alkaloid(hyoscyamine/atropine, scopolamine). 부교감 억제·진경·동공확대.",
+      "mechanism": "가지과 Tropine type: 스코폴리아·벨라돈나·다투라·히요스. Vitali 반응 확인.\nAtropine: 중추 초기흥분 후 마비. Scopolamine: 진경·멀미, 중추작용 상대적 강.",
+      "use": "진경·진통·지한·동공확대.",
+      "note": "과량 광분. 심장이상 시 주의. 녹내장 치료용이라고 하면 오답(중간).",
+      "source": "생약학(2) 중간 외우기 · 야마 복원",
+      "related": [
+        "스코폴라민",
+        "피소스티그민",
+        "방기"
+      ]
+    },
+    {
+      "id": "baek-saeng-11",
+      "name": "현호색",
+      "subject": "생약학",
+      "stem": "Protoberberine/isoquinoline alkaloid(berberine 등). 진통≈아편의 1/100. 모티리톤 주성분으로 언급.",
+      "mechanism": "정장·항균(berberine). 시네츄라 시럽 이용은 오답 포인트(기출).",
+      "use": "진통·정장 관련.",
+      "note": "황련도 berberine. 빈랑자 arecoline은 pyridine계·구충·구강암 위험.",
+      "source": "생약학(2) 야마 복원",
+      "related": [
+        "황련",
+        "스코폴리아근"
+      ]
+    },
+    {
+      "id": "baek-saeng-12",
+      "name": "황련",
+      "subject": "생약학",
+      "stem": "Coptis. berberine(isoquinoline). 정장·항균. 신미작용은 옳지 않다고 기출.",
+      "mechanism": "현호색·황련·히드라스티스 등이 berberine 축.\n고미건위·정장으로 응용.",
+      "use": "정장·항균.",
+      "note": "중간 berberine 오답: 신미작용.",
+      "source": "생약학(2) 야마 복원",
+      "related": [
+        "현호색",
+        "대황"
+      ]
+    },
+    {
+      "id": "baek-saeng-13",
+      "name": "승마",
+      "subject": "생약학",
+      "stem": "Cimicifuga. 여성호르몬 유사작용(estrogenic). black cohosh의 fukinolic acid 등.",
+      "mechanism": "Cycloartane triterpenoid(cimigol), chromone, benzyltartaric acid 유도체.\n중간: 여성호르몬 치료제로 쓰이는 생약=승마.",
+      "use": "estrogenic 효과 관련.",
+      "note": "여로·절패모는 steroidal alkaloid 공통 모핵(기출).",
+      "source": "생약학(2) 야마 복원 · 중간 외우기",
+      "related": [
+        "산약",
+        "천궁"
+      ]
+    },
+    {
+      "id": "baek-saeng-14",
+      "name": "산초",
+      "subject": "생약학",
+      "stem": "초피 열매껍질. 신미 sanshool(acid amide). 운향과.",
+      "mechanism": "Acid amide 신미: capsaicin(고추), sanshool(산초), piperine(후추).\nNon-amide: gingerol류, alliin→allicin.",
+      "use": "신미·향신 생약.",
+      "note": "기출 매칭 주의: sanshool–산초(산사 아님).",
+      "source": "생약학(2) 기말 표 · 야마 복원",
+      "related": [
+        "건강",
+        "대산",
+        "고추"
+      ]
+    },
+    {
+      "id": "baek-saeng-15",
+      "name": "고추",
+      "subject": "생약학",
+      "stem": "Capsicum. capsaicin(acid amide, vanillylamine). VR1 결합. 소화액 분비·발적·외용 자극.",
+      "mechanism": "Carotenoid capsanthin(붉은색). 스코빌 지수로 매운맛.\n상처·눈 주위 금기.",
+      "use": "피부자극(신경·근육통 외용), 향신료.",
+      "note": "산초·후추와 acid amide 신미 비교.",
+      "source": "생약학(2) 기말 표 정리",
+      "related": [
+        "산초",
+        "건강"
+      ]
+    },
+    {
+      "id": "baek-saeng-16",
+      "name": "치자",
+      "subject": "생약학",
+      "stem": "이담 활성은 genipin(기출). iridoid 계열로 정리되는 열매류.",
+      "mechanism": "담즙·간담도 관련 응용과 함께 표 암기.",
+      "use": "이담.",
+      "note": "산사는 crategolic acid 소화액·quercetin 순환(기출).",
+      "source": "생약학(2) 야마 복원",
+      "related": [
+        "밀크씨슬 추출물",
+        "연교"
+      ]
+    },
+    {
+      "id": "baek-saeng-17",
+      "name": "육두구",
+      "subject": "생약학",
+      "stem": "Myristicin 함유. 과량 시 환각(기출).",
+      "mechanism": "종자·향신 생약. 과량 독성 포인트.",
+      "use": "향신·주의용량.",
+      "note": "파두: TPA(발암), crotin(용혈 독단백).",
+      "source": "생약학(2) 야마 복원",
+      "related": [
+        "건강",
+        "산초"
+      ]
+    },
+    {
+      "id": "baek-saeng-18",
+      "name": "연교",
+      "subject": "생약학",
+      "stem": "개나리류 열매. 항염소제 인교산 등에 쓰이며 항세균·항바이러스(기출).",
+      "mechanism": "물푸레나무과. 해열·해독 처방 구성으로 암기.",
+      "use": "항균·처방 구성.",
+      "note": "지실은 익지 않은 열매를 쓰는 생약(기출).",
+      "source": "생약학(2) 야마 복원 · 기말 표",
+      "related": [
+        "치자",
+        "황련"
       ]
     }
   ]
