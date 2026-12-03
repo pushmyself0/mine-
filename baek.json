@@ -1,6 +1,6 @@
 {
-  "source": "이응석 의약화학 mid + PPT_2025 + 약물학/약치 + Temp + 약리유전체학 (공부 보조용)",
-  "count": 120,
+  "source": "이응석 의약화학 Fin/Mid + PPT_2025 + 약물학/약치 + Temp + 약리유전체학 (공부 보조용)",
+  "count": 132,
   "ingest_note": "Temp PDF 파일명과 본문이 뒤섞인 경우가 있어, 카드 출처는 본문 제목 기준으로 표기. goodnotes.zip·빈 PDF·손상 PDF는 제외.",
   "terms": [
     {
@@ -1772,6 +1772,196 @@
         "메토트렉세이트",
         "길항제",
         "선도물질 최적화"
+      ]
+    },
+    {
+      "id": "baek-lee-fin-01",
+      "name": "전이상태 유사체",
+      "subject": "의약화학",
+      "stem": "효소는 전이상태(transition state)와 가장 단단히 결합한다. 그 형태를 안정화한 유사체는 기질보다 강하게 붙어 효소를 막는다.",
+      "mechanism": "효소의 속도 상승 핵심 = 전이상태 안정화.\n일반적으로 substrate는 sp2, transition state analog는 sp3, product는 sp2.\n공유결합 다음으로 강하게 결합하는 저해제. 설계에는 효소 작용기전 이해가 필요.\nsp2-C 저해제가 많고, sp3/sp 탄소는 전이상태가 불안정해 저해제로 쓰기 어렵다(요약).",
+      "use": "임상 예: HIV protease inhibitor(사람 aspartic protease에는 약효 거의 없고 HIV protease만 억제).\nAdenosine deaminase 저해 등은 전이상태 유사체 예외로도 언급.",
+      "note": "Hemiacetal 유사체는 불안정해 analog로 잘 안 남으므로 안정화 설계가 필요(Fin Summary).",
+      "source": "의약화학1_Fin_Summary · 효소 저해제",
+      "related": [
+        "자살저해제",
+        "Affinity labeling agent",
+        "메토트렉세이트"
+      ]
+    },
+    {
+      "id": "baek-lee-fin-02",
+      "name": "자살저해제",
+      "subject": "의약화학",
+      "stem": "처음엔 비활성이지만 target 효소가 활성화해 reactive species를 만들고, 그 효소와 공유결합해 비가역 억제한다(Mechanism-based / suicide inhibitor).",
+      "mechanism": "기질과 매우 유사 → 효소의 기질로 작용 → 활성화 → 공유결합 → 비가역.\n활성화 전엔 비특이적 공유결합이 적어 독성·부작용이 상대적으로 작다.\n선택성↑: 활성화시켜 준 효소와 결합.\n예: Sulbactam·Clavulanic acid(β-lactamase), Vigabatrin, 5-FU(thymidylate synthase 3중착체), Omeprazole은 산에 의해 활성화되어 M-B와 유사 기전.",
+      "use": "β-lactamase 억제 병용, 항경련(비가바트린), 항암(5-FU) 등 기전 분류용.",
+      "note": "Affinity labeling과 구분: suicide는 효소가 스스로 reactive species를 만든다.\nLineweaver-Burk에서 mechanism-based 판별 언급(요약).",
+      "source": "의약화학1_Fin_Summary · Fin 기출(Sulbactam·Vigabatrin)",
+      "related": [
+        "설박탐",
+        "클라불란산",
+        "비가바트린",
+        "전이상태 유사체",
+        "오메프라졸"
+      ]
+    },
+    {
+      "id": "baek-lee-fin-03",
+      "name": "피소스티그민",
+      "subject": "의약화학",
+      "stem": "Ach와 구조적으로 닮아 AchE의 기질처럼 작용하는 가역적 AchE 억제제. amide라 가수분해가 느려 Ach가 쌓인다.",
+      "mechanism": "Competitive reversible AchE inhibitor.\nAmide → carbonyl δ-↑·친전자성↓ → 가수분해 저항 → 효소 재생 slow.\n효소와 공유결합은 생기지만 재생 가능해서 reversible.\n유기인계(DIPF, Sarin 등)는 phosphate ester 중간체가 매우 안정해 비가역에 가깝다(요약).",
+      "use": "중증근무력증, 녹내장, 알츠하이머에서 Ach↑로 완화 맥락(강의).\n치매 치료용 AchE 저해제는 BBB 통과·말초 부작용 최소화가 설계 포인트(기출).",
+      "note": "Ach 반감기는 매우 짧아 생성 즉시 가수분해됨 → AchE 억제가 Ach를 늘리는 전략.",
+      "source": "의약화학1_Fin_Summary · Fin 기출 AchE",
+      "related": [
+        "자살저해제",
+        "Affinity labeling agent",
+        "전구약물"
+      ]
+    },
+    {
+      "id": "baek-lee-fin-04",
+      "name": "설박탐",
+      "subject": "의약화학",
+      "stem": "β-lactamase의 mechanism-based(suicide) 억제제. 자체 치료효과보다 페니실린류가 파괴되지 않게 돕는 상승작용 축.",
+      "mechanism": "효소가 활성화 → reactive species → β-lactamase와 공유결합 → 비가역 억제(요약·기출).\n천연물 유래로 분류.\nUnasyn: ampicillin + sulbactam.",
+      "use": "β-lactamase 생성 내성균에서 β-lactam 항생제와 병용.",
+      "note": "Augmentin은 amoxicillin + clavulanic acid. 약물 파괴 효소 저해형 synergism.",
+      "source": "의약화학1_Fin_Summary · Fin 기출 suicide inhibitor",
+      "related": [
+        "클라불란산",
+        "자살저해제",
+        "아목시실린",
+        "페니실린",
+        "약물 상승작용"
+      ]
+    },
+    {
+      "id": "baek-lee-fin-05",
+      "name": "클라불란산",
+      "subject": "의약화학",
+      "stem": "β-lactamase suicide inhibitor. Augmentin에서 amoxicillin과 짝을 이룬다.",
+      "mechanism": "Mechanism-based: 효소에 의해 활성화된 뒤 β-lactamase와 공유결합(요약).\n천연물 유래.",
+      "use": "Augmentin = amoxicillin(치료) + clavulanic acid(β-lactamase 억제).",
+      "note": "약물 상승작용의 “파괴 효소 저해”형. Unasyn의 sulbactam과 같은 축.",
+      "source": "의약화학1_Fin_Summary",
+      "related": [
+        "설박탐",
+        "자살저해제",
+        "아목시실린",
+        "약물 상승작용"
+      ]
+    },
+    {
+      "id": "baek-lee-fin-06",
+      "name": "비가바트린",
+      "subject": "의약화학",
+      "stem": "GABA에 vinyl을 붙인 항경련제. 임상에서 처음으로 고안된 mechanism-based inhibitor로 정리된다.",
+      "mechanism": "Suicide inhibitor: 효소( GABA aminotransferase 축)가 활성화 → 공유결합 비가역 억제(요약·기출).\nTrifluoroalanine과 기전 유사 언급.",
+      "use": "항경련. 장복 시 실명 유발 → 승인 취소 가능성 언급(Fin Summary).",
+      "note": "기출에서 Sulbactam·Vigabatrin·PLP α-cleavage 중 선택 설명 문제로 출제.",
+      "source": "의약화학1_Fin_Summary · Fin 기출",
+      "related": [
+        "자살저해제",
+        "설박탐"
+      ]
+    },
+    {
+      "id": "baek-lee-fin-07",
+      "name": "약물 상승작용",
+      "subject": "의약화학",
+      "stem": "두 약 이상을 쓸 때 개별 효과 합보다 치료 효과가 커지는 병용. 파괴효소 저해·순차차단·전 경로 차단·칵테일 요법이 나온다.",
+      "mechanism": "① 약물 파괴 효소 저해: penicillin + β-lactamase inhibitor(sulbactam/clavulanate).\n② 순차적 차단(Sequential blocking): 연결된 대사 단계 2개 이상 — sulfa + DHFR inhibitor → Bactrim(sulfamethoxazole 5 : trimethoprim 1). DNA 생합성 억제로 생장저해(≠살균).\n③ 칵테일: 동일 target에 여러 mechanism — isoniazid + rifampin 등.",
+      "use": "내성·불완전 억제를 줄이려는 병용 설계 개념.",
+      "note": "가역적 경쟁적 저해제만으로는 완전 억제가 어려워 순차차단이 효율적(요약).",
+      "source": "의약화학1_Fin_Summary",
+      "related": [
+        "설박탐",
+        "클라불란산",
+        "설파메톡사졸-트리메토프림",
+        "이소니아지드",
+        "리팜핀"
+      ]
+    },
+    {
+      "id": "baek-lee-fin-08",
+      "name": "Affinity labeling agent",
+      "subject": "의약화학",
+      "stem": "기질·산물과 비슷하지만 active site와 바로 공유결합(아실화·알킬화·인산화)해 비가역 억제하는 효소 불활성화제.",
+      "mechanism": "Competitive reversible보다 적게 쓰이며 선택성 문제로 독성 가능.\nAcylation: β-lactam → transpeptidase 공유결합.\nPhosphorylation: AchE 억제(DIPF 등).\nAlkylation: nitrogen mustard(독성↑), cyclophosphamide는 mild 전구약물로 독성↓.",
+      "use": "항생(페니실린류), AchE, DNA alkylating 항암 등 분류용.",
+      "note": "Etomoxir 기출: CPT I active site nucleophile과 oxirane이 결합하는 Affinity labeling inactivator.\nSuicide inhibitor와 달리 효소가 reactive species를 “만들어야” 하는 단계는 필수는 아님.",
+      "source": "의약화학1_Fin_Summary · Fin 기출 Etomoxir",
+      "related": [
+        "자살저해제",
+        "전이상태 유사체",
+        "피소스티그민",
+        "페니실린",
+        "Etomoxir"
+      ]
+    },
+    {
+      "id": "baek-lee-fin-09",
+      "name": "Etomoxir",
+      "subject": "의약화학",
+      "stem": "지방산 β-oxidation의 CPT I과 공유결합해 비가역 억제 → 에너지원을 지방산에서 당으로 바꿔 혈당을 낮추는 당뇨 치료 후보로 기출에 나옴.",
+      "mechanism": "Pharmacophore는 oxirane(epoxide). CPT I active site nucleophile과 결합하는 Affinity labeling inactivator.\n부재탄소(chiral)로 광학이성체 존재. 문헌: R-(+)가 racemate보다 약 2배 효능.",
+      "use": "기출용 혈당강하 기전·광학이성체·결합 유형 문제.",
+      "note": "약물-수용체(효소) 결합 유형: hydrophobic, ionic, dipole-dipole 등 표기 문제(1996 Fin).",
+      "source": "의약화학1_Fin_기출통합 Check by JAYs",
+      "related": [
+        "Affinity labeling agent",
+        "메트포르민"
+      ]
+    },
+    {
+      "id": "baek-lee-fin-10",
+      "name": "Induced fit",
+      "subject": "의약화학",
+      "stem": "Ligand가 수용체에 붙으면 수용체 형태가 바뀌고 신호로 이어진다. 효소와 달리 ligand 자체는 화학적으로 변하지 않는다.",
+      "mechanism": "Ligand–Receptor 결합 → conformational change → 막 구성성분 영향 → 생물 효과 → ligand 분리.\n결합에너지는 반응을 일으킨 뒤 해리될 정도로 적절해야 함.\nAgonist: ligand보다 활성이 좋되 해리 가능. Antagonist: 아주 강하게 붙어 억제(요약).\n길항제 설계: induced fit 후 필요한 소수성 부위를 없애거나 추가 FG로 형태변화를 막아 단단히 고정.",
+      "use": "효능제·길항제·부분효능제 설계 설명의 기본 모델.",
+      "note": "이온채널: affinity(반데르발스·수소결합)로 붙고 efficacy(이온결합)로 형태변화해 open(요약).",
+      "source": "의약화학1_Fin_Summary",
+      "related": [
+        "Affinity",
+        "Efficacy",
+        "길항제",
+        "부분효능제",
+        "역효능제"
+      ]
+    },
+    {
+      "id": "baek-lee-fin-11",
+      "name": "탈감작",
+      "subject": "의약화학",
+      "stem": "처음엔 효능제로 쓰이다가 수용체에 상대적으로 강하게 붙어 활성화 뒤 불활성화되어 길항처럼 바뀌는 현상.",
+      "mechanism": "일정 시간만 활성화 유지 → 수용체 3차구조에 새 변화 → 불활성화(Fin Summary).",
+      "use": "수용체 약효가 시간에 따라 떨어지는 현상 이해용.",
+      "note": "역효능제·이중상태 모델과 같은 수용체 장에서 함께 정리.",
+      "source": "의약화학1_Fin_Summary",
+      "related": [
+        "역효능제",
+        "부분효능제",
+        "Induced fit"
+      ]
+    },
+    {
+      "id": "baek-lee-fin-12",
+      "name": "구조의 강직화",
+      "subject": "의약화학",
+      "stem": "선도물질 최적화에서 유연한 분자를 고리 등으로 굳혀 결합에 유리한 형태로 고정하는 전략.",
+      "mechanism": "장점: Entropy 측면에서 결합력↑(요약 표기).\n방법: Ring 도입(자유회전→불가→수용체 결합↑), 다른 작용기 도입으로 steric하게 자유회전↓.\n사슬 길이·고리 확장/축소·생동등체·구조 단순화와 함께 최적화 도구.",
+      "use": "약리단 유지하며 활성·선택성 개선 설계.",
+      "note": "입체화학 변경(광학·cis/trans)도 활성 conformation 확인용으로 병행(요약).",
+      "source": "의약화학1_Fin_Summary",
+      "related": [
+        "선도물질 최적화",
+        "약리단",
+        "생동등체",
+        "LogP"
       ]
     }
   ]
