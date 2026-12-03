@@ -1,6 +1,6 @@
 {
-  "source": "PPT_2025 의약화학 + 약물학/약치 Desktop + Temp + 약리유전체학 (공부 보조용)",
-  "count": 110,
+  "source": "이응석 의약화학 mid + PPT_2025 + 약물학/약치 + Temp + 약리유전체학 (공부 보조용)",
+  "count": 120,
   "ingest_note": "Temp PDF 파일명과 본문이 뒤섞인 경우가 있어, 카드 출처는 본문 제목 기준으로 표기. goodnotes.zip·빈 PDF·손상 PDF는 제외.",
   "terms": [
     {
@@ -428,7 +428,7 @@
       "stem": "모약물은 거의 효과 없고, 체내(스스로 또는 효소)에서 활성형으로 바뀐다.",
       "mechanism": "모약물은 거의 효과 없고 체내(스스로/효소)에서 활성형으로 전환.\n예: enalapril→enalaprilat; epinephrine·ampicillin의 ester prodrug(흡수↑ 후 esterase→모약물, dose↓·설사↓ 언급).\n클로피도그렐·PPI 장용 전구약과도 연결.",
       "use": "흡수·맛·안정성·선택적 활성화를 위한 설계 전략. 신약개발·의약화학 핵심 개념.",
-      "note": "캡토프릴은 ACE 효소 표적 설계 사례로도 함께 나옴.\nPPT_2025 5장: 대사=xenobiotic→극성 배설형. 방어기전인 동시에 DDI·독성 고려.",
+      "note": "캡토프릴은 ACE 효소 표적 설계 사례로도 함께 나옴.\nPPT_2025 5장: 대사=xenobiotic→극성 배설형. 방어기전인 동시에 DDI·독성 고려.\n이응석 기출: 프론토실=생체 대사로만 활성(전구약).",
       "source": "의약화학(1) 중간 타이핑",
       "related": [
         "벤조디아제핀",
@@ -436,7 +436,8 @@
         "오메프라졸",
         "초회통과효과",
         "캡토프릴",
-        "로사르탄"
+        "로사르탄",
+        "프론토실"
       ]
     },
     {
@@ -1390,7 +1391,8 @@
       "related": [
         "선도물질 최적화",
         "생동등체",
-        "전구약물"
+        "전구약물",
+        "선도물질"
       ]
     },
     {
@@ -1525,7 +1527,11 @@
       "related": [
         "부분효능제",
         "역효능제",
-        "HTS"
+        "HTS",
+        "Affinity",
+        "Efficacy",
+        "점유이론",
+        "노르에피네프린"
       ]
     },
     {
@@ -1613,6 +1619,159 @@
       "related": [
         "입체방패",
         "초회통과효과"
+      ]
+    },
+    {
+      "id": "baek-lee-01",
+      "name": "리핀스키 법칙",
+      "subject": "의약화학",
+      "stem": "경구흡수에 유리한 물리화학 조건의 Rule of Five. LogP·MW·HBD·HBA 상한을 본다.",
+      "mechanism": "LogP < 5, 분자량 < 500, H-bond donor(OH+NH) < 5, H-bond acceptor(O+N) < 10.\n기출에서 네 조항 모두가 옳은 선택지로 출제.",
+      "use": "흡수 가능성 1차 스크리닝·선도 최적화 가이드.",
+      "note": "수용체 접근 요인으로도 화학적·대사 안정성, 친수/소수 균형이 함께 출제(온도는 오답).",
+      "source": "mid_이응석교수님 · 의약화학1 중간 기출/정리",
+      "related": [
+        "LogP",
+        "선도물질",
+        "HTS"
+      ]
+    },
+    {
+      "id": "baek-lee-02",
+      "name": "선도물질",
+      "subject": "의약화학",
+      "stem": "약효를 내는 초기 단계 물질. 구조 특성을 신약 설계·최적화에 쓰는 lead compound.",
+      "mechanism": "HIT(유효물질) → lead → 후보물질. 기출 정의: 약효 발현 초기단계 물질로서 구조적 특성을 설계·최적화에 응용.",
+      "use": "신약발견의 중심 단계. HTS hit-to-lead, lead optimization으로 이어짐.",
+      "note": "HIT·후보·분자모델링·HTS와 구분해서 외우기.",
+      "source": "mid_이응석교수님 · 의약화학1 중간 기출/정리",
+      "related": [
+        "HTS",
+        "선도물질 최적화",
+        "약리단"
+      ]
+    },
+    {
+      "id": "baek-lee-03",
+      "name": "약리단",
+      "subject": "의약화학",
+      "stem": "약효에 꼭 필요한 구조 자리(pharmacophore). SAR로 찾고, 변형하면 활성을 잃는다.",
+      "mechanism": "효능을 나타내는 중요 자리. SAR로 발견. 신약개발 정보 제공.\n기출 오답: ‘임상적 관찰만으로 자리를 알 수 있다’는 옳지 않음.",
+      "use": "공통골격·효능제/길항제 설계의 기준점.",
+      "note": "약리단을 유지한 채 생동등체·사슬길이 등으로 PK를 다듬는 것이 최적화.",
+      "source": "mid_이응석교수님 · 의약화학1 중간 기출/정리",
+      "related": [
+        "선도물질",
+        "생동등체",
+        "길항제"
+      ]
+    },
+    {
+      "id": "baek-lee-04",
+      "name": "프론토실",
+      "subject": "의약화학",
+      "stem": "생체 내에서만 항균활성이 나는 고전 전구약. 대사효소가 활성형으로 바꾼다.",
+      "mechanism": "기출 정답: 생체 내 대사효소에 의해 활성 약물로 전환되어 항균. (시험관만으로는 약함 → 전구약 개념)",
+      "use": "설폰아마이드 계열 발견사·전구약물 대표 사례.",
+      "note": "이미 ‘전구약물’ 카드와 연결. 설파메톡사졸-트리메토프림 엽산축과도 이어짐.",
+      "source": "mid_이응석교수님 · 의약화학1 중간 기출/정리",
+      "related": [
+        "전구약물",
+        "설파메톡사졸-트리메토프림",
+        "아세트아미노펜"
+      ]
+    },
+    {
+      "id": "baek-lee-05",
+      "name": "Affinity",
+      "subject": "의약화학",
+      "stem": "약물이 수용체에 얼마나 잘 붙는가(친화력). Kd가 낮을수록 complex가 잘 생기고 단단히 결합.",
+      "mechanism": "Dose–response·Kd로 표현. Occupancy와 연관. Efficacy(내인성 활성·형태변화 유발 능력)와는 별개.\n경쟁적 길항(예: propranolol)은 NE 곡선을 평행이동(affinity 경쟁)시키는 유형으로 출제.",
+      "use": "효능제/길항제 그래프 해석의 한 축.",
+      "note": "최종해설 메모: affinity=결합, efficacy(agonist)=conformational change.",
+      "source": "mid_이응석교수님 · 의약화학1 중간 기출/정리",
+      "related": [
+        "Efficacy",
+        "점유이론",
+        "프로프라놀롤",
+        "길항제"
+      ]
+    },
+    {
+      "id": "baek-lee-06",
+      "name": "Efficacy",
+      "subject": "의약화학",
+      "stem": "수용체에 붙은 뒤 반응을 얼마나 일으키는가. 형태변화·신호 유발 능력.",
+      "mechanism": "Agonist는 affinity+efficacy. Antagonist는 affinity는 있으나 efficacy≈0(점유만).\n부분효능제는 중간 efficacy.",
+      "use": "용량-반응곡선 최대반응(Emax) 해석.",
+      "note": "NE+프로프라놀롤 기출에서 affinity–efficacy 상관을 설명하라고 함.",
+      "source": "mid_이응석교수님 · 의약화학1 중간 기출/정리",
+      "related": [
+        "Affinity",
+        "부분효능제",
+        "길항제",
+        "노르에피네프린"
+      ]
+    },
+    {
+      "id": "baek-lee-07",
+      "name": "점유이론",
+      "subject": "의약화학",
+      "stem": "Occupancy theory(Gaddum & Clark). 약리효과 세기는 약물이 점유한 수용체 수에 비례한다.",
+      "mechanism": "%Response ≈ 100·[dose]/(Kd+[dose]) 형태. Dose-response로 drug–receptor 상호작용을 본다.",
+      "use": "수용체 부위 이론의 기본 틀. 경쟁적/비경쟁적 길항 그래프의 출발점.",
+      "note": "필기: Kd·%response 곡선, ACh–근수축 agonist/antagonist 응용.",
+      "source": "mid_이응석교수님 · 의약화학1 중간 기출/정리",
+      "related": [
+        "Affinity",
+        "Efficacy",
+        "길항제"
+      ]
+    },
+    {
+      "id": "baek-lee-08",
+      "name": "노르에피네프린",
+      "subject": "의약화학",
+      "stem": "교감 NT. R/S 광학이성체 중 R이 더 센 이유는 결합기 ‘위치’가 다르기 때문이다(기출).",
+      "mechanism": "R-이성체가 S보다 효과↑ → 정답 포인트: 결합기 위치 차이(종류·크기·형태·광학활성이라는 오답과 구분).\nEpinephrine과 함께 효능제/길항제 구조 비교 문제에 등장.",
+      "use": "교감 효능제 설계·입체화학 사례.",
+      "note": "프로프라놀롤은 경쟁적 길항으로 NE 곡선에 영향. 살부타몰은 COMT 회피 설계와 연결.",
+      "source": "mid_이응석교수님 · 의약화학1 중간 기출/정리",
+      "related": [
+        "프로프라놀롤",
+        "살부타몰",
+        "Affinity",
+        "Efficacy"
+      ]
+    },
+    {
+      "id": "baek-lee-09",
+      "name": "pH-분배가설",
+      "subject": "의약화학",
+      "stem": "약산·약염기는 pKa와 국소 pH에 따라 이온화 비율이 달라지고, 비이온형이 막을 잘 넘는다.",
+      "mechanism": "기출: pKa 5/10 산, pKa 6/11 염기 → 흡수 부위·pH–흡수율 곡선 그리기.\nHH식과 LogP·이온화가 흡수·분포를 좌우(기존 LogP 카드와 짝).",
+      "use": "경구흡수·위/소장 pH 설계 문제.",
+      "note": "펩타이드 이온화(Glu-His-Arg 등) 구조 문제도 같은 단원.",
+      "source": "mid_이응석교수님 · 의약화학1 중간 기출/정리",
+      "related": [
+        "LogP",
+        "리핀스키 법칙",
+        "전구약물"
+      ]
+    },
+    {
+      "id": "baek-lee-10",
+      "name": "Active site",
+      "subject": "의약화학",
+      "stem": "효소가 활성을 내는 자리. 서열상 멀어도 접히면 가까워지고, 주변은 대개 소수성 pocket.",
+      "mechanism": "기질 결합부=active site. 수용액에선 안 되는 무수반응이 효소 안(소수성·물 배제)에서는 가능.\n3차구조의 핵심 결합을 묻는 문제도 출제.",
+      "use": "효소 저해제·대사길항제(메토트렉세이트 등) 설계 배경.",
+      "note": "정리본: receptor/효소 binding pocket, 공유(비가역) vs 비공유 결합 분류도 함께.",
+      "source": "mid_이응석교수님 · 의약화학1 중간 기출/정리",
+      "related": [
+        "메토트렉세이트",
+        "길항제",
+        "선도물질 최적화"
       ]
     }
   ]
