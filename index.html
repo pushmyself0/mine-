@@ -271,9 +271,8 @@ dialog::backdrop{background:rgba(20,19,17,.45);backdrop-filter:blur(5px)}
 .bedBoardCell.fail{opacity:.72;cursor:default}
 .bedBoardCell.fail .py{color:var(--muted);font-weight:600}
 .bedBoardCell .sub{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.3}
+.bedBoardCell.rsiTone{border-width:1.5px}
 .bedBoardCell.rsiTone .py{font-weight:800}
-.bedBoardCell.rsiTone{border-color:color-mix(in srgb, var(--rsi-tone) 35%, var(--line));background:color-mix(in srgb, var(--rsi-tone) 12%, #fafaf8)}
-.bedBoardCell.rsiTone .py{color:var(--rsi-tone)}
 .bedBoardLegend{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:8px;font-size:12px;color:var(--muted)}
 .bedBoardLegend i.swatch{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
 .bedBoardSectionTitle{margin:22px 0 8px;font-size:16px;letter-spacing:-.02em}
@@ -3690,32 +3689,36 @@ function bedBoardCell(stock, rank, dataDate){
   cell.append(nm,pr,pyEl);
   return cell;
 }
+function rsiBandLabel(rsi){
+  const v=Number(rsi);
+  if(v<=19)return '풀매수';
+  if(v<=30)return '강력매수';
+  if(v<=70)return '관망';
+  return '분할매도';
+}
 function rsiToneColor(rsi){
+  // 0=진한 빨강(매수) → 50=중립 → 100=진한 파랑(매도). 수치마다 진하기 연속 변화.
   const v=Math.max(0, Math.min(100, Number(rsi)));
   const mix=(a,b,t)=>Math.round(a+(b-a)*t);
-  const rgb=(r,g,b)=>'rgb('+r+', '+g+', '+b+')';
-  // 매수=빨강(진할수록 과매도), 매도=파랑(진할수록 과매수), 중립=슬레이트
-  if(v<=19){
-    const t=1-(v/19); // 0 → 가장 진한 빨강
-    return {color:rgb(mix(200,140,t), mix(70,18,t), mix(70,18,t)), label:'풀매수'};
+  const red=[198,32,40], mid=[120,128,140], blue=[28,78,196];
+  let r,g,b,t;
+  if(v<=50){
+    t=v/50;
+    r=mix(red[0],mid[0],t); g=mix(red[1],mid[1],t); b=mix(red[2],mid[2],t);
+  }else{
+    t=(v-50)/50;
+    r=mix(mid[0],blue[0],t); g=mix(mid[1],blue[1],t); b=mix(mid[2],blue[2],t);
   }
-  if(v<=30){
-    const t=1-((v-20)/10); // 20 → 더 진함, 30 → 연함
-    return {color:rgb(mix(232,210,t), mix(100,70,t), mix(80,55,t)), label:'강력매수'};
-  }
-  if(v<=70){
-    // 31→살짝 붉은 회색, 50 중립, 70→살짝 푸른 회색
-    const mid=50, span=19;
-    if(v<mid){
-      const t=(mid-v)/span; // toward buy hint
-      return {color:rgb(mix(148,180,t), mix(163,130,t), mix(184,140,t)), label:'관망'};
-    }
-    const t=(v-mid)/span;
-    return {color:rgb(mix(148,120,t), mix(163,150,t), mix(184,210,t)), label:'관망'};
-  }
-  // 71~100 분할매도: 71 연한 파랑 → 100 진한 파랑
-  const t=Math.min(1,(v-71)/29);
-  return {color:rgb(mix(90,30,t), mix(120,70,t), mix(200,160,t)), label:'분할매도'};
+  // 배경·테두리는 양 끝으로 갈수록 더 진하게
+  const strength=Math.min(1, Math.abs(v-50)/50);
+  const bgAlpha=0.10+0.28*strength;
+  const borderAlpha=0.35+0.45*strength;
+  return {
+    color:'rgb('+r+', '+g+', '+b+')',
+    bg:'rgba('+r+', '+g+', '+b+', '+bgAlpha.toFixed(3)+')',
+    border:'rgba('+r+', '+g+', '+b+', '+borderAlpha.toFixed(3)+')',
+    label:rsiBandLabel(v)
+  };
 }
 function rsiBoardCell(stock){
   const ok=stock&&stock.rsiOk&&stock.rsi!=null;
@@ -3724,23 +3727,26 @@ function rsiBoardCell(stock){
   if(ok){
     const rsi=Number(stock.rsi);
     const tone=rsiToneColor(rsi);
-    cell.style.setProperty('--rsi-tone', tone.color);
+    cell.style.background=tone.bg;
+    cell.style.borderColor=tone.border;
     cell.title=
       (stock.name||'')+
       ' · RSI '+bedFmt(rsi)+' ('+tone.label+')'+
       (stock.maGap!=null?' · 이격 '+bedFmt(Number(stock.maGap))+'%':'')+
       (stock.fromHigh!=null?' · 고점대비 '+bedFmt(Number(stock.fromHigh))+'%':'');
-  }else{
-    cell.title=stock?(stock.rsiError||stock.error||'RSI 없음'):'순위 데이터 없음';
+    const nm=node('span', stock.name||stock.symbol||'—');nm.className='nm';
+    const py=node('span', 'RSI '+bedFmt(rsi));py.className='py';py.style.color=tone.color;
+    const sub=node('span',
+      '이격 '+(stock.maGap!=null?bedFmt(Number(stock.maGap))+'%':'—')+
+      ' · 고점 '+(stock.fromHigh!=null?bedFmt(Number(stock.fromHigh))+'%':'—')
+    );sub.className='sub';
+    cell.append(nm,py,sub);
+    return cell;
   }
+  cell.title=stock?(stock.rsiError||stock.error||'RSI 없음'):'순위 데이터 없음';
   const nm=node('span', stock?(stock.name||stock.symbol||'—'):'—');nm.className='nm';
-  const py=node('span', ok?('RSI '+bedFmt(Number(stock.rsi))):'N/A');py.className='py';
-  const sub=node('span',
-    ok
-      ? ('이격 '+(stock.maGap!=null?bedFmt(Number(stock.maGap))+'%':'—')+
-         ' · 고점 '+(stock.fromHigh!=null?bedFmt(Number(stock.fromHigh))+'%':'—'))
-      : (stock&&stock.price!=null?('주가 '+bedFmt(Number(stock.price))):'—')
-  );sub.className='sub';
+  const py=node('span', 'N/A');py.className='py';
+  const sub=node('span', stock&&stock.price!=null?('주가 '+bedFmt(Number(stock.price))):'—');sub.className='sub';
   cell.append(nm,py,sub);
   return cell;
 }
