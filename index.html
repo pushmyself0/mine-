@@ -1392,6 +1392,96 @@ function route(){
   window.scrollTo(0,0);
 }
 
+/* ---------- insight archive (Mer checklist results) ---------- */
+const insightState={items:[],quizIdx:0,loading:null};
+function insightLoad(){
+  if(insightState.items.length)return Promise.resolve(insightState.items);
+  if(insightState.loading)return insightState.loading;
+  insightState.loading=fetch('insights/insights.json').then(r=>{
+    if(!r.ok)throw new Error('http '+r.status);
+    return r.json();
+  }).then(j=>{
+    insightState.items=Array.isArray(j.items)?j.items:[];
+    return insightState.items;
+  }).catch(()=>{insightState.items=[];return insightState.items})
+  .finally(()=>{insightState.loading=null});
+  return insightState.loading;
+}
+function renderInsightList(items){
+  const box=el('insightList'), count=el('insightCount');
+  if(!box)return;
+  box.replaceChildren();
+  if(count)count.textContent=items.length?items.length+'건 기록됨':'아직 올린 안목 기록이 없어요.';
+  items.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).forEach(it=>{
+    const card=document.createElement('div');card.className='insightCard';
+    card.append(node('h3',it.title||(it.paper+' '+it.date)));
+    const meta=node('p',(it.date||'')+' · '+(it.paper||'')+' · '+(it.author||''));
+    meta.className='insightMeta';card.append(meta);
+    if(it.disclaimer){const d=node('p',it.disclaimer);d.className='formNotice';card.append(d)}
+    if(it.five){
+      const ul=document.createElement('ul');
+      [
+        ['출발 사실',it.five.start],
+        ['연결 원리',it.five.link],
+        ['핵심 제약',it.five.constraint],
+        ['내 예상',it.five.prediction],
+        ['반증 조건',it.five.falsify]
+      ].forEach(([k,v])=>{
+        if(!v)return;
+        const li=document.createElement('li');
+        li.append(node('b',k+': '),document.createTextNode(v));
+        ul.append(li);
+      });
+      card.append(ul);
+    }else if(Array.isArray(it.summary)&&it.summary.length){
+      const ul=document.createElement('ul');
+      it.summary.forEach(s=>{const li=node('li',s);ul.append(li)});
+      card.append(ul);
+    }
+    if(it.bottleneck){const p=node('p','병목: '+it.bottleneck);p.className='entryText';card.append(p)}
+    if(it.nextBottleneck){const p=node('p','다음 병목: '+it.nextBottleneck);p.className='entryText';card.append(p)}
+    if(it.businessQ){const p=node('p','사업가: '+it.businessQ);p.className='plain';card.append(p)}
+    if(it.investorQ){const p=node('p','투자자: '+it.investorQ);p.className='plain';card.append(p)}
+    if(it.md){
+      const a=document.createElement('a');a.href=it.md;a.target='_blank';a.rel='noopener';a.textContent='전체 기록 열기';
+      a.style.display='inline-block';a.style.marginTop='8px';card.append(a);
+    }
+    box.append(card);
+  });
+}
+function insightQuizPool(items){
+  const pool=[];
+  items.forEach(it=>{
+    if(it.five){
+      pool.push({q:'출발 사실 — '+((it.title||it.date)+'에서 무엇이 달라졌나?'),a:it.five.start});
+      pool.push({q:'핵심 제약 — '+(it.title||it.date),a:it.five.constraint});
+      pool.push({q:'반증 조건 — '+(it.title||it.date),a:it.five.falsify});
+    }
+    if(it.prediction)pool.push({q:'내 예상 — '+(it.title||it.date),a:it.prediction});
+    if(it.bottleneck)pool.push({q:'병목 — '+(it.title||it.date),a:it.bottleneck});
+  });
+  return pool;
+}
+function renderInsightQuiz(){
+  const box=el('insightQuizBox'), q=el('insightQuizQ'), a=el('insightQuizA');
+  if(!box||!q)return;
+  const pool=insightQuizPool(insightState.items);
+  if(!pool.length){box.hidden=true;return}
+  box.hidden=false;
+  if(insightState.quizIdx>=pool.length)insightState.quizIdx=0;
+  const item=pool[insightState.quizIdx];
+  q.textContent=item.q;
+  if(a){a.hidden=true;a.textContent=item.a}
+}
+function openInsightPage(){
+  insightLoad().then(items=>{
+    renderInsightList(items);
+    renderInsightQuiz();
+  });
+}
+el('insightQuizReveal').onclick=()=>{const a=el('insightQuizA');if(a)a.hidden=false};
+el('insightQuizNext').onclick=()=>{insightState.quizIdx++;renderInsightQuiz()};
+
 function dictNorm(s){return String(s||'').toLowerCase().replace(/[\s\-·∙・.,()\/]/g,'')}
 function dictLoad(){
   if(!dictState.loading)dictState.loading=fetch('dictionary.json').then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(j=>{
