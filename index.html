@@ -988,17 +988,19 @@ button.photoThumb:hover{border-color:var(--blue)}
 <div id="volTabBed" hidden>
 <section>
   <h2>자동 수집 (로봇)</h2>
-  <p class="formNotice" style="margin-top:0">한국·미국 시총 상위 15개를 15행×2열(한국|미국)로 보여 줍니다. 칸을 누르면 아래 폼에 숫자가 들어갑니다. 평일 자동 갱신 · 목록은 <code>scripts/bed_watchlist.json</code>.</p>
+  <p class="formNotice" style="margin-top:0">로봇이 Yahoo에서 긁은 숫자로 BED를 계산한 <strong>같은 데이터</strong>입니다. 칸을 누르면 아래 기입란을 채우고 보고서도 저장합니다. 「전부 보고서 저장」은 성공한 종목을 한 번에 밑 목록으로 넣습니다.</p>
   <p id="bedAutoMeta" class="formNotice"></p>
   <div id="bedAutoList"></div>
   <p class="bedBoardLegend"><span>패리티 = 현재가÷적정가</span><span style="color:#0f7a3f">초록 &lt; 1 (쌈)</span><span style="color:#b45309">주황 &gt; 1 (비쌈)</span></p>
   <div class="volHistActs" style="margin-top:10px">
     <button type="button" id="bedAutoReload">전광판 다시 불러오기</button>
+    <button type="button" class="primary" id="bedAutoSaveAll">성공 종목 전부 보고서 저장</button>
   </div>
+  <p id="bedAutoSaveStatus" role="status" class="formNotice"></p>
 </section>
 <section>
   <h2>BED 적정주가 기입</h2>
-  <p class="formNotice" style="margin-top:0">ValuationSheet 산식: 적정주가 = BPS × (ROE ÷ r). r은 요구수익률에서 배당수익률에 따라 깎습니다. 적자·고성장주에는 맞지 않을 수 있습니다. 위 로봇 결과에서 ‘폼에 넣기’도 가능합니다.</p>
+  <p class="formNotice" style="margin-top:0">위 전광판과 산식은 같습니다. 전광판에서 고르면 여기가 자동으로 채워지고, 직접 숫자를 고쳐 저장할 수도 있습니다.</p>
   <form id="bedForm">
     <div class="formRow2">
       <label>평가일<input type="date" name="date" required></label>
@@ -3469,10 +3471,12 @@ function renderBedHistory(){
     card.append(meta,line,acts);box.append(card);
   });
 }
+let bedAutoCache=null;
 function fillBedFormFromAuto(stock){
   const f=el('bedForm');
   if(!f||!stock)return;
-  if(!f.elements.date.value)f.elements.date.value=todayStamp();
+  const dateStr=(bedAutoCache&&bedAutoCache.date)||todayStamp();
+  f.elements.date.value=dateStr;
   f.elements.ticker.value=stock.name||stock.symbol||'';
   f.elements.price.value=stock.price??'';
   f.elements.bps.value=stock.bps??'';
@@ -3482,11 +3486,10 @@ function fillBedFormFromAuto(stock){
   f.elements.req.value=stock.req??8;
   f.elements.note.value='자동수집 '+ (stock.symbol||'') + (stock.currency?' · '+stock.currency:'');
   setVolTab('bed');
-  f.scrollIntoView({behavior:'smooth',block:'start'});
 }
-function saveBedFromAuto(stock, dateStr){
-  if(document.body.classList.contains('viewer'))return;
-  if(!stock||!stock.ok)return;
+function saveBedFromAuto(stock, dateStr, quiet){
+  if(document.body.classList.contains('viewer'))return null;
+  if(!stock||!stock.ok)return null;
   const rec={
     id:makeId(),
     at:new Date().toISOString(),
@@ -3499,15 +3502,48 @@ function saveBedFromAuto(stock, dateStr){
     roe:Number(stock.roe),
     req:Number(stock.req||8),
     note:'자동수집 '+stock.symbol+(stock.currency?' · '+stock.currency:''),
+    symbol:stock.symbol||'',
     text:''
   };
   rec.text=buildBedReport(rec);
-  const list=readBedReports().filter(x=>!(x.date===rec.date&&x.ticker===rec.ticker&&x.note===rec.note));
+  const list=readBedReports().filter(x=>!(x.date===rec.date&&(x.symbol===rec.symbol||x.note===rec.note)));
   list.unshift(rec);
-  if(!saveBedReports(list))return;
-  showBedReport(rec);
+  if(!saveBedReports(list))return null;
+  if(!quiet){
+    showBedReport(rec);
+    renderBedHistory();
+    setVolTab('bed');
+  }
+  return rec;
+}
+function applyBedAutoToFormAndReport(stock, dateStr){
+  if(!stock||!stock.ok)return;
+  fillBedFormFromAuto(stock);
+  const rec=saveBedFromAuto(stock, dateStr, false);
+  const st=el('bedFormStatus');
+  if(st)st.textContent=rec?'전광판에서 기입·저장했어요. '+rec.ticker:'저장에 실패했어요.';
+  const form=el('bedForm');
+  if(form)form.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function saveAllBedFromAuto(){
+  const st=el('bedAutoSaveStatus');
+  if(document.body.classList.contains('viewer')){
+    if(st)st.textContent='읽기 전용에서는 저장할 수 없어요.';
+    return;
+  }
+  if(!bedAutoCache||!Array.isArray(bedAutoCache.stocks)){
+    if(st)st.textContent='먼저 전광판을 불러와 주세요.';
+    return;
+  }
+  const okList=bedAutoCache.stocks.filter(s=>s&&s.ok);
+  if(!okList.length){if(st)st.textContent='저장할 성공 종목이 없어요.';return}
+  let n=0, last=null;
+  okList.forEach(s=>{const r=saveBedFromAuto(s, bedAutoCache.date, true);if(r){n++;last=r}});
   renderBedHistory();
-  setVolTab('bed');
+  if(last)showBedReport(last);
+  if(st)st.textContent=n+'건을 아래 「저장한 BED 보고서」에 넣었어요. (같은 날짜·종목은 덮어씀)';
+  const hist=el('bedHistory');
+  if(hist)hist.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function bedBoardSlot(stocks, market, rank){
   return (stocks||[]).find(s=>String(s.market||'').toLowerCase()===market && Number(s.rank)===rank)||null;
@@ -3520,9 +3556,8 @@ function bedBoardCell(stock, rank, dataDate){
     const py=Number(stock.parity);
     if(Number.isFinite(py)&&py<1)cell.classList.add('cheap');
     else if(Number.isFinite(py)&&py>1)cell.classList.add('rich');
-    cell.title=(stock.name||'')+' · 패리티 '+(Number.isFinite(py)?bedFmt(py):'—')+' · 클릭하면 폼에 넣기';
-    cell.onclick=()=>fillBedFormFromAuto(stock);
-    cell.ondblclick=()=>saveBedFromAuto(stock, dataDate);
+    cell.title=(stock.name||'')+' · 패리티 '+(Number.isFinite(py)?bedFmt(py):'—')+' · 클릭: 아래 기입+보고서 저장';
+    cell.onclick=()=>applyBedAutoToFormAndReport(stock, dataDate);
   }else{
     cell.title=stock?(stock.error||'데이터 없음'):'순위 데이터 없음';
   }
@@ -3545,6 +3580,7 @@ async function loadBedAuto(){
     if(!res.ok)throw new Error('HTTP '+res.status);
     const data=await res.json();
     const stocks=Array.isArray(data.stocks)?data.stocks:[];
+    bedAutoCache=data;
     const ok=stocks.filter(s=>s&&s.ok).length;
     if(meta){
       meta.textContent=
@@ -3569,6 +3605,7 @@ async function loadBedAuto(){
   }
 }
 if(el('bedAutoReload'))el('bedAutoReload').onclick=()=>loadBedAuto();
+if(el('bedAutoSaveAll'))el('bedAutoSaveAll').onclick=()=>saveAllBedFromAuto();
 if(el('bedForm'))el('bedForm').onsubmit=e=>{
   e.preventDefault();
   if(document.body.classList.contains('viewer')){el('bedFormStatus').textContent='읽기 전용에서는 저장할 수 없어요.';return}
