@@ -238,6 +238,14 @@ dialog::backdrop{background:rgba(20,19,17,.45);backdrop-filter:blur(5px)}
 .volHistCard .meta{font-size:12.5px;color:var(--muted);margin:0 0 6px}
 .volHistCard .line{margin:0;font-size:14.5px;line-height:1.55}
 .volHistActs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.volChartWrap{margin:8px 0 4px;padding:14px 12px 8px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.volChartHead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.volChartHead h3{margin:0;font-size:15px}
+.volChartLegend{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:12px;color:var(--muted)}
+.volChartLegend span{display:inline-flex;align-items:center;gap:5px}
+.volChartLegend i{display:inline-block;width:14px;height:3px;border-radius:2px}
+.volChartCanvas{display:block;width:100%;height:auto;max-width:100%}
+.volChartEmpty{margin:0;padding:28px 8px;text-align:center;color:var(--muted);font-size:14px}
 @media(max-width:600px){.volStats{grid-template-columns:1fr}}
 .syncBtn{padding:3px 10px;font-size:12.5px;margin-left:6px}
 /* Study Calendar */
@@ -877,6 +885,23 @@ button.photoThumb:hover{border-color:var(--blue)}
     <div class="volStat" id="volStatStatus"><small>변동성 상태</small><strong>—</strong></div>
   </div>
   <pre class="volReport" id="volReport" hidden></pre>
+</section>
+<section>
+  <h2>VKOSPI 추이</h2>
+  <p class="formNotice" style="margin-top:0">날짜별로 기입한 종가를 이어 그립니다. 기준선: 평균≈20 · 고변동 30 · 비상 50.</p>
+  <div class="volChartWrap">
+    <div class="volChartHead">
+      <h3 id="volChartTitle">일별 VKOSPI</h3>
+      <div class="volChartLegend" aria-hidden="true">
+        <span><i style="background:#1d4ed8"></i>VKOSPI</span>
+        <span><i style="background:#64748b"></i>평균 20</span>
+        <span><i style="background:#b45309"></i>고변동 30</span>
+        <span><i style="background:#b42318"></i>비상 50</span>
+      </div>
+    </div>
+    <p id="volChartEmpty" class="volChartEmpty">아직 점이 없어요. 위에서 날짜·VKOSPI를 저장하면 여기에 추이가 쌓입니다.</p>
+    <canvas id="volChart" class="volChartCanvas" width="920" height="320" hidden></canvas>
+  </div>
 </section>
 <section>
   <h2>저장한 변동성 보고서</h2>
@@ -2904,12 +2929,90 @@ function showVolReport(rec){
   sEl.classList.toggle('warn',rec.vkospi>30&&rec.vkospi<=50);
   report.textContent=rec.text||buildVolReport(rec);
 }
+function volSeriesByDate(){
+  const map=new Map();
+  readVolReports().forEach(r=>{
+    if(!r||!r.date||!Number.isFinite(+r.vkospi))return;
+    const prev=map.get(r.date);
+    if(!prev||String(r.at||'')>=String(prev.at||''))map.set(r.date,{date:r.date,vkospi:+r.vkospi,at:r.at||''});
+  });
+  return [...map.values()].sort((a,b)=>a.date.localeCompare(b.date));
+}
+function renderVolChart(){
+  const canvas=el('volChart'), empty=el('volChartEmpty'), title=el('volChartTitle');
+  if(!canvas)return;
+  const series=volSeriesByDate();
+  if(title)title.textContent=series.length?'일별 VKOSPI · '+series.length+'거래일':'일별 VKOSPI';
+  if(!series.length){
+    canvas.hidden=true;
+    if(empty)empty.hidden=false;
+    return;
+  }
+  if(empty)empty.hidden=true;
+  canvas.hidden=false;
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  const cssW=canvas.clientWidth||920, cssH=320;
+  canvas.width=Math.round(cssW*dpr);canvas.height=Math.round(cssH*dpr);
+  const ctx=canvas.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const W=cssW,H=cssH;
+  const pad={t:18,r:16,b:42,l:44};
+  const plotW=W-pad.l-pad.r, plotH=H-pad.t-pad.b;
+  const vals=series.map(s=>s.vkospi);
+  let yMin=Math.min(15,...vals,20), yMax=Math.max(35,...vals,50);
+  if(yMax-yMin<10){yMin=Math.max(0,yMin-5);yMax=yMax+5}
+  const xAt=i=>pad.l+(series.length===1?plotW/2:(i/(series.length-1))*plotW);
+  const yAt=v=>pad.t+plotH*((yMax-v)/(yMax-yMin));
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+  // grid + ref lines
+  const refs=[[20,'#64748b','20'],[30,'#b45309','30'],[50,'#b42318','50']];
+  ctx.lineWidth=1;
+  for(let g=0;g<=4;g++){
+    const v=yMin+(yMax-yMin)*(g/4), y=yAt(v);
+    ctx.strokeStyle='#eceae4';ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke();
+    ctx.fillStyle='#8a867c';ctx.font='11px system-ui,sans-serif';ctx.textAlign='right';
+    ctx.fillText(v.toFixed(0),pad.l-6,y+3);
+  }
+  refs.forEach(([v,col,lab])=>{
+    if(v<yMin||v>yMax)return;
+    const y=yAt(v);
+    ctx.strokeStyle=col;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke();
+    ctx.setLineDash([]);ctx.fillStyle=col;ctx.font='11px system-ui,sans-serif';ctx.textAlign='left';
+    ctx.fillText(lab,W-pad.r-18,y-4);
+  });
+  // line
+  ctx.strokeStyle='#1d4ed8';ctx.lineWidth=2.2;ctx.lineJoin='round';ctx.lineCap='round';
+  ctx.beginPath();
+  series.forEach((s,i)=>{const x=xAt(i),y=yAt(s.vkospi);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});
+  ctx.stroke();
+  // points + labels
+  series.forEach((s,i)=>{
+    const x=xAt(i),y=yAt(s.vkospi);
+    ctx.fillStyle=s.vkospi>50?'#b42318':(s.vkospi>30?'#b45309':'#1d4ed8');
+    ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#5c5850';ctx.font='10.5px system-ui,sans-serif';ctx.textAlign='center';
+    const label=s.date.slice(5); // MM-DD
+    const step=series.length>14?Math.ceil(series.length/10):1;
+    if(i%step===0||i===series.length-1)ctx.fillText(label,x,H-14);
+  });
+  // latest badge
+  const last=series[series.length-1];
+  const lx=xAt(series.length-1), ly=yAt(last.vkospi);
+  ctx.fillStyle='#111827';ctx.font='12px system-ui,sans-serif';ctx.textAlign='left';
+  const tip=last.vkospi.toFixed(2);
+  const tw=ctx.measureText(tip).width;
+  const bx=Math.min(lx+8,W-pad.r-tw-10), by=Math.max(pad.t+4,ly-18);
+  ctx.fillStyle='rgba(255,255,255,.92)';ctx.fillRect(bx-4,by-11,tw+8,16);
+  ctx.fillStyle='#111827';ctx.fillText(tip,bx,by);
+}
 function renderVolHistory(){
   const box=el('volHistory'), count=el('volHistCount');
   if(!box)return;
   const list=readVolReports();
   if(count)count.textContent=list.length?list.length+'건 저장됨':'아직 저장된 보고서가 없어요.';
   box.replaceChildren();
+  renderVolChart();
   list.forEach(rec=>{
     const card=document.createElement('div');card.className='volHistCard';
     const meta=node('p',rec.date+' · '+rec.source+(rec.prev!=null?' · 전일 '+Number(rec.prev).toFixed(2):''));
@@ -2937,6 +3040,7 @@ function setVolTab(which){
   if(tabNwc)tabNwc.hidden=vk;
   if(btnVk)btnVk.setAttribute('aria-selected',vk?'true':'false');
   if(btnNwc)btnNwc.setAttribute('aria-selected',vk?'false':'true');
+  if(vk)setTimeout(renderVolChart,0);
 }
 function openVolPage(){
   const locked=document.body.classList.contains('viewer');
@@ -2980,13 +3084,17 @@ el('volForm').onsubmit=e=>{
     text:''
   };
   rec.text=buildVolReport(rec);
-  const list=readVolReports().filter(x=>!(x.date===rec.date&&Math.abs(x.vkospi-rec.vkospi)<1e-9));
+  // 하루 1점: 같은 날짜는 최신 기입으로 교체
+  const list=readVolReports().filter(x=>x.date!==rec.date);
   list.unshift(rec);
   if(!saveVolReports(list)){el('volFormStatus').textContent='저장 공간을 확인해 주세요.';return}
   showVolReport(rec);
   renderVolHistory();
   el('volFormStatus').textContent='저장했어요. '+rec.date+' · VKOSPI '+vkospi.toFixed(2);
 };
+window.addEventListener('resize',()=>{
+  if(el('volPage')&&!el('volPage').hidden&&el('volTabVk')&&!el('volTabVk').hidden)renderVolChart();
+});
 
 /* ---------- NWC / NCAV value report ---------- */
 const NWC_KEY='taste-nwc-v1';
