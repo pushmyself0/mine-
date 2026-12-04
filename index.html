@@ -962,8 +962,17 @@ button.photoThumb:hover{border-color:var(--blue)}
 </div>
 <div id="volTabBed" hidden>
 <section>
+  <h2>자동 수집 (로봇)</h2>
+  <p class="formNotice" style="margin-top:0">GitHub Actions가 평일마다 Yahoo Finance에서 시세·펀더멘털을 받아 <code>data/bed-auto.json</code>을 갱신합니다. 감시 종목은 <code>scripts/bed_watchlist.json</code>에서 바꿉니다.</p>
+  <p id="bedAutoMeta" class="formNotice"></p>
+  <div id="bedAutoList" class="volHistory"></div>
+  <div class="volHistActs" style="margin-top:10px">
+    <button type="button" id="bedAutoReload">자동 목록 다시 불러오기</button>
+  </div>
+</section>
+<section>
   <h2>BED 적정주가 기입</h2>
-  <p class="formNotice" style="margin-top:0">ValuationSheet 산식: 적정주가 = BPS × (ROE ÷ r). r은 요구수익률에서 배당수익률에 따라 깎습니다. 적자·고성장주에는 맞지 않을 수 있습니다.</p>
+  <p class="formNotice" style="margin-top:0">ValuationSheet 산식: 적정주가 = BPS × (ROE ÷ r). r은 요구수익률에서 배당수익률에 따라 깎습니다. 적자·고성장주에는 맞지 않을 수 있습니다. 위 로봇 결과에서 ‘폼에 넣기’도 가능합니다.</p>
   <form id="bedForm">
     <div class="formRow2">
       <label>평가일<input type="date" name="date" required></label>
@@ -3142,6 +3151,7 @@ function openVolPage(){
   renderVolHistory();
   renderNwcHistory();
   renderBedHistory();
+  loadBedAuto();
   const latest=readVolReports()[0];
   if(latest)showVolReport(latest);
   const latestN=readNwcReports()[0];
@@ -3432,6 +3442,99 @@ function renderBedHistory(){
     card.append(meta,line,acts);box.append(card);
   });
 }
+function fillBedFormFromAuto(stock){
+  const f=el('bedForm');
+  if(!f||!stock)return;
+  if(!f.elements.date.value)f.elements.date.value=todayStamp();
+  f.elements.ticker.value=stock.name||stock.symbol||'';
+  f.elements.price.value=stock.price??'';
+  f.elements.bps.value=stock.bps??'';
+  f.elements.eps.value=stock.eps??'';
+  f.elements.dps.value=stock.dps??0;
+  f.elements.roe.value=stock.roe??'';
+  f.elements.req.value=stock.req??8;
+  f.elements.note.value='자동수집 '+ (stock.symbol||'') + (stock.currency?' · '+stock.currency:'');
+  setVolTab('bed');
+  f.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function saveBedFromAuto(stock, dateStr){
+  if(document.body.classList.contains('viewer'))return;
+  if(!stock||!stock.ok)return;
+  const rec={
+    id:makeId(),
+    at:new Date().toISOString(),
+    date:dateStr||todayStamp(),
+    ticker:stock.name||stock.symbol,
+    price:Number(stock.price),
+    bps:Number(stock.bps),
+    eps:Number(stock.eps),
+    dps:Number(stock.dps||0),
+    roe:Number(stock.roe),
+    req:Number(stock.req||8),
+    note:'자동수집 '+stock.symbol+(stock.currency?' · '+stock.currency:''),
+    text:''
+  };
+  rec.text=buildBedReport(rec);
+  const list=readBedReports().filter(x=>!(x.date===rec.date&&x.ticker===rec.ticker&&x.note===rec.note));
+  list.unshift(rec);
+  if(!saveBedReports(list))return;
+  showBedReport(rec);
+  renderBedHistory();
+  setVolTab('bed');
+}
+async function loadBedAuto(){
+  const box=el('bedAutoList'), meta=el('bedAutoMeta');
+  if(!box)return;
+  box.replaceChildren();
+  if(meta)meta.textContent='자동 데이터를 불러오는 중…';
+  try{
+    const res=await fetch('data/bed-auto.json?ts='+Date.now());
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const data=await res.json();
+    const stocks=Array.isArray(data.stocks)?data.stocks:[];
+    if(meta){
+      meta.textContent=
+        (data.date||'—')+' 갱신 · 출처: '+(data.source||'Yahoo')+
+        ' · 성공 '+stocks.filter(s=>s&&s.ok).length+'/'+stocks.length+
+        (data.disclaimer?' · '+data.disclaimer:'');
+    }
+    if(!stocks.length){
+      box.append(Object.assign(node('p','아직 자동 수집 결과가 없어요.'),{className:'formNotice'}));
+      return;
+    }
+    stocks.forEach(stock=>{
+      const card=document.createElement('div');card.className='volHistCard';
+      const title=node('p',(stock.name||stock.symbol||'?')+' · '+(stock.symbol||''));
+      title.className='meta';
+      let line;
+      if(stock.ok){
+        line=node('p',
+          '주가 '+bedFmt(Number(stock.price))+
+          ' · 적정 '+(stock.fair!=null?bedFmt(Number(stock.fair),0):'—')+
+          ' · 패리티 '+(stock.parity!=null?bedFmt(Number(stock.parity)):'—')+
+          ' · 기대 '+(stock.expected!=null?bedPct(Number(stock.expected)):'—')+
+          ' · ROE '+bedFmt(Number(stock.roe))+'%'
+        );
+      }else{
+        line=node('p','수집 실패: '+(stock.error||'데이터 부족')+
+          (stock.price!=null?' (주가 '+bedFmt(Number(stock.price))+')':''));
+      }
+      line.className='line';
+      const acts=document.createElement('div');acts.className='volHistActs';
+      if(stock.ok){
+        acts.append(
+          button('폼에 넣기',()=>fillBedFormFromAuto(stock)),
+          button('보고서 저장',()=>saveBedFromAuto(stock, data.date))
+        );
+      }
+      card.append(title,line,acts);box.append(card);
+    });
+  }catch(err){
+    if(meta)meta.textContent='자동 데이터를 못 불러왔어요. 배포 후 data/bed-auto.json을 확인해 주세요.';
+    box.append(Object.assign(node('p','로봇 JSON이 아직 없거나 경로가 달라요.'),{className:'formNotice'}));
+  }
+}
+if(el('bedAutoReload'))el('bedAutoReload').onclick=()=>loadBedAuto();
 if(el('bedForm'))el('bedForm').onsubmit=e=>{
   e.preventDefault();
   if(document.body.classList.contains('viewer')){el('bedFormStatus').textContent='읽기 전용에서는 저장할 수 없어요.';return}
