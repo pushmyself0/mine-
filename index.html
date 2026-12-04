@@ -3724,13 +3724,7 @@ function applyBedAutoToFormAndReport(stock, dateStr){
   fillBedFormFromAuto(stock);
   const rec=saveBedFromAuto(stock, dateStr, false);
   const st=el('bedFormStatus');
-  if(!rec){if(st)st.textContent='저장에 실패했어요.';return}
-  if(st)st.textContent='전광판에서 기입·저장했어요. '+rec.ticker+' · PDF 만드는 중…';
-  downloadBedPdf(rec).then(()=>{
-    if(st)st.textContent='전광판에서 기입·저장했어요. '+rec.ticker+' · PDF도 내려받았어요.';
-  }).catch(()=>{
-    if(st)st.textContent='저장은 됐어요. PDF만 실패 — 목록의 PDF로 다시 받아 보세요.';
-  });
+  if(st)st.textContent=rec?'전광판에서 기입·저장했어요. '+rec.ticker+' · PDF는 목록의 PDF 버튼으로 받으세요.':'저장에 실패했어요.';
 }
 function saveAllBedFromAuto(){
   const st=el('bedAutoSaveStatus');
@@ -3951,12 +3945,7 @@ if(el('bedForm'))el('bedForm').onsubmit=e=>{
   if(!saveBedReports(list)){el('bedFormStatus').textContent='저장 공간을 확인해 주세요.';return}
   showBedReport(rec);
   renderBedHistory();
-  el('bedFormStatus').textContent='저장했어요. '+rec.ticker+' · '+rec.date+' · PDF를 만드는 중…';
-  downloadBedPdf(rec).then(()=>{
-    el('bedFormStatus').textContent='저장했어요. '+rec.ticker+' · '+rec.date+' · PDF도 내려받았어요.';
-  }).catch(()=>{
-    el('bedFormStatus').textContent='저장은 됐어요. PDF만 만들지 못했어요. 목록의 PDF 버튼으로 다시 받아 보세요.';
-  });
+  el('bedFormStatus').textContent='저장했어요. '+rec.ticker+' · '+rec.date+' · PDF는 아래 목록의 PDF 버튼으로 받으세요.';
 };
 if(el('rangePdfBtn'))el('rangePdfBtn').onclick=async()=>{
   const from=el('rangeFrom').value,to=el('rangeTo').value,status=el('rangePdfStatus'),btn=el('rangePdfBtn');
