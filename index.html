@@ -1073,6 +1073,7 @@ button.photoThumb:hover{border-color:var(--blue)}
     <button type="submit" class="primary">보고서 만들기 · 저장</button>
     <p id="bedFormStatus" role="status" class="formNotice"></p>
   </form>
+  <p id="bedStatMeta" class="formNotice" hidden></p>
   <div class="volStats" id="bedStats" hidden>
     <div class="volStat" id="bedStatFair"><small>적정주가</small><strong>—</strong></div>
     <div class="volStat" id="bedStatParity"><small>패리티 (현재/적정)</small><strong>—</strong></div>
@@ -3302,8 +3303,7 @@ function openVolPage(){
   if(latest)showVolReport(latest);
   const latestN=readNwcReports()[0];
   if(latestN)showNwcReport(latestN);
-  const latestB=readBedReports()[0];
-  if(latestB)showBedReport(latestB);
+  // 최근 보고서는 자동으로 띄우지 않음 — 저장/목록에서 열 때만 표시
 }
 el('volTabBtnVk').onclick=()=>setVolTab('vk');
 el('volTabBtnNwc').onclick=()=>setVolTab('nwc');
@@ -3543,9 +3543,17 @@ function buildBedReport(rec){
 }
 function showBedReport(rec){
   const c=calcBed(rec);
-  const stats=el('bedStats'), report=el('bedReport');
+  const stats=el('bedStats'), report=el('bedReport'), meta=el('bedStatMeta');
   if(!stats||!report)return;
   stats.hidden=false;report.hidden=false;
+  if(meta){
+    meta.hidden=false;
+    meta.textContent=
+      (rec.ticker||'종목 미상')+
+      (rec.date?' · '+rec.date:'')+
+      (rec.note?' · '+rec.note:'')+
+      ' — 저장한 기입 보고서 (전광판 실시간 값이 아님)';
+  }
   const fairEl=el('bedStatFair'), parEl=el('bedStatParity'), expEl=el('bedStatExp');
   fairEl.querySelector('strong').textContent=Number.isFinite(c.fair)?bedFmt(c.fair,0):'—';
   parEl.querySelector('strong').textContent=Number.isFinite(c.parity)?bedFmt(c.parity):'—';
