@@ -221,25 +221,24 @@ dialog::backdrop{background:rgba(20,19,17,.45);backdrop-filter:blur(5px)}
 .aiProgTop{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--blue);font-weight:650;margin-bottom:6px;gap:8px}
 .aiProgTrack{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden}
 .aiProgFill{height:100%;background:linear-gradient(90deg,var(--blue),#3952d4);border-radius:999px;transition:width .35s ease}
-/* Monthly 31-day ledger */
-.ledgerSummary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
-.ledgerStat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.ledgerStat small{display:block;font-size:12.5px;color:var(--muted)}
-.ledgerStat strong{display:block;margin-top:4px;font-size:19px;font-weight:750;letter-spacing:-.02em}
-.ledgerStat.inc strong{color:#15693b}
-.ledgerStat.exp strong{color:#b42318}
-.ledgerWrap{overflow-x:auto}
-.ledgerTbl{width:100%;border-collapse:collapse;font-size:14px}
-.ledgerTbl th{text-align:left;padding:10px 8px;border-bottom:2px solid var(--line);font-size:13px;color:var(--muted);font-weight:650;white-space:nowrap}
-.ledgerTbl td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
-.ledgerTbl td.dayCol{width:54px;font-weight:700;color:var(--muted);text-align:center;white-space:nowrap}
-.ledgerTbl tr.todayRow td.dayCol{color:var(--blue)}
-.ledgerTbl tr.dimRow{opacity:.42}
-.ledgerTbl input{margin:0;padding:7px 9px;font-size:13.5px;border-color:transparent;background:transparent;border-radius:6px}
-.ledgerTbl input:hover{border-color:#e2ddd2;background:#faf9f6}
-.ledgerTbl input:focus{border-color:var(--blue);background:#fff}
-.ledgerTbl input.num{text-align:right;font-variant-numeric:tabular-nums}
-@media(max-width:600px){.ledgerSummary{grid-template-columns:1fr}}
+/* VKOSPI volatility report */
+.volStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 18px}
+.volStat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.volStat small{display:block;font-size:12.5px;color:var(--muted)}
+.volStat strong{display:block;margin-top:4px;font-size:19px;font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.volStat.warn strong{color:#b45309}
+.volStat.alert strong{color:#b42318}
+.volReport{
+  margin:18px 0;padding:20px 22px;border:1px solid var(--line);border-radius:12px;
+  background:#fafaf8;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;line-height:1.65;
+  white-space:pre-wrap;letter-spacing:-.01em
+}
+.volHistory{display:grid;gap:10px;margin-top:12px}
+.volHistCard{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}
+.volHistCard .meta{font-size:12.5px;color:var(--muted);margin:0 0 6px}
+.volHistCard .line{margin:0;font-size:14.5px;line-height:1.55}
+.volHistActs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+@media(max-width:600px){.volStats{grid-template-columns:1fr}}
 .syncBtn{padding:3px 10px;font-size:12.5px;margin-left:6px}
 /* Study Calendar */
 .calBar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;flex-wrap:wrap}
@@ -404,6 +403,13 @@ dialog.pdfDlg .pdfBody img{display:block;width:100%;max-width:780px;height:auto;
 .baekRecGrid div{padding:10px 12px;background:#f7f5f0;border-radius:8px}
 .baekRecGrid b{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .baekRecGrid p{margin:0;font-size:13.5px;line-height:1.55;white-space:pre-wrap}
+.insightCard{border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 14px;background:#fff}
+.insightCard h3{margin:0 0 6px;font-family:var(--serif);font-size:18px}
+.insightMeta{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+.insightCard ul{margin:8px 0;padding-left:18px}
+.insightCard li{margin:4px 0;line-height:1.55}
+.insightQuiz{margin-top:18px;padding:16px;border-left:3px solid var(--blue);background:var(--blue-soft);border-radius:0 10px 10px 0}
+.insightQuiz h3{margin:0 0 8px;font-size:15px}
 .chipWrap{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .termChip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-size:13px;font-weight:600;border:0}
 .termChip button{border:0;background:transparent;padding:0 2px;color:var(--blue);font-weight:700;line-height:1}
@@ -519,9 +525,10 @@ button.photoThumb:hover{border-color:var(--blue)}
       <a href="#home" data-route="home">HOME</a>
       <a href="#study" data-route="study">수업과 과제</a>
       <a href="#museum" data-route="museum">박물관</a>
-      <a href="#money" data-route="money">경제 관념 다듬기</a>
+      <a href="#vol" data-route="vol">변동성 분석 보고서</a>
       <a href="#dictionary" data-route="dictionary">경제 사전</a>
       <a href="#baek" data-route="baek">백천귀해</a>
+      <a href="#insight" data-route="insight">안목 기록</a>
       <a href="#flow" data-route="flow">신문 요약 및 흐름 형성</a>
       <div class="railDivider" aria-hidden="true"></div>
       <button type="button" id="openDailyBtn" class="dailyTrigger">오늘의 경제용어</button>
@@ -541,9 +548,10 @@ button.photoThumb:hover{border-color:var(--blue)}
 <main id="home"><nav class="shelf" aria-label="카테고리 목록">
 <a class="magCard" href="#study"><div class="magMedia"><img src="images/study.jpg" alt="햇빛이 드는 책상 위 노트와 펜" loading="eager"></div><strong>수업과 과제</strong></a>
 <a class="magCard" href="#museum"><div class="magMedia"><img src="images/memo.jpg" alt="손글씨가 적힌 노트와 만년필" loading="eager"></div><strong>박물관</strong></a>
-<a class="magCard" href="#money"><div class="magMedia"><img src="images/money.jpg" alt="커튼 그림자가 진 의자 위 커피잔" loading="eager"></div><strong>경제 관념 다듬기</strong></a>
+<a class="magCard" href="#vol"><div class="magMedia"><img src="images/money.jpg" alt="커튼 그림자가 진 의자 위 커피잔" loading="eager"></div><strong>변동성 분석 보고서</strong></a>
 <a class="magCard" href="#dictionary"><div class="magMedia"><img src="images/dictionary.jpg" alt="신문과 노트, 커피가 놓인 나무 테이블" loading="eager"></div><strong>경제 사전</strong></a>
 <a class="magCard" href="#baek"><div class="magMedia"><img src="images/baek.jpg" alt="약병과 알약이 놓인 흰색 배경" loading="eager"></div><strong>백천귀해</strong></a>
+<a class="magCard" href="#insight"><div class="magMedia"><img src="images/money.jpg" alt="커튼 그림자가 진 의자 위 커피잔" loading="eager"></div><strong>안목 기록</strong></a>
 <a class="magCard" href="#flow"><div class="magMedia"><img src="images/flow.jpg" alt="커피잔과 펼쳐진 신문" loading="eager"></div><strong>신문 요약 및 흐름 형성</strong></a>
 </nav>
 <section class="homeBaek" id="homeBaek" aria-label="백천귀해 오늘의 약 특징" hidden>
@@ -770,6 +778,23 @@ button.photoThumb:hover{border-color:var(--blue)}
 </section>
 </div>
 </main>
+<main id="insightPage" hidden>
+<h1>안목 기록</h1>
+<p class="intro">신문은 밖에서(나·Cursor·GPT) 메르 체크리스트·사업가/투자자 안목으로 분석하고, 결과만 여기에 쌓습니다. 홈은 엔진이 아니라 기록·퀴즈 판입니다.</p>
+<section>
+  <p id="insightCount" class="formNotice"></p>
+  <div id="insightList"></div>
+  <div class="insightQuiz" id="insightQuizBox" hidden>
+    <h3>쌓인 기록으로 퀴즈</h3>
+    <p id="insightQuizQ" class="entryText"></p>
+    <div class="baekActions">
+      <button type="button" id="insightQuizReveal" class="primary">답 보기</button>
+      <button type="button" id="insightQuizNext">다른 문제</button>
+    </div>
+    <p id="insightQuizA" class="plain" hidden></p>
+  </div>
+</section>
+</main>
 <main id="newsPage" hidden>
 <h1>신문 요약 및 흐름 형성</h1>
 <div class="dictTabs" role="tablist" aria-label="신문 요약 보기 전환">
@@ -883,29 +908,34 @@ button.photoThumb:hover{border-color:var(--blue)}
 <p id="museumStatus" role="status" class="formNotice"></p>
 <div id="museumGrid" class="museumGrid"></div>
 </main>
-<main id="moneyPage" hidden>
-<h1>경제 관념 다듬기</h1>
+<main id="volPage" hidden>
+<h1>변동성 분석 보고서</h1>
+<p class="intro">VKOSPI 종가를 기입하면 PDF 산식(월간 / 3.26 · 일간 / 15.8 · 손실한도 100억)으로 아침 변동성 보고서를 만듭니다. 출처는 KRX를 우선합니다.</p>
 <section>
-  <div class="calBar">
-    <h2 id="ledgerMonthLabel"></h2>
-    <div class="calNav">
-      <button type="button" id="ledgerPrev">← 이전 달</button>
-      <button type="button" id="ledgerToday">이번 달</button>
-      <button type="button" id="ledgerNext">다음 달 →</button>
+  <h2>오늘 기입</h2>
+  <form id="volForm">
+    <div class="formRow2">
+      <label>자료일<input type="date" name="date" required></label>
+      <label>출처<input name="source" value="KRX" maxlength="40" required></label>
     </div>
+    <div class="formRow2">
+      <label>VKOSPI 종가<input type="number" name="vkospi" step="0.01" min="0.01" placeholder="예: 32.6" required></label>
+      <label>직전 거래일 종가 (선택)<input type="number" name="prev" step="0.01" min="0" placeholder="없으면 비움"></label>
+    </div>
+    <button type="submit" class="primary">보고서 만들기 · 저장</button>
+    <p id="volFormStatus" role="status" class="formNotice"></p>
+  </form>
+  <div class="volStats" id="volStats" hidden>
+    <div class="volStat" id="volStatMonthly"><small>월간 예상 변동폭</small><strong>—</strong></div>
+    <div class="volStat" id="volStatDaily"><small>일간 예상 변동폭</small><strong>—</strong></div>
+    <div class="volStat" id="volStatStatus"><small>변동성 상태</small><strong>—</strong></div>
   </div>
-  <div class="ledgerSummary">
-    <div class="ledgerStat inc"><small>이번 달 수입</small><strong id="ledgerIncSum">0원</strong></div>
-    <div class="ledgerStat exp"><small>이번 달 지출</small><strong id="ledgerExpSum">0원</strong></div>
-    <div class="ledgerStat"><small>잔액 (수입 − 지출)</small><strong id="ledgerNetSum">0원</strong></div>
-  </div>
-  <div class="ledgerWrap">
-    <table class="ledgerTbl" aria-label="월별 수입·지출·비고 표">
-      <thead><tr><th style="text-align:center">일</th><th style="text-align:right">수입 (원)</th><th style="text-align:right">지출 (원)</th><th>비고</th></tr></thead>
-      <tbody id="ledgerBody"></tbody>
-    </table>
-  </div>
-  <p id="ledgerStatus" role="status" class="formNotice" style="margin-top:12px"></p>
+  <pre class="volReport" id="volReport" hidden></pre>
+</section>
+<section>
+  <h2>저장한 보고서</h2>
+  <p id="volHistCount" class="formNotice"></p>
+  <div id="volHistory" class="volHistory"></div>
 </section>
 </main>
 <main id="study" hidden><small id="stamp"></small><h1>수업과 과제</h1>
@@ -993,27 +1023,6 @@ el('parse').onclick=()=>{
 function calendar(id,title,date,lead,repeat){const utc=d=>d.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';const safe=title.replaceAll('\\','\\\\').replaceAll(',','\\,').replaceAll(';','\\;').replace(/[\r\n]/g,' ');const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Campus Note//KO','BEGIN:VEVENT','UID:'+id+'@campus-note','DTSTAMP:'+utc(new Date()),'DTSTART:'+utc(date),'SUMMARY:'+safe];if(repeat)lines.push('RRULE:FREQ=DAILY');lines.push('BEGIN:VALARM','TRIGGER:-PT'+lead+'M','ACTION:DISPLAY','DESCRIPTION:'+safe,'END:VALARM','END:VEVENT','END:VCALENDAR');const url=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}));const a=node('a','');a.href=url;a.download='campus-note.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);notice.textContent='다운로드한 일정을 캘린더 앱에 추가하고 알림 시간을 확인하세요.'}
 function dailyCalendar(){if(!daily.value)return;state.daily=daily.value;save();const date=new Date(),[h,m]=state.daily.split(':').map(Number);date.setHours(h,m,0,0);if(date<=new Date())date.setDate(date.getDate()+1);calendar('daily-check','Canvas 새 공지 확인',date,0,true)}
 render();
-const journalTypes={
- money:{title:'경제 관념 다듬기',fields:[['무엇에 썼나요?','text'],['금액 (원)','number'],['쓰고 나서 어땠나요?','textarea']]}
-};
-function readEntries(type){return JSON.parse(localStorage.getItem('taste-log-'+type)||'[]')}
-function showEntries(type){
- const list=el('records');list.replaceChildren();
- for(const entry of readEntries(type)){
- const box=node('section','');box.append(node('small',dateText(new Date(entry.at))));
- const values=entry.values;const title=node('h3',values[0]);title.className='entryText';box.append(title);
- if(type==='money'){const note=node('p',values[2]);note.className='entryText';box.append(node('b',Number(values[1]).toLocaleString('ko-KR')+'원'),note)}
- list.append(box)}
- if(!list.children.length)list.append(node('p','아직 기록이 없어요.'));
-}
-function openJournal(type){const config=journalTypes[type], form=el('journalForm');form.replaceChildren();el('journalTitle').textContent=config.title;el('journalStatus').textContent='';
- config.fields.forEach(([caption,kind],i)=>{const label=node('label',caption),field=document.createElement(kind==='textarea'?'textarea':'input');
- if(kind!=='textarea')field.type=kind;field.required=true;field.name='field'+i;
- if(kind==='number'){field.min=(type==='exercise'&&i>=2)?'1':'0';field.step=(type==='exercise'&&i===1)?'any':'1'}label.append(field);form.append(label)});
- const submit=node('button','기록 저장');form.append(submit);
- form.onsubmit=e=>{e.preventDefault();const values=config.fields.map((_,i)=>form.elements['field'+i].value.trim());if(values.some(v=>!v))return;
- try{const entries=readEntries(type);entries.unshift({at:new Date().toISOString(),values});localStorage.setItem('taste-log-'+type,JSON.stringify(entries));form.reset();showEntries(type);el('journalStatus').textContent='저장했어요.'}catch{el('journalStatus').textContent='기록을 저장하지 못했어요. 브라우저 저장 공간을 확인하세요.'}};
- showEntries(type)}
 function localDate(value){const d=new Date(value);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 const routineKey='taste-daily-routines',readRoutines=()=>JSON.parse(localStorage.getItem(routineKey)||'[]');
 function saveRoutines(items){localStorage.setItem(routineKey,JSON.stringify(items));renderRoutines()}
@@ -1305,25 +1314,27 @@ function openNewsPage(){
 
 function route(){
   const raw=location.hash.slice(1),
-    k=raw==='memo'?'museum':raw,
-    isMoney=k==='money',
+    k=raw==='memo'?'museum':(raw==='money'?'vol':raw),
+    isVol=k==='vol'||k==='vkospi',
     isDict=k==='dictionary',
     isBaek=k==='baek',
+    isInsight=k==='insight',
     isNews=k==='flow'||k==='news',
     isMuseum=k==='museum',
-    isHome=k!=='study'&&!isMuseum&&!isMoney&&!isDict&&!isBaek&&!isNews;
+    isHome=k!=='study'&&!isMuseum&&!isVol&&!isDict&&!isBaek&&!isInsight&&!isNews;
   if(k==='study'){renderRoutines();renderStudyCal()}
   el('home').hidden=!isHome;
   document.body.classList.toggle('is-home',isHome);
   el('study').hidden=k!=='study';
   el('museum').hidden=!isMuseum;
-  el('moneyPage').hidden=!isMoney;
+  if(el('volPage'))el('volPage').hidden=!isVol;
   el('subTopBar').hidden=isHome;
   el('backHome').hidden=isHome;
   el('dictionary').hidden=!isDict;
   el('baekPage').hidden=!isBaek;
+  if(el('insightPage'))el('insightPage').hidden=!isInsight;
   el('newsPage').hidden=!isNews;
-  const active=isHome?'home':(isNews?'flow':k);
+  const active=isHome?'home':(isNews?'flow':(isVol?'vol':k));
   document.querySelectorAll('.railNav a[data-route]').forEach(a=>{
     if(a.dataset.route===active)a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
@@ -1333,10 +1344,11 @@ function route(){
     dictStart();
   }
   if(isBaek)openBaekPage();
+  if(isInsight)openInsightPage();
   if(isHome)homeBaekRender();
   if(isNews)openNewsPage();
   if(isMuseum)renderMuseum();
-  if(isMoney)renderLedger();
+  if(isVol)openVolPage();
   window.scrollTo(0,0);
 }
 
@@ -2602,67 +2614,130 @@ function renderMuseum(){
   });
 }
 
-/* ---------- Monthly 31-Day Ledger (경제 관념 다듬기) ---------- */
-const LEDGER_KEY='taste-ledger-v1';
-const ledgerState={year:new Date().getFullYear(),month:new Date().getMonth()};
-function ledgerYm(){return ledgerState.year+'-'+String(ledgerState.month+1).padStart(2,'0')}
-function readLedgerAll(){const v=readJsonStore(LEDGER_KEY,{});return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}
-function ledgerNum(v){const n=Number(String(v||'').replace(/[^0-9]/g,''));return Number.isFinite(n)?n:0}
-function updateLedgerTotals(rows){
-  let inc=0,exp=0;
-  Object.values(rows||{}).forEach(r=>{if(r){inc+=ledgerNum(r.inc);exp+=ledgerNum(r.exp)}});
-  el('ledgerIncSum').textContent=inc.toLocaleString('ko-KR')+'원';
-  el('ledgerExpSum').textContent=exp.toLocaleString('ko-KR')+'원';
-  const net=inc-exp;
-  el('ledgerNetSum').textContent=(net>0?'+':'')+net.toLocaleString('ko-KR')+'원';
+/* ---------- VKOSPI volatility report ---------- */
+const VOL_KEY='taste-vkospi-v1';
+function readVolReports(){
+  const v=readJsonStore(VOL_KEY,[]);
+  return Array.isArray(v)?v:[];
 }
-function renderLedger(){
-  const tbody=el('ledgerBody');if(!tbody)return;
-  tbody.replaceChildren();
-  const y=ledgerState.year,m=ledgerState.month,ym=ledgerYm();
-  el('ledgerMonthLabel').textContent=y+'년 '+(m+1)+'월';
-  const daysInMonth=new Date(y,m+1,0).getDate();
-  const today=todayStamp();
-  const all=readLedgerAll();
-  const rows=all[ym]&&typeof all[ym]==='object'?all[ym]:{};
-  const locked=document.body.classList.contains('viewer');
-  updateLedgerTotals(rows);
-  for(let d=1;d<=31;d++){
-    const tr=document.createElement('tr');
-    const ds=ym+'-'+String(d).padStart(2,'0');
-    if(ds===today)tr.className='todayRow';
-    else if(d>daysInMonth)tr.className='dimRow';
-    const tdDay=node('td',d+'일');tdDay.className='dayCol';
-    const rec=rows[String(d)]||{inc:'',exp:'',note:''};
-    const saveCell=(field,val)=>{
-      const curAll=readLedgerAll();
-      if(!curAll[ym]||typeof curAll[ym]!=='object')curAll[ym]={};
-      const r=curAll[ym][String(d)]||{inc:'',exp:'',note:''};
-      r[field]=val;
-      if(!r.inc&&!r.exp&&!r.note)delete curAll[ym][String(d)];else curAll[ym][String(d)]=r;
-      writeJsonStore(LEDGER_KEY,curAll);
-      updateLedgerTotals(curAll[ym]);
-      el('ledgerStatus').textContent='자동 저장됨';
-    };
-    const mkNum=(field,ph)=>{
-      const td=document.createElement('td');
-      const inp=document.createElement('input');inp.type='text';inp.inputMode='numeric';inp.className='num';
-      inp.placeholder=ph;inp.value=rec[field]?ledgerNum(rec[field]).toLocaleString('ko-KR'):'';
-      inp.disabled=locked;
-      inp.onfocus=()=>{if(inp.value)inp.value=String(ledgerNum(inp.value)||'')};
-      inp.onblur=()=>{const n=ledgerNum(inp.value);inp.value=n?n.toLocaleString('ko-KR'):'';saveCell(field,n?String(n):'')};
-      inp.oninput=()=>{const n=ledgerNum(inp.value);const copy={...rows,[String(d)]:{...(rows[String(d)]||{}),[field]:n?String(n):''}};updateLedgerTotals(copy)};
-      td.append(inp);return td;
-    };
-    const tdNote=document.createElement('td');
-    const noteInp=document.createElement('input');noteInp.type='text';noteInp.maxLength=120;
-    noteInp.placeholder='비고';noteInp.value=rec.note||'';noteInp.disabled=locked;
-    noteInp.onchange=()=>saveCell('note',noteInp.value.trim());
-    tdNote.append(noteInp);
-    tr.append(tdDay,mkNum('inc','0'),mkNum('exp','0'),tdNote);
-    tbody.append(tr);
+function saveVolReports(list){return writeJsonStore(VOL_KEY,list)}
+function volStatusLabel(v){
+  if(v>50)return '비상 구간';
+  if(v>30)return '고변동 구간';
+  if(Math.abs(v-20)<=5)return '평시 기준 부근';
+  return v<20?'평시보다 낮음':'평시보다 높음(고변동 미만)';
+}
+function buildVolReport({vkospi,date,prev,source}){
+  const monthly=vkospi/3.26, daily=vkospi/15.8;
+  const monthlyLimit=100/(monthly/100), dailyLimit=100/(daily/100);
+  const st=volStatusLabel(vkospi);
+  let delta='전 거래일 대비: (미기입)';
+  if(prev!=null&&Number.isFinite(prev)){
+    const d=vkospi-prev, sign=d>=0?'+':'';
+    delta='전 거래일 대비: '+sign+d.toFixed(2)+'pt (직전 '+prev.toFixed(2)+')';
   }
+  const fmt=n=>n.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  return [
+    'PROJECT INVESTMENT  /  VKOSPI',
+    '아침 변동성 보고서',
+    '자료일: '+date+'  |  출처: '+source,
+    '',
+    '01  입력',
+    'VKOSPI 종가: '+vkospi.toFixed(2),
+    delta,
+    '',
+    '02  예상 변동폭 (±, 약 2/3 범위 해석)',
+    '월간: ±'+monthly.toFixed(2)+'%  (= '+vkospi.toFixed(2)+' / 3.26)',
+    '일간: ±'+daily.toFixed(2)+'%  (= '+vkospi.toFixed(2)+' / 15.8)',
+    '',
+    '03  변동성 상태',
+    '판단: '+st,
+    '기준 — 평균≈20 / 고변동>30 / 비상>50(우선)',
+    '',
+    '04  가상 위험예산 투자한도 (손실한도 100억원)',
+    '월간 한도: '+fmt(monthlyLimit)+'억원',
+    '일간 한도: '+fmt(dailyLimit)+'억원',
+    '※ 변동성↑ → 한도↓. 실제 외국인 한도가 아닌 사용자 정의 모형.',
+    '',
+    '05  해석 한계',
+    '매수·매도 신호로 단독 확정하지 않음.',
+    '변동폭은 정규분포 가정 해석이며 실제 수익률 범위를 보장하지 않음.'
+  ].join('\n');
 }
+function showVolReport(rec){
+  const monthly=rec.vkospi/3.26, daily=rec.vkospi/15.8, st=volStatusLabel(rec.vkospi);
+  const stats=el('volStats'), report=el('volReport');
+  if(!stats||!report)return;
+  stats.hidden=false;report.hidden=false;
+  const mEl=el('volStatMonthly'), dEl=el('volStatDaily'), sEl=el('volStatStatus');
+  mEl.querySelector('strong').textContent='±'+monthly.toFixed(2)+'%';
+  dEl.querySelector('strong').textContent='±'+daily.toFixed(2)+'%';
+  sEl.querySelector('strong').textContent=st;
+  sEl.classList.toggle('alert',rec.vkospi>50);
+  sEl.classList.toggle('warn',rec.vkospi>30&&rec.vkospi<=50);
+  report.textContent=rec.text||buildVolReport(rec);
+}
+function renderVolHistory(){
+  const box=el('volHistory'), count=el('volHistCount');
+  if(!box)return;
+  const list=readVolReports();
+  if(count)count.textContent=list.length?list.length+'건 저장됨':'아직 저장된 보고서가 없어요.';
+  box.replaceChildren();
+  list.forEach(rec=>{
+    const card=document.createElement('div');card.className='volHistCard';
+    const meta=node('p',rec.date+' · '+rec.source+(rec.prev!=null?' · 전일 '+Number(rec.prev).toFixed(2):''));
+    meta.className='meta';
+    const line=node('p','VKOSPI '+Number(rec.vkospi).toFixed(2)+' · '+volStatusLabel(rec.vkospi)+
+      ' · 월 ±+(rec.vkospi/3.26).toFixed(2)+'% · 일 ±'+(rec.vkospi/15.8).toFixed(2)+'%');
+    line.className='line';
+    const acts=document.createElement('div');acts.className='volHistActs';
+    acts.append(
+      button('보고서 보기',()=>showVolReport(rec)),
+      button('삭제',()=>{
+        if(!confirm('이 보고서를 삭제할까요?'))return;
+        saveVolReports(readVolReports().filter(x=>x.id!==rec.id));
+        renderVolHistory();
+      })
+    );
+    card.append(meta,line,acts);box.append(card);
+  });
+}
+function openVolPage(){
+  const f=el('volForm');
+  if(f&&!f.elements.date.value)f.elements.date.value=todayStamp();
+  const locked=document.body.classList.contains('viewer');
+  if(f){
+    [...f.elements].forEach(inp=>{if(inp.tagName==='BUTTON')inp.disabled=locked;else if('disabled' in inp)inp.disabled=locked});
+  }
+  renderVolHistory();
+  const latest=readVolReports()[0];
+  if(latest)showVolReport(latest);
+}
+el('volForm').onsubmit=e=>{
+  e.preventDefault();
+  if(document.body.classList.contains('viewer')){el('volFormStatus').textContent='읽기 전용에서는 저장할 수 없어요.';return}
+  const f=e.target.elements;
+  const vkospi=Number(f.vkospi.value), prevRaw=f.prev.value.trim();
+  const prev=prevRaw===''?null:Number(prevRaw);
+  if(!Number.isFinite(vkospi)||vkospi<=0){el('volFormStatus').textContent='VKOSPI를 확인해 주세요.';return}
+  if(prev!=null&&(!Number.isFinite(prev)||prev<0)){el('volFormStatus').textContent='직전 종가를 확인해 주세요.';return}
+  const rec={
+    id:makeId(),
+    at:new Date().toISOString(),
+    date:f.date.value,
+    source:(f.source.value||'KRX').trim()||'KRX',
+    vkospi,
+    prev,
+    text:''
+  };
+  rec.text=buildVolReport(rec);
+  const list=readVolReports().filter(x=>!(x.date===rec.date&&Math.abs(x.vkospi-rec.vkospi)<1e-9));
+  list.unshift(rec);
+  if(!saveVolReports(list)){el('volFormStatus').textContent='저장 공간을 확인해 주세요.';return}
+  showVolReport(rec);
+  renderVolHistory();
+  el('volFormStatus').textContent='저장했어요. '+rec.date+' · VKOSPI '+vkospi.toFixed(2);
+};
 el('rangePdfBtn').onclick=async()=>{
   const from=el('rangeFrom').value,to=el('rangeTo').value,status=el('rangePdfStatus'),btn=el('rangePdfBtn');
   if(!from||!to||from>to){status.textContent='시작 날짜와 끝 날짜를 확인해 주세요.';return}
@@ -2676,9 +2751,6 @@ el('rangePdfBtn').onclick=async()=>{
   }catch{status.textContent='PDF를 만들지 못했어요. 잠시 뒤 다시 시도해 주세요.'}
   finally{btn.disabled=false}
 };
-el('ledgerPrev').onclick=()=>{ledgerState.month--;if(ledgerState.month<0){ledgerState.month=11;ledgerState.year--}renderLedger()};
-el('ledgerNext').onclick=()=>{ledgerState.month++;if(ledgerState.month>11){ledgerState.month=0;ledgerState.year++}renderLedger()};
-el('ledgerToday').onclick=()=>{const n=new Date();ledgerState.year=n.getFullYear();ledgerState.month=n.getMonth();renderLedger()};
 
 el('exportArchiveBtn').onclick=async()=>{
   const status=el('backupStatus');status.textContent='백업 파일을 만드는 중이에요…';
