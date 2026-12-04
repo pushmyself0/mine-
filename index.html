@@ -378,6 +378,11 @@ dialog.pdfDlg .pdfBody img{display:block;width:100%;max-width:780px;height:auto;
 .artDel{font-size:12px;padding:3px 8px;color:var(--muted)}
 .artDel:hover{color:#b42318;border-color:#b42318}
 .formRow2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.formRowOne{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end}
+.formRowOne label{min-width:0}
+.formRowOne input{width:100%;box-sizing:border-box}
+@media(max-width:900px){.formRowOne{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.formRowOne{grid-template-columns:1fr 1fr}}
 .formNotice{display:block;margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.5}
 .dictFormBox{margin-top:16px;background:#fafaf8;padding:16px 18px;border:1px solid var(--line);border-radius:8px}
 #dictionary textarea,#newsPage textarea,#baekPage textarea{width:100%;min-height:86px;display:block}
@@ -963,20 +968,18 @@ button.photoThumb:hover{border-color:var(--blue)}
   <h2>기업 순운전자본 기입</h2>
   <p class="formNotice" style="margin-top:0">단위: 억 원. NWC = 유동자산 − 유동부채 · NCAV = 유동자산 − 총부채 · 그레이엄 기준: 시가총액/NCAV ≤ 2/3 (NCAV 양수일 때).</p>
   <form id="nwcForm">
-    <div class="formRow2">
+    <div class="formRowOne">
       <label>자료일<input type="date" name="date" required></label>
-      <label>기업명<input name="company" placeholder="예: OO전자" maxlength="80" required></label>
+      <label>기업명<input name="company" placeholder="OO전자" maxlength="80" required></label>
+      <label>유동자산(억)<input type="number" name="ca" step="0.01" placeholder="1000" required></label>
+      <label>유동부채(억)<input type="number" name="cl" step="0.01" placeholder="200" required></label>
+      <label>비유동부채(억)<input type="number" name="ncl" step="0.01" placeholder="200" required></label>
+      <label>시가총액(억)<input type="number" name="mcap" step="0.01" placeholder="350" required></label>
     </div>
-    <div class="formRow2">
-      <label>유동자산 (억 원)<input type="number" name="ca" step="0.01" placeholder="예: 1000" required></label>
-      <label>시가총액 (억 원)<input type="number" name="mcap" step="0.01" placeholder="예: 350" required></label>
+    <div class="volHistActs" style="margin-top:12px;align-items:center">
+      <label style="flex:1;min-width:180px">출처 · 메모 (선택)<input name="note" placeholder="공시·사업보고서 연도 등" maxlength="160"></label>
+      <button type="submit" class="primary">보고서 만들기 · 저장</button>
     </div>
-    <div class="formRow2">
-      <label>유동부채 (억 원)<input type="number" name="cl" step="0.01" placeholder="예: 200" required></label>
-      <label>비유동부채 (억 원)<input type="number" name="ncl" step="0.01" placeholder="예: 200" required></label>
-    </div>
-    <label>출처 · 메모 (선택)<input name="note" placeholder="공시·사업보고서 연도 등" maxlength="160"></label>
-    <button type="submit" class="primary">보고서 만들기 · 저장</button>
     <p id="nwcFormStatus" role="status" class="formNotice"></p>
   </form>
   <div class="volStats" id="nwcStats" hidden>
