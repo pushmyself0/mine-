@@ -251,6 +251,9 @@ dialog::backdrop{background:rgba(20,19,17,.45);backdrop-filter:blur(5px)}
 .volTermList li{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
 .volTermList strong{display:block;font-size:14.5px;margin:0 0 4px;letter-spacing:-.02em}
 .volTermList span{display:block;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.volTermList span+span{margin-top:6px;color:var(--ink)}
+.volTermList .volTermDef{color:var(--muted)}
+.volTermList .volTermEasy{color:var(--ink)}
 .volTermList code{font-size:12.5px;color:var(--ink);background:var(--bg);padding:1px 5px;border-radius:4px}
 .syncBtn{padding:3px 10px;font-size:12.5px;margin-left:6px}
 /* Study Calendar */
@@ -950,13 +953,14 @@ button.photoThumb:hover{border-color:var(--blue)}
 </section>
 <section>
   <h2>이 카테고리 용어</h2>
+  <p class="formNotice" style="margin-top:0">식당 하나를 운영한다고 치면 이렇게 읽으면 됩니다.</p>
   <ul class="volTermList">
-    <li><strong>유동자산</strong><span>1년 안에 현금화할 수 있는 자산(현금·매출채권·재고 등).</span></li>
-    <li><strong>유동부채</strong><span>1년 안에 갚아야 할 부채.</span></li>
-    <li><strong>비유동부채</strong><span>1년 뒤에 갚는 장기 부채.</span></li>
-    <li><strong>NWC (순운전자본)</strong><span><code>유동자산 − 유동부채</code>. 단기 지급 능력·유동성 지표.</span></li>
-    <li><strong>NCAV (순유동자산가치)</strong><span><code>유동자산 − 총부채</code>. 비유동자산을 빼고 보는 보수적 자산가치.</span></li>
-    <li><strong>시가총액 / NCAV ≤ 2/3</strong><span>그레이엄식 넷넷 가격 기준. NCAV가 양수일 때만 의미 있음.</span></li>
+    <li><strong>유동자산</strong><span class="volTermDef">정의: 1년 안에 현금화할 수 있는 자산(현금·매출채권·재고 등).</span><span class="volTermEasy">식당 비유: 금고 현금 + 외상값 받을 돈 + 냉장고 식재료처럼, 금방 돈으로 바꿀 수 있는 것.</span></li>
+    <li><strong>유동부채</strong><span class="volTermDef">정의: 1년 안에 갚아야 할 부채.</span><span class="volTermEasy">식당 비유: 이번 달·올해 안에 갚을 식재료비·월급·카드값. “당장 나갈 돈”.</span></li>
+    <li><strong>비유동부채</strong><span class="volTermDef">정의: 1년 뒤에 갚는 장기 부채.</span><span class="volTermEasy">식당 비유: 가게 인테리어·주방기기 살 때 받은 장기 대출. 당장 전부 안 나가지만 언젠가 갚음.</span></li>
+    <li><strong>NWC (순운전자본)</strong><span class="volTermDef">정의: <code>유동자산 − 유동부채</code>. 단기 지급 능력·유동성 지표.</span><span class="volTermEasy">식당 비유: 금방 현금화할 것에서 당장 나갈 돈을 뺀 여유. 이게 넉넉해야 월급날·거래처 결제가 안 막힘.</span></li>
+    <li><strong>NCAV (순유동자산가치)</strong><span class="volTermDef">정의: <code>유동자산 − 총부채</code>. 비유동자산을 빼고 보는 보수적 자산가치.</span><span class="volTermEasy">식당 비유: 가게 건물·간판 값은 빼고, “현금화 쉬운 것만으로 빚을 다 갚고 남는가?”를 보는 초보수 계산.</span></li>
+    <li><strong>시가총액 / NCAV ≤ 2/3</strong><span class="volTermDef">정의: 그레이엄식 넷넷 가격 기준. NCAV가 양수일 때만 의미 있음.</span><span class="volTermEasy">식당 비유: 가게 매각 호가가, 현금성 자산으로 빚 갚고 남은 가치의 2/3 이하면 “헐값에 나온 가게” 후보로 본다는 뜻.</span></li>
   </ul>
 </section>
 </div>
@@ -1008,25 +1012,26 @@ button.photoThumb:hover{border-color:var(--blue)}
 </section>
 <section>
   <h2>이 카테고리 용어</h2>
+  <p class="formNotice" style="margin-top:0">식당 지분(주식)을 산다고 치면, 정의 다음에 쉬운 말이 이어집니다.</p>
   <ul class="volTermList">
-    <li><strong>BPS (Book value Per Share)</strong><span>주당순자산. 자기자본 ÷ 발행주식수. BED식의 핵심 곱셈 인자.</span></li>
-    <li><strong>EPS (Earnings Per Share)</strong><span>주당순이익. 당기순이익 ÷ 발행주식수. 음수(적자)면 BED 적정가가 의미를 잃음.</span></li>
-    <li><strong>DPS (Dividend Per Share)</strong><span>주당배당금. 배당수익률 계산에 쓰여 r(할인율)을 낮추는 재료.</span></li>
-    <li><strong>ROE (Return On Equity)</strong><span>자기자본이익률(%). 자본으로 얼마나 이익을 내는지. <code>ROE/r</code> 배수의 분자.</span></li>
-    <li><strong>요구수익률</strong><span>투자자가 최소한 원하는 연 수익률(%). 기본값 8. 여기서부터 배당에 따라 r을 깎음.</span></li>
-    <li><strong>배당수익률</strong><span><code>DPS ÷ 현재주가 × 100</code>. 높을수록 할인율 r을 더 낮춤.</span></li>
-    <li><strong>r (할인율)</strong><span>요구수익률에서 배당수익률 구간에 따라 0~1%p 차감한 값. BED 배수의 분모.</span></li>
-    <li><strong>ROE/r</strong><span><code>ROE ÷ r</code>. 자본이익이 요구수익 대비 몇 배인지. 적정가 = BPS × 이 배수.</span></li>
-    <li><strong>시가수익률</strong><span><code>EPS ÷ 현재주가 × 100</code>. 주가 대비 이익 비중(%). PER의 역수 계열.</span></li>
-    <li><strong>자본배율</strong><span><code>BPS ÷ 현재주가</code> (= 1/PBR). 클수록 장부가치 대비 싸다는 심리 안전마진.</span></li>
-    <li><strong>PER</strong><span><code>현재주가 ÷ EPS</code>. 이익 대비 주가 배수.</span></li>
-    <li><strong>PBR</strong><span><code>현재주가 ÷ BPS</code>. 순자산 대비 주가 배수.</span></li>
-    <li><strong>PERR</strong><span><code>PER ÷ ROE</code>. PER을 ROE로 나눈 교차 검증 지표.</span></li>
-    <li><strong>PBRR</strong><span><code>PBR ÷ (ROE/10)</code>. PBR을 ROE 스케일로 나눈 교차 검증 지표.</span></li>
-    <li><strong>적정주가 (BED)</strong><span><code>ROUND(BPS × ROE/r, −1)</code>. 10원 단위 반올림한 BED 목표가격.</span></li>
-    <li><strong>패리티</strong><span><code>현재주가 ÷ 적정주가</code>. 1보다 작으면 현재가가 적정가 아래(저평가 쪽).</span></li>
-    <li><strong>기대수익률</strong><span><code>(적정주가 − 현재주가) ÷ 현재주가</code>. 적정가까지 간다고 가정할 때의 상승 여력.</span></li>
-    <li><strong>컨센서스 / 비고</strong><span>시트 메모란. 자동계산 없음. 애널 목표가·출처를 적어 두는 칸.</span></li>
+    <li><strong>BPS (Book value Per Share)</strong><span class="volTermDef">정의: 주당순자산. 자기자본 ÷ 발행주식수. BED식의 핵심 곱셈 인자.</span><span class="volTermEasy">식당 비유: 가게를 닫고 빚 갚은 뒤 남는 순자산을, 지분 조각 하나로 나눈 값. “내 몫의 장부 재산”.</span></li>
+    <li><strong>EPS (Earnings Per Share)</strong><span class="volTermDef">정의: 주당순이익. 당기순이익 ÷ 발행주식수. 음수(적자)면 BED 적정가가 의미를 잃음.</span><span class="volTermEasy">식당 비유: 올해 그 지분 조각 하나가 벌어들인 순이익. 적자면 “장사가 마이너스”라 BED 계산이 깨짐.</span></li>
+    <li><strong>DPS (Dividend Per Share)</strong><span class="volTermDef">정의: 주당배당금. 배당수익률 계산에 쓰여 r(할인율)을 낮추는 재료.</span><span class="volTermEasy">식당 비유: 주인들이 이익 중 일부로 나눠 가져가는 현금. “올해 내 손에 떨어진 배당 봉투”.</span></li>
+    <li><strong>ROE (Return On Equity)</strong><span class="volTermDef">정의: 자기자본이익률(%). 자본으로 얼마나 이익을 내는지. <code>ROE/r</code> 배수의 분자.</span><span class="volTermEasy">식당 비유: 내 돈(자본) 100을 넣었을 때 이익이 몇인지. 장사가 자본을 얼마나 잘 굴리는지 성적표.</span></li>
+    <li><strong>요구수익률</strong><span class="volTermDef">정의: 투자자가 최소한 원하는 연 수익률(%). 기본값 8. 여기서부터 배당에 따라 r을 깎음.</span><span class="volTermEasy">식당 비유: “이 가게 지분 살 거면 최소 연 8%는 벌어야 해”라고 마음속에 정한 최저 기대치.</span></li>
+    <li><strong>배당수익률</strong><span class="volTermDef">정의: <code>DPS ÷ 현재주가 × 100</code>. 높을수록 할인율 r을 더 낮춤.</span><span class="volTermEasy">식당 비유: 지금 지분 값 대비 배당 봉투가 몇 %인지. 배당이 두둑하면 “현금이 바로 들어오니” 요구를 조금 낮춰도 됨.</span></li>
+    <li><strong>r (할인율)</strong><span class="volTermDef">정의: 요구수익률에서 배당수익률 구간에 따라 0~1%p 차감한 값. BED 배수의 분모.</span><span class="volTermEasy">식당 비유: 최종으로 쓰는 “이 가게에 적용할 기대 이자”. 배당이 달콤하면 이 기준을 살짝 내려잡음.</span></li>
+    <li><strong>ROE/r</strong><span class="volTermDef">정의: <code>ROE ÷ r</code>. 자본이익이 요구수익 대비 몇 배인지. 적정가 = BPS × 이 배수.</span><span class="volTermEasy">식당 비유: 장사 성적(ROE)이 내 최저 기대(r)보다 몇 배 좋은지. 배수가 크면 장부재산(BPS)에 프리미엄을 더 줌.</span></li>
+    <li><strong>시가수익률</strong><span class="volTermDef">정의: <code>EPS ÷ 현재주가 × 100</code>. 주가 대비 이익 비중(%). PER의 역수 계열.</span><span class="volTermEasy">식당 비유: 지금 지분 사는 값 대비, 올해 이익이 몇 %짜리인지. “비싼 자리인가, 이익이 받쳐 주나”.</span></li>
+    <li><strong>자본배율</strong><span class="volTermDef">정의: <code>BPS ÷ 현재주가</code> (= 1/PBR). 클수록 장부가치 대비 싸다는 심리 안전마진.</span><span class="volTermEasy">식당 비유: 내 몫 장부재산이 지금 시세의 몇 배인지. 클수록 “재산 대비 싸게 산다”는 느낌.</span></li>
+    <li><strong>PER</strong><span class="volTermDef">정의: <code>현재주가 ÷ EPS</code>. 이익 대비 주가 배수.</span><span class="volTermEasy">식당 비유: 올해 이익의 몇 년치를 미리 주고 지분을 사는가. 숫자가 크면 “이익 대비 비싸다”.</span></li>
+    <li><strong>PBR</strong><span class="volTermDef">정의: <code>현재주가 ÷ BPS</code>. 순자산 대비 주가 배수.</span><span class="volTermEasy">식당 비유: 장부상 내 몫 재산의 몇 배를 주고 사는가. 1이면 장부가 수준, 높으면 브랜드·성장 기대를 더 줌.</span></li>
+    <li><strong>PERR</strong><span class="volTermDef">정의: <code>PER ÷ ROE</code>. PER을 ROE로 나눈 교차 검증 지표.</span><span class="volTermEasy">식당 비유: “이익 배수(PER)가 장사 실력(ROE)에 비해 과한가?”를 한 번 더 보는 검산.</span></li>
+    <li><strong>PBRR</strong><span class="volTermDef">정의: <code>PBR ÷ (ROE/10)</code>. PBR을 ROE 스케일로 나눈 교차 검증 지표.</span><span class="volTermEasy">식당 비유: “재산 배수(PBR)가 장사 실력에 비해 과한가?”를 보는 또 다른 검산.</span></li>
+    <li><strong>적정주가 (BED)</strong><span class="volTermDef">정의: <code>ROUND(BPS × ROE/r, −1)</code>. 10원 단위 반올림한 BED 목표가격.</span><span class="volTermEasy">식당 비유: 장부재산(BPS)에 장사 실력/내 기대(ROE/r)를 곱해 “이 지분은 이 정도면 적정”이라고 매긴 가격표.</span></li>
+    <li><strong>패리티</strong><span class="volTermDef">정의: <code>현재주가 ÷ 적정주가</code>. 1보다 작으면 현재가가 적정가 아래(저평가 쪽).</span><span class="volTermEasy">식당 비유: 지금 호가가 내 적정 가격표의 몇 배인지. 1 미만이면 표보다 싸게 나와 있다는 뜻.</span></li>
+    <li><strong>기대수익률</strong><span class="volTermDef">정의: <code>(적정주가 − 현재주가) ÷ 현재주가</code>. 적정가까지 간다고 가정할 때의 상승 여력.</span><span class="volTermEasy">식당 비유: 호가가 내 가격표까지 돌아온다고 치면 몇 % 이득인지. “싸게 사서 제값 될 때”의 여유.</span></li>
+    <li><strong>컨센서스 / 비고</strong><span class="volTermDef">정의: 시트 메모란. 자동계산 없음. 애널 목표가·출처를 적어 두는 칸.</span><span class="volTermEasy">식당 비유: 중개인·평론가가 매긴 희망 매각가나, 내가 적어 두는 메모장. 계산기가 아니라 포스트잇.</span></li>
   </ul>
 </section>
 </div>
