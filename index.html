@@ -1085,7 +1085,10 @@ button.photoThumb:hover{border-color:var(--blue)}
 </section>
 <section>
   <h2>저장한 BED 보고서</h2>
-  <p id="bedHistCount" class="formNotice"></p>
+  <div class="volHistActs" style="margin:0 0 8px;align-items:center">
+    <p id="bedHistCount" class="formNotice" style="margin:0;flex:1"></p>
+    <button type="button" id="bedDeleteAllBtn">모두 삭제하기</button>
+  </div>
   <div id="bedHistory" class="volHistory"></div>
 </section>
 <section>
@@ -3543,6 +3546,56 @@ function buildBedReport(rec){
   ];
   return lines.join('\n');
 }
+async function buildBedPdf(rec){
+  const text=rec.text||buildBedReport(rec);
+  const pages=[];let cv,ctx,y=0;
+  const newPage=()=>{
+    cv=document.createElement('canvas');cv.width=PDF_W;cv.height=PDF_H;
+    ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,PDF_W,PDF_H);ctx.textBaseline='top';
+    y=PDF_M;pages.push(cv);
+  };
+  const write=(t,size,weight,color,gap)=>{
+    const lh=Math.round(size*1.55),font=weight+' '+size+'px '+PDF_FONT;
+    ctx.font=font;
+    for(const line of wrapLines(ctx,t,PDF_W-PDF_M*2)){
+      if(y+lh>PDF_H-PDF_M){newPage();ctx.font=font}
+      ctx.fillStyle=color;ctx.fillText(line,PDF_M,y);y+=lh;
+    }
+    y+=gap||0;
+  };
+  newPage();
+  write('BED 적정주가 보고서',42,'700','#161616',6);
+  write((rec.ticker||'종목')+' · '+(rec.date||''),26,'600','#11183c',18);
+  String(text).split('\n').forEach(line=>{
+    if(!line.trim()){y+=10;return}
+    if(/^(PROJECT|BED |0\d  )/.test(line))write(line,28,'700','#11183c',8);
+    else write(line,24,'400','#222222',6);
+  });
+  pages.forEach((c,i)=>{
+    const g=c.getContext('2d');g.font='400 20px '+PDF_FONT;g.fillStyle='#9b9b94';g.textBaseline='top';g.textAlign='right';
+    g.fillText('알로하 · BED '+(rec.ticker||'')+' · '+(i+1)+'/'+pages.length,PDF_W-PDF_M,PDF_H-PDF_M+20);
+  });
+  const imgs=[];
+  for(const c of pages){
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.88));
+    imgs.push({data:new Uint8Array(await blob.arrayBuffer()),w:c.width,h:c.height});
+  }
+  return makePdf(imgs);
+}
+function bedPdfFileName(rec){
+  return 'BED_'+safeFileName(rec.ticker||'report')+'_'+(rec.date||todayStamp())+'.pdf';
+}
+async function downloadBedPdf(rec,btn){
+  const label=btn?btn.textContent:'';
+  if(btn){btn.disabled=true;btn.textContent='PDF 만드는 중…'}
+  try{
+    downloadBlob(await buildBedPdf(rec), bedPdfFileName(rec));
+  }catch{
+    alert('PDF를 만들지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent=label||'PDF 저장'}
+  }
+}
 function showBedReport(rec){
   const c=calcBed(rec);
   const stats=el('bedStats'), report=el('bedReport'), meta=el('bedStatMeta');
@@ -3571,10 +3624,11 @@ function showBedReport(rec){
   if(anchor)setTimeout(()=>anchor.scrollIntoView({behavior:'smooth',block:'start'}),50);
 }
 function renderBedHistory(){
-  const box=el('bedHistory'), count=el('bedHistCount');
+  const box=el('bedHistory'), count=el('bedHistCount'), delAll=el('bedDeleteAllBtn');
   if(!box)return;
   const list=readBedReports();
-  if(count)count.textContent=list.length?list.length+'건 저장됨 · 카드를 누르면 위에서 보고서가 열려요.':'아직 저장된 보고서가 없어요.';
+  if(count)count.textContent=list.length?list.length+'건 저장됨 · 카드를 누르면 보고서가 열려요.':'아직 저장된 보고서가 없어요.';
+  if(delAll)delAll.hidden=!list.length||document.body.classList.contains('viewer');
   box.replaceChildren();
   list.forEach(rec=>{
     const c=calcBed(rec);
@@ -3594,18 +3648,32 @@ function renderBedHistory(){
     );
     line.className='line';
     const acts=document.createElement('div');acts.className='volHistActs';
+    const pdfBtn=button('PDF',e=>{e.stopPropagation();downloadBedPdf(rec,pdfBtn)});
+    pdfBtn.type='button';
     const del=button('삭제',()=>{
       if(!confirm('이 보고서를 삭제할까요?'))return;
       saveBedReports(readBedReports().filter(x=>x.id!==rec.id));
       renderBedHistory();
     });
     del.addEventListener('click',e=>e.stopPropagation());
-    acts.append(del);
+    acts.append(pdfBtn,del);
     card.append(meta,line,acts);
     card.onclick=()=>{setVolTab('bed');showBedReport(rec)};
     box.append(card);
   });
 }
+if(el('bedDeleteAllBtn'))el('bedDeleteAllBtn').onclick=()=>{
+  if(document.body.classList.contains('viewer'))return;
+  const n=readBedReports().length;
+  if(!n){el('bedHistCount').textContent='삭제할 보고서가 없어요.';return}
+  if(!confirm('저장한 BED 보고서 '+n+'건을 모두 삭제할까요?'))return;
+  saveBedReports([]);
+  renderBedHistory();
+  const stats=el('bedStats'), report=el('bedReport'), meta=el('bedStatMeta');
+  if(stats)stats.hidden=true;
+  if(report){report.hidden=true;report.textContent=''}
+  if(meta){meta.hidden=true;meta.textContent=''}
+};
 let bedAutoCache=null;
 function fillBedFormFromAuto(stock){
   const f=el('bedForm');
@@ -3656,9 +3724,13 @@ function applyBedAutoToFormAndReport(stock, dateStr){
   fillBedFormFromAuto(stock);
   const rec=saveBedFromAuto(stock, dateStr, false);
   const st=el('bedFormStatus');
-  if(st)st.textContent=rec?'전광판에서 기입·저장했어요. '+rec.ticker:'저장에 실패했어요.';
-  const form=el('bedForm');
-  if(form)form.scrollIntoView({behavior:'smooth',block:'start'});
+  if(!rec){if(st)st.textContent='저장에 실패했어요.';return}
+  if(st)st.textContent='전광판에서 기입·저장했어요. '+rec.ticker+' · PDF 만드는 중…';
+  downloadBedPdf(rec).then(()=>{
+    if(st)st.textContent='전광판에서 기입·저장했어요. '+rec.ticker+' · PDF도 내려받았어요.';
+  }).catch(()=>{
+    if(st)st.textContent='저장은 됐어요. PDF만 실패 — 목록의 PDF로 다시 받아 보세요.';
+  });
 }
 function saveAllBedFromAuto(){
   const st=el('bedAutoSaveStatus');
@@ -3879,7 +3951,12 @@ if(el('bedForm'))el('bedForm').onsubmit=e=>{
   if(!saveBedReports(list)){el('bedFormStatus').textContent='저장 공간을 확인해 주세요.';return}
   showBedReport(rec);
   renderBedHistory();
-  el('bedFormStatus').textContent='저장했어요. '+rec.ticker+' · '+rec.date+' · 위에서 보고서를 열어 두었어요.';
+  el('bedFormStatus').textContent='저장했어요. '+rec.ticker+' · '+rec.date+' · PDF를 만드는 중…';
+  downloadBedPdf(rec).then(()=>{
+    el('bedFormStatus').textContent='저장했어요. '+rec.ticker+' · '+rec.date+' · PDF도 내려받았어요.';
+  }).catch(()=>{
+    el('bedFormStatus').textContent='저장은 됐어요. PDF만 만들지 못했어요. 목록의 PDF 버튼으로 다시 받아 보세요.';
+  });
 };
 if(el('rangePdfBtn'))el('rangePdfBtn').onclick=async()=>{
   const from=el('rangeFrom').value,to=el('rangeTo').value,status=el('rangePdfStatus'),btn=el('rangePdfBtn');
