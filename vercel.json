@@ -2,6 +2,9 @@
   "functions": {
     "api/sync.js": {
       "maxDuration": 30
+    },
+    "api/bed-quote.js": {
+      "maxDuration": 20
     }
   }
 }

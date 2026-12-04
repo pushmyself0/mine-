@@ -1015,11 +1015,14 @@ button.photoThumb:hover{border-color:var(--blue)}
 </section>
 <section>
   <h2>BED 적정주가 기입</h2>
-  <p class="formNotice" style="margin-top:0">위 전광판과 산식은 같습니다. 전광판에서 고르면 여기가 자동으로 채워지고, 직접 숫자를 고쳐 저장할 수도 있습니다.</p>
+  <p class="formNotice" style="margin-top:0">티커·종목명·코드(예: AAPL, 삼성전자, 005930)를 넣고 「지표 가져오기」하면 전광판과 같이 Yahoo에서 주가·BPS·EPS·DPS·ROE를 채웁니다.</p>
   <form id="bedForm">
     <div class="formRow2">
       <label>평가일<input type="date" name="date" required></label>
-      <label>종목명<input name="ticker" placeholder="예: 삼성전자" maxlength="80" required></label>
+      <label>종목명 · 티커<input name="ticker" placeholder="예: 삼성전자 / 005930 / AAPL" maxlength="80" required></label>
+    </div>
+    <div class="volHistActs" style="margin:0 0 12px">
+      <button type="button" id="bedFetchBtn" class="primary">지표 가져오기</button>
     </div>
     <div class="formRow2">
       <label>현재주가<input type="number" name="price" step="0.01" min="0.01" placeholder="예: 9740" required></label>
@@ -3679,6 +3682,42 @@ async function loadBedAuto(){
 }
 if(el('bedAutoReload'))el('bedAutoReload').onclick=()=>loadBedAuto();
 if(el('bedAutoSaveAll'))el('bedAutoSaveAll').onclick=()=>saveAllBedFromAuto();
+async function fetchBedQuoteIntoForm(){
+  const f=el('bedForm'), st=el('bedFormStatus'), btn=el('bedFetchBtn');
+  if(!f)return;
+  if(document.body.classList.contains('viewer')){if(st)st.textContent='읽기 전용에서는 가져올 수 없어요.';return}
+  const q=(f.elements.ticker.value||'').trim();
+  if(!q){if(st)st.textContent='종목명·티커·코드를 먼저 적어 주세요.';return}
+  if(btn)btn.disabled=true;
+  if(st)st.textContent='Yahoo에서 지표를 가져오는 중…';
+  try{
+    const res=await fetch('/api/bed-quote?q='+encodeURIComponent(q));
+    let data=null;
+    try{data=await res.json()}catch{data=null}
+    if(!res.ok||!data){
+      if(st)st.textContent=(data&&data.error)||('가져오기 실패 ('+res.status+')');
+      return;
+    }
+    if(data.name)f.elements.ticker.value=data.name;
+    if(data.price!=null)f.elements.price.value=data.price;
+    if(data.bps!=null)f.elements.bps.value=data.bps;
+    if(data.eps!=null)f.elements.eps.value=data.eps;
+    if(data.dps!=null)f.elements.dps.value=data.dps;
+    if(data.roe!=null)f.elements.roe.value=data.roe;
+    if(!f.elements.req.value)f.elements.req.value=data.req||8;
+    f.elements.note.value='자동조회 '+(data.symbol||q)+(data.currency?' · '+data.currency:'');
+    if(!data.ok){
+      if(st)st.textContent='일부만 채웠어요. '+(data.error||'부족한 숫자는 손으로 보완해 주세요.');
+      return;
+    }
+    if(st)st.textContent='채웠어요. '+data.name+' ('+data.symbol+') · 주가 '+data.price+' · 확인 후 저장하세요.';
+  }catch(err){
+    if(st)st.textContent='가져오지 못했어요. 배포된 /api/bed-quote를 확인해 주세요.';
+  }finally{
+    if(btn)btn.disabled=false;
+  }
+}
+if(el('bedFetchBtn'))el('bedFetchBtn').onclick=()=>fetchBedQuoteIntoForm();
 if(el('bedForm'))el('bedForm').onsubmit=e=>{
   e.preventDefault();
   if(document.body.classList.contains('viewer')){el('bedFormStatus').textContent='읽기 전용에서는 저장할 수 없어요.';return}
