@@ -270,7 +270,11 @@ dialog::backdrop{background:rgba(20,19,17,.45);backdrop-filter:blur(5px)}
 .bedBoardCell.rich .py{color:#b45309}
 .bedBoardCell.fail{opacity:.72;cursor:default}
 .bedBoardCell.fail .py{color:var(--muted);font-weight:600}
+.bedBoardCell.rsiLow .py{color:#0f7a3f}
+.bedBoardCell.rsiHigh .py{color:#b42318}
+.bedBoardCell .sub{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.3}
 .bedBoardLegend{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:8px;font-size:12px;color:var(--muted)}
+.bedBoardSectionTitle{margin:22px 0 8px;font-size:16px;letter-spacing:-.02em}
 @media(max-width:520px){
   .bedBoard{grid-template-columns:44px 1fr 1fr;gap:5px;padding:8px}
   .bedBoardCell{min-height:64px;padding:8px 4px}
@@ -1006,7 +1010,11 @@ button.photoThumb:hover{border-color:var(--blue)}
   <p class="formNotice" style="margin-top:0">로봇이 Yahoo에서 긁은 숫자로 BED를 계산한 <strong>같은 데이터</strong>입니다. 칸을 누르면 아래 기입란을 채우고 보고서도 저장합니다. 「전부 보고서 저장」은 성공한 종목을 한 번에 밑 목록으로 넣습니다.</p>
   <p id="bedAutoMeta" class="formNotice"></p>
   <div id="bedAutoList"></div>
-  <p class="bedBoardLegend"><span>패리티 = 현재가÷적정가</span><span style="color:#0f7a3f">초록 &lt; 1 (쌈)</span><span style="color:#b45309">주황 &gt; 1 (비쌈)</span></p>
+  <p class="bedBoardLegend"><span>BED 패리티 = 현재가÷적정가</span><span style="color:#0f7a3f">초록 &lt; 1</span><span style="color:#b45309">주황 &gt; 1</span></p>
+  <h3 class="bedBoardSectionTitle">RSI 전광판 (포맷 미리보기)</h3>
+  <p class="formNotice" style="margin-top:0">같은 30종목 · RSI(14) · 120일선 이격 · 1년 고점 대비. RSIngTime과 같은 계열 지표입니다.</p>
+  <div id="rsiAutoList"></div>
+  <p class="bedBoardLegend"><span>RSI ≤30 과매도(초록)</span><span>RSI ≥70 과매수(빨강)</span><span>이격 = 현재가÷MA120 − 1</span></p>
   <div class="volHistActs" style="margin-top:10px">
     <button type="button" id="bedAutoReload">전광판 다시 불러오기</button>
     <button type="button" class="primary" id="bedAutoSaveAll">성공 종목 전부 보고서 저장</button>
@@ -3635,6 +3643,20 @@ function saveAllBedFromAuto(){
 function bedBoardSlot(stocks, market, rank){
   return (stocks||[]).find(s=>String(s.market||'').toLowerCase()===market && Number(s.rank)===rank)||null;
 }
+function buildRankBoard(stocks, dataDate, mode){
+  const wrap=document.createElement('div');wrap.className='bedBoardWrap';
+  const board=document.createElement('div');board.className='bedBoard';
+  board.append(Object.assign(node('div','순위'),{className:'bedBoardHead'}));
+  board.append(Object.assign(node('div','한국'),{className:'bedBoardHead'}));
+  board.append(Object.assign(node('div','미국'),{className:'bedBoardHead'}));
+  for(let r=1;r<=15;r++){
+    board.append(Object.assign(node('div', String(r)+'위'),{className:'bedBoardLabel'}));
+    board.append(mode==='rsi'?rsiBoardCell(bedBoardSlot(stocks,'kr',r), r):bedBoardCell(bedBoardSlot(stocks,'kr',r), r, dataDate));
+    board.append(mode==='rsi'?rsiBoardCell(bedBoardSlot(stocks,'us',r), r):bedBoardCell(bedBoardSlot(stocks,'us',r), r, dataDate));
+  }
+  wrap.append(board);
+  return wrap;
+}
 function bedBoardCell(stock, rank, dataDate){
   const cell=document.createElement(stock&&stock.ok?'button':'div');
   cell.className='bedBoardCell'+(stock&&stock.ok?'':' fail');
@@ -3657,10 +3679,38 @@ function bedBoardCell(stock, rank, dataDate){
   cell.append(nm,pr,pyEl);
   return cell;
 }
+function rsiBoardCell(stock){
+  const ok=stock&&stock.rsiOk&&stock.rsi!=null;
+  const cell=document.createElement('div');
+  cell.className='bedBoardCell'+(ok?'':' fail');
+  if(ok){
+    const rsi=Number(stock.rsi);
+    if(rsi<=30)cell.classList.add('rsiLow');
+    else if(rsi>=70)cell.classList.add('rsiHigh');
+    cell.title=
+      (stock.name||'')+
+      ' · RSI '+bedFmt(rsi)+
+      (stock.maGap!=null?' · 이격 '+bedFmt(Number(stock.maGap))+'%':'')+
+      (stock.fromHigh!=null?' · 고점대비 '+bedFmt(Number(stock.fromHigh))+'%':'');
+  }else{
+    cell.title=stock?(stock.rsiError||stock.error||'RSI 없음'):'순위 데이터 없음';
+  }
+  const nm=node('span', stock?(stock.name||stock.symbol||'—'):'—');nm.className='nm';
+  const py=node('span', ok?('RSI '+bedFmt(Number(stock.rsi))):'N/A');py.className='py';
+  const sub=node('span',
+    ok
+      ? ('이격 '+(stock.maGap!=null?bedFmt(Number(stock.maGap))+'%':'—')+
+         ' · 고점 '+(stock.fromHigh!=null?bedFmt(Number(stock.fromHigh))+'%':'—'))
+      : (stock&&stock.price!=null?('주가 '+bedFmt(Number(stock.price))):'—')
+  );sub.className='sub';
+  cell.append(nm,py,sub);
+  return cell;
+}
 async function loadBedAuto(){
-  const box=el('bedAutoList'), meta=el('bedAutoMeta');
+  const box=el('bedAutoList'), rsiBox=el('rsiAutoList'), meta=el('bedAutoMeta');
   if(!box)return;
   box.replaceChildren();
+  if(rsiBox)rsiBox.replaceChildren();
   if(meta)meta.textContent='시총 전광판을 불러오는 중…';
   try{
     const res=await fetch('data/bed-auto.json?ts='+Date.now());
@@ -3669,23 +3719,15 @@ async function loadBedAuto(){
     const stocks=Array.isArray(data.stocks)?data.stocks:[];
     bedAutoCache=data;
     const ok=stocks.filter(s=>s&&s.ok).length;
+    const rsiOk=stocks.filter(s=>s&&s.rsiOk).length;
     if(meta){
       meta.textContent=
-        (data.date||'—')+' 갱신 · '+ok+'/'+stocks.length+' 성공'+
+        (data.date||'—')+' 갱신 · BED '+ok+'/'+stocks.length+' · RSI '+rsiOk+'/'+stocks.length+
         (data.rankNote?' · '+data.rankNote:'')+
         (data.disclaimer?' · '+data.disclaimer:'');
     }
-    const wrap=document.createElement('div');wrap.className='bedBoardWrap';
-    const board=document.createElement('div');board.className='bedBoard';
-    board.append(Object.assign(node('div','순위'),{className:'bedBoardHead'}));
-    board.append(Object.assign(node('div','한국'),{className:'bedBoardHead'}));
-    board.append(Object.assign(node('div','미국'),{className:'bedBoardHead'}));
-    for(let r=1;r<=15;r++){
-      board.append(Object.assign(node('div', String(r)+'위'),{className:'bedBoardLabel'}));
-      board.append(bedBoardCell(bedBoardSlot(stocks,'kr',r), r, data.date));
-      board.append(bedBoardCell(bedBoardSlot(stocks,'us',r), r, data.date));
-    }
-    wrap.append(board);box.append(wrap);
+    box.append(buildRankBoard(stocks, data.date, 'bed'));
+    if(rsiBox)rsiBox.append(buildRankBoard(stocks, data.date, 'rsi'));
   }catch(err){
     if(meta)meta.textContent='자동 데이터를 못 불러왔어요. 배포 후 data/bed-auto.json을 확인해 주세요.';
     box.append(Object.assign(node('p','로봇 JSON이 아직 없거나 경로가 달라요.'),{className:'formNotice'}));

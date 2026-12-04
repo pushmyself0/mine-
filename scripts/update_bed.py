@@ -67,6 +67,62 @@ def _num(v):
         return None
 
 
+def calc_rsi_wilder(closes, period: int = 14):
+    if closes is None or len(closes) < period + 1:
+        return None
+    deltas = closes.diff().dropna()
+    if len(deltas) < period:
+        return None
+    gains = deltas.clip(lower=0.0)
+    losses = (-deltas).clip(lower=0.0)
+    avg_gain = float(gains.iloc[:period].mean())
+    avg_loss = float(losses.iloc[:period].mean())
+    for i in range(period, len(gains)):
+        avg_gain = (avg_gain * (period - 1) + float(gains.iloc[i])) / period
+        avg_loss = (avg_loss * (period - 1) + float(losses.iloc[i])) / period
+    if avg_loss == 0:
+        return 100.0
+    rs = avg_gain / avg_loss
+    return 100.0 - (100.0 / (1.0 + rs))
+
+
+def tech_from_ticker(t) -> dict:
+    """RSI(14), MA120, gap vs MA, drawdown from 1y high — RSIngTime-style."""
+    out = {
+        "rsi": None,
+        "ma120": None,
+        "maGap": None,
+        "fromHigh": None,
+        "rsiOk": False,
+        "rsiError": None,
+    }
+    try:
+        hist = t.history(period="1y", auto_adjust=True)
+        if hist is None or hist.empty or "Close" not in hist:
+            out["rsiError"] = "no history"
+            return out
+        closes = hist["Close"].dropna()
+        if len(closes) < 30:
+            out["rsiError"] = "short history"
+            return out
+        price = _num(closes.iloc[-1])
+        rsi = calc_rsi_wilder(closes, 14)
+        ma120 = _num(closes.rolling(120).mean().iloc[-1]) if len(closes) >= 120 else None
+        high = _num(closes.max())
+        out["rsi"] = round(rsi, 2) if rsi is not None else None
+        out["ma120"] = round(ma120, 4) if ma120 is not None else None
+        if price and ma120:
+            out["maGap"] = round((price / ma120 - 1.0) * 100, 2)
+        if price and high:
+            out["fromHigh"] = round((price / high - 1.0) * 100, 2)
+        out["rsiOk"] = out["rsi"] is not None
+        if not out["rsiOk"]:
+            out["rsiError"] = "rsi calc failed"
+    except Exception as e:  # noqa: BLE001
+        out["rsiError"] = str(e)
+    return out
+
+
 def fetch_one(symbol: str, name: str, req: float, market: str = "", rank: Optional[int] = None) -> dict:
     base = {"symbol": symbol, "name": name, "market": market or None, "rank": rank}
     t = yf.Ticker(symbol)
@@ -74,10 +130,13 @@ def fetch_one(symbol: str, name: str, req: float, market: str = "", rank: Option
     try:
         info = t.info or {}
     except Exception as e:  # noqa: BLE001
-        return {**base, "ok": False, "error": f"info: {e}"}
+        tech = tech_from_ticker(t)
+        return {**base, "ok": False, "error": f"info: {e}", **tech}
 
     price = _num(info.get("currentPrice")) or _num(info.get("regularMarketPrice"))
+    tech = tech_from_ticker(t)
     if price is None:
+        price = None
         try:
             hist = t.history(period="5d")
             if hist is not None and not hist.empty:
@@ -120,47 +179,27 @@ def fetch_one(symbol: str, name: str, req: float, market: str = "", rank: Option
 
     missing = [k for k, v in (("price", price), ("bps", bps), ("eps", eps), ("roe", roe)) if v is None]
     disp_name = name or info.get("shortName") or symbol
+    common = {
+        **base,
+        **tech,
+        "name": disp_name,
+        "currency": info.get("currency"),
+        "price": round(price, 4) if price is not None else None,
+        "bps": round(bps, 4) if bps is not None else None,
+        "eps": round(eps, 4) if eps is not None else None,
+        "dps": round(dps, 4) if dps is not None else None,
+        "roe": round(roe, 4) if roe is not None else None,
+        "req": req,
+    }
     if missing:
-        return {
-            **base,
-            "name": disp_name,
-            "ok": False,
-            "error": "missing: " + ", ".join(missing),
-            "price": price,
-            "bps": bps,
-            "eps": eps,
-            "dps": dps,
-            "roe": roe,
-        }
+        return {**common, "ok": False, "error": "missing: " + ", ".join(missing)}
 
     # Skip clearly broken loss-making BED inputs
     if eps < 0 or roe < 0 or bps <= 0:
-        return {
-            **base,
-            "name": disp_name,
-            "ok": False,
-            "error": "EPS/ROE/BPS not suitable for BED",
-            "price": price,
-            "bps": bps,
-            "eps": eps,
-            "dps": dps,
-            "roe": roe,
-        }
+        return {**common, "ok": False, "error": "EPS/ROE/BPS not suitable for BED"}
 
     metrics = calc_bed(price, bps, eps, dps, roe, req)
-    return {
-        **base,
-        "name": disp_name,
-        "ok": True,
-        "currency": info.get("currency"),
-        "price": round(price, 4),
-        "bps": round(bps, 4),
-        "eps": round(eps, 4),
-        "dps": round(dps, 4),
-        "roe": round(roe, 4),
-        "req": req,
-        **metrics,
-    }
+    return {**common, "ok": True, **metrics}
 
 
 def main() -> None:
@@ -184,7 +223,7 @@ def main() -> None:
     payload = {
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-        "source": "Yahoo Finance (yfinance) + BED formula",
+        "source": "Yahoo Finance (yfinance) + BED + RSI(14)/MA120",
         "rankNote": "KR: KOSPI 시총 상위(2026-12-04 부근) · US: 상장 시총 상위(비상장 SpaceX·Anthropic 제외)",
         "reqDefault": REQ_DEFAULT,
         "disclaimer": "자동 수집·계산 참고 자료이며 투자 판단과 책임은 본인에게 있습니다.",
