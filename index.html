@@ -525,7 +525,7 @@ button.photoThumb:hover{border-color:var(--blue)}
       <a href="#home" data-route="home">HOME</a>
       <a href="#study" data-route="study">수업과 과제</a>
       <a href="#museum" data-route="museum">박물관</a>
-      <a href="#vol" data-route="vol">변동성 분석 보고서</a>
+      <a href="#vol" data-route="vol">분석 보고서</a>
       <a href="#dictionary" data-route="dictionary">경제 사전</a>
       <a href="#baek" data-route="baek">백천귀해</a>
       <a href="#insight" data-route="insight">안목 기록</a>
@@ -548,7 +548,7 @@ button.photoThumb:hover{border-color:var(--blue)}
 <main id="home"><nav class="shelf" aria-label="카테고리 목록">
 <a class="magCard" href="#study"><div class="magMedia"><img src="images/study.jpg" alt="햇빛이 드는 책상 위 노트와 펜" loading="eager"></div><strong>수업과 과제</strong></a>
 <a class="magCard" href="#museum"><div class="magMedia"><img src="images/memo.jpg" alt="손글씨가 적힌 노트와 만년필" loading="eager"></div><strong>박물관</strong></a>
-<a class="magCard" href="#vol"><div class="magMedia"><img src="images/money.jpg" alt="커튼 그림자가 진 의자 위 커피잔" loading="eager"></div><strong>변동성 분석 보고서</strong></a>
+<a class="magCard" href="#vol"><div class="magMedia"><img src="images/money.jpg" alt="커튼 그림자가 진 의자 위 커피잔" loading="eager"></div><strong>분석 보고서</strong></a>
 <a class="magCard" href="#dictionary"><div class="magMedia"><img src="images/dictionary.jpg" alt="신문과 노트, 커피가 놓인 나무 테이블" loading="eager"></div><strong>경제 사전</strong></a>
 <a class="magCard" href="#baek"><div class="magMedia"><img src="images/baek.jpg" alt="약병과 알약이 놓인 흰색 배경" loading="eager"></div><strong>백천귀해</strong></a>
 <a class="magCard" href="#insight"><div class="magMedia"><img src="images/money.jpg" alt="커튼 그림자가 진 의자 위 커피잔" loading="eager"></div><strong>안목 기록</strong></a>
@@ -909,10 +909,15 @@ button.photoThumb:hover{border-color:var(--blue)}
 <div id="museumGrid" class="museumGrid"></div>
 </main>
 <main id="volPage" hidden>
-<h1>변동성 분석 보고서</h1>
-<p class="intro">VKOSPI 종가를 기입하면 PDF 산식(월간 / 3.26 · 일간 / 15.8 · 손실한도 100억)으로 아침 변동성 보고서를 만듭니다. 출처는 KRX를 우선합니다.</p>
+<h1>분석 보고서</h1>
+<p class="intro">VKOSPI 변동성과 기업 순운전자본(NWC)·순유동자산가치(NCAV)를 PDF 산식대로 기입·저장합니다. 가격 기준 충족만으로 투자 적격을 보장하지 않습니다.</p>
+<div class="dictTabs" role="tablist" aria-label="분석 보고서 전환">
+  <button type="button" role="tab" id="volTabBtnVk" aria-selected="true">1. 변동성 (VKOSPI)</button>
+  <button type="button" role="tab" id="volTabBtnNwc" aria-selected="false">2. 순운전자본 (NWC·NCAV)</button>
+</div>
+<div id="volTabVk">
 <section>
-  <h2>오늘 기입</h2>
+  <h2>VKOSPI 기입</h2>
   <form id="volForm">
     <div class="formRow2">
       <label>자료일<input type="date" name="date" required></label>
@@ -933,10 +938,45 @@ button.photoThumb:hover{border-color:var(--blue)}
   <pre class="volReport" id="volReport" hidden></pre>
 </section>
 <section>
-  <h2>저장한 보고서</h2>
+  <h2>저장한 변동성 보고서</h2>
   <p id="volHistCount" class="formNotice"></p>
   <div id="volHistory" class="volHistory"></div>
 </section>
+</div>
+<div id="volTabNwc" hidden>
+<section>
+  <h2>기업 순운전자본 기입</h2>
+  <p class="formNotice" style="margin-top:0">단위: 억 원. NWC = 유동자산 − 유동부채 · NCAV = 유동자산 − 총부채 · 그레이엄 기준: 시가총액/NCAV ≤ 2/3 (NCAV 양수일 때).</p>
+  <form id="nwcForm">
+    <div class="formRow2">
+      <label>자료일<input type="date" name="date" required></label>
+      <label>기업명<input name="company" placeholder="예: OO전자" maxlength="80" required></label>
+    </div>
+    <div class="formRow2">
+      <label>유동자산 (억 원)<input type="number" name="ca" step="0.01" placeholder="예: 1000" required></label>
+      <label>시가총액 (억 원)<input type="number" name="mcap" step="0.01" placeholder="예: 350" required></label>
+    </div>
+    <div class="formRow2">
+      <label>유동부채 (억 원)<input type="number" name="cl" step="0.01" placeholder="예: 200" required></label>
+      <label>비유동부채 (억 원)<input type="number" name="ncl" step="0.01" placeholder="예: 200" required></label>
+    </div>
+    <label>출처 · 메모 (선택)<input name="note" placeholder="공시·사업보고서 연도 등" maxlength="160"></label>
+    <button type="submit" class="primary">보고서 만들기 · 저장</button>
+    <p id="nwcFormStatus" role="status" class="formNotice"></p>
+  </form>
+  <div class="volStats" id="nwcStats" hidden>
+    <div class="volStat" id="nwcStatNwc"><small>순운전자본 (NWC)</small><strong>—</strong></div>
+    <div class="volStat" id="nwcStatNcav"><small>순유동자산가치 (NCAV)</small><strong>—</strong></div>
+    <div class="volStat" id="nwcStatRatio"><small>시가총액 / NCAV</small><strong>—</strong></div>
+  </div>
+  <pre class="volReport" id="nwcReport" hidden></pre>
+</section>
+<section>
+  <h2>저장한 NWC·NCAV 보고서</h2>
+  <p id="nwcHistCount" class="formNotice"></p>
+  <div id="nwcHistory" class="volHistory"></div>
+</section>
+</div>
 </main>
 <main id="study" hidden><small id="stamp"></small><h1>수업과 과제</h1>
 <div class="dictTabs" role="tablist" aria-label="수업과 과제 보기 전환">
@@ -2702,17 +2742,39 @@ function renderVolHistory(){
     card.append(meta,line,acts);box.append(card);
   });
 }
+function setVolTab(which){
+  const vk=which!=='nwc';
+  const tabVk=el('volTabVk'), tabNwc=el('volTabNwc');
+  const btnVk=el('volTabBtnVk'), btnNwc=el('volTabBtnNwc');
+  if(tabVk)tabVk.hidden=!vk;
+  if(tabNwc)tabNwc.hidden=vk;
+  if(btnVk)btnVk.setAttribute('aria-selected',vk?'true':'false');
+  if(btnNwc)btnNwc.setAttribute('aria-selected',vk?'false':'true');
+}
 function openVolPage(){
+  const locked=document.body.classList.contains('viewer');
+  const lockForm=f=>{
+    if(!f)return;
+    [...f.elements].forEach(inp=>{
+      if(inp.tagName==='BUTTON')inp.disabled=locked;
+      else if('disabled' in inp)inp.disabled=locked;
+    });
+  };
   const f=el('volForm');
   if(f&&!f.elements.date.value)f.elements.date.value=todayStamp();
-  const locked=document.body.classList.contains('viewer');
-  if(f){
-    [...f.elements].forEach(inp=>{if(inp.tagName==='BUTTON')inp.disabled=locked;else if('disabled' in inp)inp.disabled=locked});
-  }
+  lockForm(f);
+  const nf=el('nwcForm');
+  if(nf&&!nf.elements.date.value)nf.elements.date.value=todayStamp();
+  lockForm(nf);
   renderVolHistory();
+  renderNwcHistory();
   const latest=readVolReports()[0];
   if(latest)showVolReport(latest);
+  const latestN=readNwcReports()[0];
+  if(latestN)showNwcReport(latestN);
 }
+el('volTabBtnVk').onclick=()=>setVolTab('vk');
+el('volTabBtnNwc').onclick=()=>setVolTab('nwc');
 el('volForm').onsubmit=e=>{
   e.preventDefault();
   if(document.body.classList.contains('viewer')){el('volFormStatus').textContent='읽기 전용에서는 저장할 수 없어요.';return}
@@ -2737,6 +2799,137 @@ el('volForm').onsubmit=e=>{
   showVolReport(rec);
   renderVolHistory();
   el('volFormStatus').textContent='저장했어요. '+rec.date+' · VKOSPI '+vkospi.toFixed(2);
+};
+
+/* ---------- NWC / NCAV value report ---------- */
+const NWC_KEY='taste-nwc-v1';
+function readNwcReports(){
+  const v=readJsonStore(NWC_KEY,[]);
+  return Array.isArray(v)?v:[];
+}
+function saveNwcReports(list){return writeJsonStore(NWC_KEY,list)}
+function nwcFmt(n){
+  return n.toLocaleString('ko-KR',{minimumFractionDigits:0,maximumFractionDigits:2});
+}
+function nwcGrahamLabel(ncav, ratio){
+  if(!(ncav>0))return 'NCAV 비양수 — 넷넷 가격 기준 미적용';
+  if(ratio<=2/3)return '가격 기준 충족 (시가총액/NCAV ≤ 2/3)';
+  return '가격 기준 미충족 (시가총액/NCAV > 2/3)';
+}
+function buildNwcReport(rec){
+  const totalLiab=rec.cl+rec.ncl;
+  const nwc=rec.ca-rec.cl;
+  const ncav=rec.ca-totalLiab;
+  const ratio=ncav!==0?rec.mcap/ncav:null;
+  const ratioPct=ratio==null?null:ratio*100;
+  const judge=nwcGrahamLabel(ncav, ratio==null?Infinity:ratio);
+  const lines=[
+    'PROJECT INVESTMENT  /  기업가치 분석',
+    '순운전자본과 순유동자산가치',
+    '자료일: '+rec.date+'  |  기업: '+rec.company+(rec.note?'  |  '+rec.note:''),
+    '',
+    '01  입력 (억 원)',
+    '유동자산: '+nwcFmt(rec.ca),
+    '유동부채: '+nwcFmt(rec.cl),
+    '비유동부채: '+nwcFmt(rec.ncl),
+    '총부채: '+nwcFmt(totalLiab)+'  (= 유동 + 비유동)',
+    '시가총액: '+nwcFmt(rec.mcap),
+    '',
+    '02  순운전자본 (NWC)',
+    'NWC = 유동자산 − 유동부채',
+    'NWC = '+nwcFmt(nwc)+'억 원',
+    '단기 부채를 유동자산으로 상환하고 남는 금액. 단기 지급능력·유동성 판단.',
+    '',
+    '03  순유동자산가치 (NCAV)',
+    'NCAV = 유동자산 − 총부채',
+    'NCAV = '+nwcFmt(ncav)+'억 원',
+    '비유동자산 가치를 제외한 보수적 자산가치 평가.',
+    '',
+    '04  그레이엄 저평가 판단',
+    '기준: 시가총액 / NCAV ≤ 2/3 (약 66.7%), NCAV 양수일 때',
+    ratio==null
+      ? '시가총액 / NCAV: (NCAV=0, 비율 불가)'
+      : '시가총액 / NCAV: '+ratioPct.toFixed(1)+'%  ('+ratio.toFixed(3)+')',
+    '판단: '+judge,
+    '',
+    '05  유의사항',
+    '유동자산은 현금만이 아님. 매출채권·재고 회수 가능성, 부채 누락 여부를 검토할 것.',
+    '가격 기준 충족만으로 투자 적격성을 보장하지 않음.'
+  ];
+  return lines.join('\n');
+}
+function showNwcReport(rec){
+  const totalLiab=rec.cl+rec.ncl;
+  const nwc=rec.ca-rec.cl;
+  const ncav=rec.ca-totalLiab;
+  const ratio=ncav!==0?rec.mcap/ncav:null;
+  const stats=el('nwcStats'), report=el('nwcReport');
+  if(!stats||!report)return;
+  stats.hidden=false;report.hidden=false;
+  el('nwcStatNwc').querySelector('strong').textContent=nwcFmt(nwc)+'억';
+  el('nwcStatNcav').querySelector('strong').textContent=nwcFmt(ncav)+'억';
+  const ratioEl=el('nwcStatRatio');
+  ratioEl.querySelector('strong').textContent=ratio==null?'—':(ratio*100).toFixed(1)+'%';
+  const met=ncav>0&&ratio!=null&&ratio<=2/3;
+  ratioEl.classList.toggle('warn',ncav>0&&ratio!=null&&!met);
+  ratioEl.classList.toggle('alert',!(ncav>0));
+  if(met){ratioEl.classList.remove('warn','alert')}
+  report.textContent=rec.text||buildNwcReport(rec);
+}
+function renderNwcHistory(){
+  const box=el('nwcHistory'), count=el('nwcHistCount');
+  if(!box)return;
+  const list=readNwcReports();
+  if(count)count.textContent=list.length?list.length+'건 저장됨':'아직 저장된 보고서가 없어요.';
+  box.replaceChildren();
+  list.forEach(rec=>{
+    const nwc=rec.ca-rec.cl, ncav=rec.ca-(rec.cl+rec.ncl);
+    const ratio=ncav!==0?rec.mcap/ncav:null;
+    const card=document.createElement('div');card.className='volHistCard';
+    const meta=node('p',rec.date+' · '+rec.company+(rec.note?' · '+rec.note:''));
+    meta.className='meta';
+    const line=node('p',
+      'NWC '+nwcFmt(nwc)+'억 · NCAV '+nwcFmt(ncav)+'억 · 시총/NCAV '+
+      (ratio==null?'—':(ratio*100).toFixed(1)+'%')+' · '+nwcGrahamLabel(ncav, ratio==null?Infinity:ratio)
+    );
+    line.className='line';
+    const acts=document.createElement('div');acts.className='volHistActs';
+    acts.append(
+      button('보고서 보기',()=>{setVolTab('nwc');showNwcReport(rec)}),
+      button('삭제',()=>{
+        if(!confirm('이 보고서를 삭제할까요?'))return;
+        saveNwcReports(readNwcReports().filter(x=>x.id!==rec.id));
+        renderNwcHistory();
+      })
+    );
+    card.append(meta,line,acts);box.append(card);
+  });
+}
+el('nwcForm').onsubmit=e=>{
+  e.preventDefault();
+  if(document.body.classList.contains('viewer')){el('nwcFormStatus').textContent='읽기 전용에서는 저장할 수 없어요.';return}
+  const f=e.target.elements;
+  const company=(f.company.value||'').trim();
+  const ca=Number(f.ca.value), cl=Number(f.cl.value), ncl=Number(f.ncl.value), mcap=Number(f.mcap.value);
+  if(!company){el('nwcFormStatus').textContent='기업명을 확인해 주세요.';return}
+  if(![ca,cl,ncl,mcap].every(n=>Number.isFinite(n))){el('nwcFormStatus').textContent='금액을 확인해 주세요.';return}
+  if(mcap<0){el('nwcFormStatus').textContent='시가총액은 0 이상이어야 합니다.';return}
+  const rec={
+    id:makeId(),
+    at:new Date().toISOString(),
+    date:f.date.value,
+    company,
+    ca,cl,ncl,mcap,
+    note:(f.note.value||'').trim(),
+    text:''
+  };
+  rec.text=buildNwcReport(rec);
+  const list=readNwcReports().filter(x=>!(x.date===rec.date&&x.company===rec.company&&x.ca===rec.ca&&x.cl===rec.cl&&x.ncl===rec.ncl&&x.mcap===rec.mcap));
+  list.unshift(rec);
+  if(!saveNwcReports(list)){el('nwcFormStatus').textContent='저장 공간을 확인해 주세요.';return}
+  showNwcReport(rec);
+  renderNwcHistory();
+  el('nwcFormStatus').textContent='저장했어요. '+rec.company+' · '+rec.date;
 };
 el('rangePdfBtn').onclick=async()=>{
   const from=el('rangeFrom').value,to=el('rangeTo').value,status=el('rangePdfStatus'),btn=el('rangePdfBtn');
