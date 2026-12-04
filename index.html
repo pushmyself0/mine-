@@ -1613,15 +1613,25 @@ function buildNewsPdfCard(v){
 function appendNewsDayBlock(container, date, label){
   if(!container)return;
   const day=newsDayByDate(date);
+  const versions=(day&&day.versions)||[];
   const pdfs=newsPdfVersions(day);
   const sec=document.createElement('div');
   sec.className='newsPaperDay';
   sec.append(node('h3',label+' · '+date+(day&&day.paper?' · '+day.paper:'')));
-  if(!pdfs.length){
-    sec.append(Object.assign(node('p','이 날짜에 저장된 PDF가 없어요.'),{className:'formNotice'}));
-  }else{
-    pdfs.forEach(v=>sec.append(buildNewsPdfCard(v)));
+  if(!versions.length){
+    sec.append(Object.assign(node('p','이 날짜에 저장된 신문 요약이 없어요.'),{className:'formNotice'}));
+    container.append(sec);
+    return;
   }
+  const gpt=pickNewsVersion(versions,'gpt')||pickNewsVersion(versions,'GPT');
+  const cur=pickNewsVersion(versions,'cursor');
+  const left=gpt||versions[0]||null;
+  const right=cur||versions.find(v=>v!==left)||null;
+  const compare=document.createElement('div');
+  compare.className='newsCompare';
+  compare.append(buildNewsBriefPane(left), buildNewsBriefPane(right&&right!==left?right:null));
+  sec.append(compare);
+  pdfs.forEach(v=>sec.append(buildNewsPdfCard(v)));
   container.append(sec);
 }
 function renderNewsLoad(){
@@ -1629,7 +1639,7 @@ function renderNewsLoad(){
   if(!todayBox||!recentBox)return;
   const today=todayStamp();
   const yday=newsShiftDate(today,-1);
-  if(status)status.textContent='오늘 '+today+' · 오후 11:59가 지나면 오늘 PDF가 어제 신문으로 넘어갑니다.';
+  if(status)status.textContent='오늘 '+today+' · GPT와 Cursor 요약을 나란히 보고, PDF도 함께 둡니다. 오후 11:59가 지나면 어제 신문으로 넘어갑니다.';
   todayBox.replaceChildren();
   recentBox.replaceChildren();
   appendNewsDayBlock(todayBox, today, '오늘');
