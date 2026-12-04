@@ -235,6 +235,8 @@ dialog::backdrop{background:rgba(20,19,17,.45);backdrop-filter:blur(5px)}
 }
 .volHistory{display:grid;gap:10px;margin-top:12px}
 .volHistCard{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}
+button.volHistCard{display:block;font:inherit;color:inherit;appearance:none;-webkit-appearance:none}
+button.volHistCard:hover{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue-soft)}
 .volHistCard .meta{font-size:12.5px;color:var(--muted);margin:0 0 6px}
 .volHistCard .line{margin:0;font-size:14.5px;line-height:1.55}
 .volHistActs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -3552,7 +3554,7 @@ function showBedReport(rec){
       (rec.ticker||'종목 미상')+
       (rec.date?' · '+rec.date:'')+
       (rec.note?' · '+rec.note:'')+
-      ' — 저장한 기입 보고서 (전광판 실시간 값이 아님)';
+      ' — 저장한 기입 보고서';
   }
   const fairEl=el('bedStatFair'), parEl=el('bedStatParity'), expEl=el('bedStatExp');
   fairEl.querySelector('strong').textContent=Number.isFinite(c.fair)?bedFmt(c.fair,0):'—';
@@ -3565,16 +3567,23 @@ function showBedReport(rec){
   expEl.classList.toggle('warn',Number.isFinite(c.expected)&&c.expected<0);
   if(cheap){parEl.classList.remove('warn','alert')}
   report.textContent=rec.text||buildBedReport(rec);
+  const anchor=meta||stats;
+  if(anchor)setTimeout(()=>anchor.scrollIntoView({behavior:'smooth',block:'start'}),50);
 }
 function renderBedHistory(){
   const box=el('bedHistory'), count=el('bedHistCount');
   if(!box)return;
   const list=readBedReports();
-  if(count)count.textContent=list.length?list.length+'건 저장됨':'아직 저장된 보고서가 없어요.';
+  if(count)count.textContent=list.length?list.length+'건 저장됨 · 카드를 누르면 위에서 보고서가 열려요.':'아직 저장된 보고서가 없어요.';
   box.replaceChildren();
   list.forEach(rec=>{
     const c=calcBed(rec);
-    const card=document.createElement('div');card.className='volHistCard';
+    const card=document.createElement('button');
+    card.type='button';
+    card.className='volHistCard';
+    card.style.textAlign='left';
+    card.style.width='100%';
+    card.style.cursor='pointer';
     const meta=node('p',rec.date+' · '+rec.ticker+(rec.note?' · '+rec.note:''));
     meta.className='meta';
     const line=node('p',
@@ -3585,15 +3594,16 @@ function renderBedHistory(){
     );
     line.className='line';
     const acts=document.createElement('div');acts.className='volHistActs';
-    acts.append(
-      button('보고서 보기',()=>{setVolTab('bed');showBedReport(rec)}),
-      button('삭제',()=>{
-        if(!confirm('이 보고서를 삭제할까요?'))return;
-        saveBedReports(readBedReports().filter(x=>x.id!==rec.id));
-        renderBedHistory();
-      })
-    );
-    card.append(meta,line,acts);box.append(card);
+    const del=button('삭제',()=>{
+      if(!confirm('이 보고서를 삭제할까요?'))return;
+      saveBedReports(readBedReports().filter(x=>x.id!==rec.id));
+      renderBedHistory();
+    });
+    del.addEventListener('click',e=>e.stopPropagation());
+    acts.append(del);
+    card.append(meta,line,acts);
+    card.onclick=()=>{setVolTab('bed');showBedReport(rec)};
+    box.append(card);
   });
 }
 let bedAutoCache=null;
@@ -3869,7 +3879,7 @@ if(el('bedForm'))el('bedForm').onsubmit=e=>{
   if(!saveBedReports(list)){el('bedFormStatus').textContent='저장 공간을 확인해 주세요.';return}
   showBedReport(rec);
   renderBedHistory();
-  el('bedFormStatus').textContent='저장했어요. '+rec.ticker+' · '+rec.date;
+  el('bedFormStatus').textContent='저장했어요. '+rec.ticker+' · '+rec.date+' · 위에서 보고서를 열어 두었어요.';
 };
 if(el('rangePdfBtn'))el('rangePdfBtn').onclick=async()=>{
   const from=el('rangeFrom').value,to=el('rangeTo').value,status=el('rangePdfStatus'),btn=el('rangePdfBtn');
