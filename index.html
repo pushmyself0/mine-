@@ -529,7 +529,7 @@ button.photoThumb:hover{border-color:var(--blue)}
       <a href="#dictionary" data-route="dictionary">경제 사전</a>
       <a href="#baek" data-route="baek">백천귀해</a>
       <a href="#insight" data-route="insight">안목 기록</a>
-      <a href="#flow" data-route="flow">신문 요약 및 흐름 형성</a>
+      <a href="#flow" data-route="flow">신문 요약</a>
       <div class="railDivider" aria-hidden="true"></div>
       <button type="button" id="openDailyBtn" class="dailyTrigger">오늘의 경제용어</button>
       <button type="button" id="openBaekDailyBtn" class="dailyTrigger">오늘의 약카드</button>
@@ -552,7 +552,7 @@ button.photoThumb:hover{border-color:var(--blue)}
 <a class="magCard" href="#dictionary"><div class="magMedia"><img src="images/dictionary.jpg" alt="신문과 노트, 커피가 놓인 나무 테이블" loading="eager"></div><strong>경제 사전</strong></a>
 <a class="magCard" href="#baek"><div class="magMedia"><img src="images/baek.jpg" alt="약병과 알약이 놓인 흰색 배경" loading="eager"></div><strong>백천귀해</strong></a>
 <a class="magCard" href="#insight"><div class="magMedia"><img src="images/money.jpg" alt="커튼 그림자가 진 의자 위 커피잔" loading="eager"></div><strong>안목 기록</strong></a>
-<a class="magCard" href="#flow"><div class="magMedia"><img src="images/flow.jpg" alt="커피잔과 펼쳐진 신문" loading="eager"></div><strong>신문 요약 및 흐름 형성</strong></a>
+<a class="magCard" href="#flow"><div class="magMedia"><img src="images/flow.jpg" alt="커피잔과 펼쳐진 신문" loading="eager"></div><strong>신문 요약</strong></a>
 </nav>
 <section class="homeBaek" id="homeBaek" aria-label="백천귀해 오늘의 약 특징" hidden>
   <p class="kicker">Baekcheon · Feature</p>
@@ -796,107 +796,48 @@ button.photoThumb:hover{border-color:var(--blue)}
 </section>
 </main>
 <main id="newsPage" hidden>
-<h1>신문 요약 및 흐름 형성</h1>
-<div class="dictTabs" role="tablist" aria-label="신문 요약 보기 전환">
-  <button type="button" role="tab" id="newsTabBtnWrite" aria-selected="true">1. 기사 입력</button>
-  <button type="button" role="tab" id="newsTabBtnLine" aria-selected="false">2. 요약</button>
-  <button type="button" role="tab" id="newsTabBtnFlow" aria-selected="false">3. 흐름 형성</button>
+<h1>신문 요약</h1>
+<p class="intro">밖에서 GPT·Cursor로 만든 요약을 날짜별로 보관합니다. 사이트 AI 요약·흐름 분석은 쓰지 않습니다. 안목 분석은 <a href="#insight">안목 기록</a>에 따로 올립니다.</p>
+<div class="dictTabs" role="tablist" aria-label="신문 요약 전환">
+  <button type="button" role="tab" id="newsTabBtnSave" aria-selected="true">신문 요약 저장</button>
+  <button type="button" role="tab" id="newsTabBtnLoad" aria-selected="false">신문 불러오기</button>
 </div>
-<div id="newsTabWrite">
+<div id="newsTabSave">
 <section>
-    <h2>신문 요약 기록하기</h2>
-    <form id="newsMemoForm">
-      <div class="formRow2">
-        <label>날짜<input type="date" name="date" required></label>
-        <label>매체<input name="source" value="한국경제" maxlength="40" required></label>
-      </div>
-      <label>기사 제목 (사진이 있으면 생략 가능)<input name="title" placeholder="예: 원·달러 환율 1,400원 돌파… 수출기업 희비" maxlength="160"></label>
-      <label>기사 링크 (선택)<input type="url" name="url" placeholder="https://www.hankyung.com/..."></label>
-      <label class="photoPick">기사 캡처 사진 (선택 · 여러 장 가능)<input type="file" name="photos" accept="image/*" multiple></label>
-      <div id="newsPhotoPreview" class="photoGrid"></div>
-      <label>관련 경제 용어 태그 (검색해서 클릭)<input type="search" id="newsTermInput" placeholder="예: 환율, 기준금리, BW" autocomplete="off"></label>
-      <div id="newsTermSuggest" class="chipSuggest"></div>
-      <div id="newsSelectedTerms" class="chipWrap"></div>
-      <label>내 한 줄 해석 (사진이 있으면 생략 가능)<textarea name="note" placeholder="이 기사가 왜 중요하고, 어떤 경제 흐름을 보여 주는지 내 언어로 정리해 보세요."></textarea></label>
-      <label class="checkLine"><input type="checkbox" name="autoSummary" checked> 사진이 있으면 저장하고 AI로 요약하기</label>
-      <button type="submit">기사 메모 저장</button>
-      <p id="newsFormStatus" role="status" class="formNotice"></p>
-      <small class="formNotice">사진은 이 브라우저에만 저장되고 사이트에 공개되지 않아요(AI 요약을 쓰면 요약을 위해 Google Gemini로 전송돼요). 여기서 태그한 용어는 자동으로 기사 빈도에 쌓이고, 오늘 날짜로 저장한 용어는 ‘오늘의 경제용어’ 창에 우선 표시됩니다.</small>
-    </form>
-  </section>
-  <div class="stepNav"><span></span><button type="button" id="newsNextToLine">다음: 2. 요약 보기 →</button></div>
-</div>
-<div id="newsTabLine" hidden>
-  <section>
-    <h2>오늘의 요약</h2>
-    <p id="newsMemoStatus" role="status"></p>
-    <div id="newsMemoList"></div>
-  </section>
-  <section id="todayPdfSection">
-    <h2>오늘의 기사 요약 PDF들</h2>
-    <p class="formNotice">4장씩 요약할 때마다 묶음별 PDF가 여기에 하나씩 생성돼요. 밤 11시 59분이 지나 다음 날이 되면 오늘 쌓인 PDF들이 하루치 한 개로 합쳐져 아래 ‘지나간 기록’으로 넘어가요.</p>
-    <div id="todayPdfBar"></div>
-  </section>
-  <section>
-    <h2>최근 3일 정리본</h2>
-    <p class="formNotice">하루 전~3일 전 기록은 날짜별로 접어서 정리해요. 날짜를 누르면 펼쳐져요.</p>
-    <div id="newsRecentList"></div>
-  </section>
-  <section>
-    <h2>지나간 기록 (날짜별 통합 PDF)</h2>
-    <p class="formNotice">밤 11시 59분이 지나 다음 날이 되면, 그날 올린 묶음 PDF들이 날짜당 하나의 통합 PDF로 합쳐져 여기에 쌓여요.</p>
-    <div id="newsFileList"></div>
-  </section>
-  <section>
-    <h2>기간 PDF 한 번에 받기</h2>
-    <p class="formNotice">쌓아 둔 요약을 선택한 기간만큼 날짜순으로 묶어 PDF 한 개로 받아요.</p>
+  <h2>요약 저장</h2>
+  <form id="newsSaveForm">
     <div class="formRow2">
-      <label>시작 날짜<input type="date" id="rangeFrom"></label>
-      <label>끝 날짜<input type="date" id="rangeTo"></label>
+      <label>날짜<input type="date" name="date" required></label>
+      <label>매체<input name="paper" value="한국경제" maxlength="40" required></label>
     </div>
-    <button type="button" id="rangePdfBtn" class="primary">이 기간 PDF 받기</button>
-    <p id="rangePdfStatus" role="status" class="formNotice"></p>
-  </section>
-  <div class="stepNav"><button type="button" id="newsPrevToWrite">← 1. 기사 입력</button><button type="button" id="newsNextToFlow">다음: 3. 흐름 형성 →</button></div>
-</div>
-<div id="newsTabFlow" hidden>
-  <section>
-    <h2>흐름 형성 · 통찰력 체크리스트로 분석</h2>
-    <p class="intro">쌓인 요약을 서로 연결해서 ① 무엇이 달라졌나 → ② 왜 이어지나 → ③ 누가 움직이나 → ④ 무엇이 막고 있나 → ⑤ 어디까지 영향을 주나 → ⑥ 무엇이면 틀리나, 이 순서로 분석해요.</p>
-    <p id="flowInfo" role="status"></p>
-    <form id="flowForm">
-      <label>분석할 범위
-        <select id="flowRange" name="range">
-          <option value="today">오늘</option>
-          <option value="3" selected>최근 3일</option>
-          <option value="7">최근 7일</option>
-          <option value="30">최근 30일</option>
-          <option value="all">전체</option>
+    <div class="formRow2">
+      <label>작성자
+        <select name="author" required>
+          <option value="GPT">GPT</option>
+          <option value="Cursor">Cursor</option>
+          <option value="나">나</option>
         </select>
       </label>
-      <p id="flowCount" class="formNotice"></p>
-      <details class="flowMine" open>
-        <summary>먼저 내 5줄 써 보기 (AI 결과를 보기 전에 쓰면 연습이 돼요)</summary>
-        <label>출발 사실 — 무엇이 달라졌나?<textarea name="mine0" rows="2" maxlength="600"></textarea></label>
-        <label>연결 원리 — 왜 다음 변화가 생기나?<textarea name="mine1" rows="2" maxlength="600"></textarea></label>
-        <label>핵심 제약 — 무엇이 선택을 제한하나?<textarea name="mine2" rows="2" maxlength="600"></textarea></label>
-        <label>내 예상 — 누가, 언제, 어떻게 행동할까?<textarea name="mine3" rows="2" maxlength="600"></textarea></label>
-        <label>반증 조건 — 무엇이 확인되면 생각을 수정할까?<textarea name="mine4" rows="2" maxlength="600"></textarea></label>
-      </details>
-      <button type="submit" id="flowRun">AI로 흐름 분석하기</button>
-      <p id="flowStatus" role="status" class="formNotice"></p>
-      <small class="formNotice">분석에는 사진이 아니라 내가 쌓은 요약 글만 Google Gemini로 보내요. AI가 요약만 보고 한 추론이라 틀릴 수 있고, 투자 판단에 쓰면 안 돼요.</small>
-    </form>
-  </section>
-  <section>
-    <h2>분석 결과</h2>
-    <div id="flowResult"></div>
-  </section>
-  <section>
-    <h2>지난 분석</h2>
-    <div id="flowHistory"></div>
-  </section>
-  <div class="stepNav"><button type="button" id="newsPrevToLine">← 2. 요약</button><span></span></div>
+      <label>제목<input name="title" placeholder="예: 한국경제 지면 브리핑" maxlength="120" required></label>
+    </div>
+    <label>한 줄 요약<input name="blurb" placeholder="핵심만 한 줄" maxlength="200"></label>
+    <label>본문 요약<textarea name="body" rows="10" placeholder="브리핑·요약을 붙여 넣으세요." required></textarea></label>
+    <label class="photoPick">원본 PDF (선택)<input type="file" name="pdf" accept="application/pdf,.pdf"></label>
+    <button type="submit" class="primary">이 날짜로 저장</button>
+    <p id="newsSaveStatus" role="status" class="formNotice"></p>
+    <small class="formNotice">브라우저에 저장됩니다. 사이트에 올리는 원본(GPT PDF 등)은 배포 폴더 <code>news/files</code>에도 보관합니다.</small>
+  </form>
+</section>
+</div>
+<div id="newsTabLoad" hidden>
+<section>
+  <h2>날짜별 불러오기</h2>
+  <p id="newsLoadStatus" class="formNotice"></p>
+  <label>날짜 선택<select id="newsDaySelect"></select></label>
+  <div id="newsDayVersions" class="volHistory" style="margin-top:14px"></div>
+  <pre class="volReport" id="newsDayBody" hidden></pre>
+  <p id="newsDayLinks" class="formNotice"></p>
+</section>
 </div>
 </main><main id="museum" hidden>
 <div class="museumHead">
@@ -1275,28 +1216,162 @@ if(el('railToday'))el('railToday').textContent='Date. '+formatDotDate(new Date()
 
 function getUserArticlesMap(){return readJsonStore(USER_ART_KEY,{})}
 function getUserArticles(termId){const m=getUserArticlesMap();return Array.isArray(m[String(termId)])?m[String(termId)]:[]}
-const newsArchiveState={items:[],loading:null,merged:false};
-function getNewsMemos(){
-  const local=readJsonStore(NEWS_MEMO_KEY,[]);
-  const base=Array.isArray(local)?local:[];
-  if(!newsArchiveState.items.length)return base;
-  const seen=new Set(base.map(x=>x&&x.id).filter(Boolean));
-  const extras=newsArchiveState.items.filter(x=>x&&x.id&&!seen.has(x.id));
-  return extras.length?[...extras,...base]:base;
+const NEWS_LOCAL_KEY='taste-news-archive-v1';
+const newsArchiveState={days:[],loading:null,ready:false,selectedDate:'',selectedId:''};
+function getNewsMemos(){const v=readJsonStore(NEWS_MEMO_KEY,[]);return Array.isArray(v)?v:[]}
+function readLocalNewsDays(){
+  const v=readJsonStore(NEWS_LOCAL_KEY,[]);
+  return Array.isArray(v)?v:[];
+}
+function writeLocalNewsDays(days){return writeJsonStore(NEWS_LOCAL_KEY,days)}
+function mergeNewsDays(siteDays, localDays){
+  const map=new Map();
+  const add=(day)=>{
+    if(!day||!day.date)return;
+    if(!map.has(day.date))map.set(day.date,{date:day.date,paper:day.paper||'한국경제',versions:[]});
+    const cur=map.get(day.date);
+    if(day.paper)cur.paper=day.paper;
+    const seen=new Set((cur.versions||[]).map(v=>v.id));
+    (day.versions||[]).forEach(v=>{
+      if(!v||!v.id||seen.has(v.id))return;
+      cur.versions.push(v);seen.add(v.id);
+    });
+  };
+  (siteDays||[]).forEach(add);
+  (localDays||[]).forEach(add);
+  return [...map.values()].sort((a,b)=>b.date.localeCompare(a.date));
 }
 function loadNewsArchive(){
-  if(newsArchiveState.merged)return Promise.resolve(newsArchiveState.items);
+  if(newsArchiveState.ready&&!newsArchiveState.loading)return Promise.resolve(newsArchiveState.days);
   if(newsArchiveState.loading)return newsArchiveState.loading;
   newsArchiveState.loading=fetch('news/archive.json').then(r=>{
     if(!r.ok)throw new Error('http '+r.status);
     return r.json();
   }).then(j=>{
-    newsArchiveState.items=Array.isArray(j)?j:[];
-    newsArchiveState.merged=true;
-    return newsArchiveState.items;
-  }).catch(()=>{newsArchiveState.items=[];newsArchiveState.merged=true;return newsArchiveState.items})
-  .finally(()=>{newsArchiveState.loading=null});
+    const site=Array.isArray(j&&j.days)?j.days:(Array.isArray(j)?j:[]);
+    newsArchiveState.days=mergeNewsDays(site, readLocalNewsDays());
+    newsArchiveState.ready=true;
+    return newsArchiveState.days;
+  }).catch(()=>{
+    newsArchiveState.days=mergeNewsDays([], readLocalNewsDays());
+    newsArchiveState.ready=true;
+    return newsArchiveState.days;
+  }).finally(()=>{newsArchiveState.loading=null});
   return newsArchiveState.loading;
+}
+function renderNewsLoad(){
+  const sel=el('newsDaySelect'), box=el('newsDayVersions'), body=el('newsDayBody'), links=el('newsDayLinks'), status=el('newsLoadStatus');
+  if(!sel||!box)return;
+  const days=newsArchiveState.days||[];
+  if(status)status.textContent=days.length?days.length+'개 날짜 · GPT/Cursor 버전을 골라 보세요.':'아직 저장된 신문 요약이 없어요.';
+  const prev=sel.value;
+  sel.replaceChildren();
+  days.forEach(d=>{
+    const o=document.createElement('option');
+    o.value=d.date;o.textContent=d.date+' · '+(d.paper||'')+' · 버전 '+(d.versions||[]).length+'개';
+    sel.append(o);
+  });
+  if(!days.length){
+    box.replaceChildren();
+    if(body){body.hidden=true;body.textContent=''}
+    if(links)links.textContent='';
+    return;
+  }
+  const date=days.some(d=>d.date===prev)?prev:(newsArchiveState.selectedDate&&days.some(d=>d.date===newsArchiveState.selectedDate)?newsArchiveState.selectedDate:days[0].date);
+  sel.value=date;newsArchiveState.selectedDate=date;
+  const day=days.find(d=>d.date===date)||days[0];
+  box.replaceChildren();
+  (day.versions||[]).forEach(v=>{
+    const card=document.createElement('div');card.className='volHistCard';
+    const meta=node('p',(v.author||'')+' · '+(v.title||''));meta.className='meta';
+    const line=node('p',v.blurb||'본문 보기');line.className='line';
+    const acts=document.createElement('div');acts.className='volHistActs';
+    acts.append(button('불러오기',()=>openNewsVersion(day,v)));
+    if(v.pdf){
+      const a=document.createElement('a');a.href=v.pdf;a.target='_blank';a.rel='noopener';a.textContent='원본 PDF';
+      a.className='primary';a.style.display='inline-block';a.style.padding='6px 12px';a.style.borderRadius='8px';a.style.textDecoration='none';
+      acts.append(a);
+    }
+    if(v.md){
+      const a=document.createElement('a');a.href=v.md;a.target='_blank';a.rel='noopener';a.textContent='MD 열기';
+      acts.append(a);
+    }
+    card.append(meta,line,acts);box.append(card);
+  });
+  const prefer=(day.versions||[]).find(v=>v.id===newsArchiveState.selectedId)||(day.versions||[])[0];
+  if(prefer)openNewsVersion(day,prefer,true);
+}
+async function openNewsVersion(day,v,silent){
+  newsArchiveState.selectedDate=day.date;
+  newsArchiveState.selectedId=v.id;
+  const body=el('newsDayBody'), links=el('newsDayLinks');
+  if(links){
+    const bits=[];
+    if(v.pdf)bits.push('<a href="'+v.pdf+'" target="_blank" rel="noopener">원본 PDF</a>');
+    if(v.md)bits.push('<a href="'+v.md+'" target="_blank" rel="noopener">마크다운</a>');
+    if(v.text)bits.push('<a href="'+v.text+'" target="_blank" rel="noopener">텍스트</a>');
+    links.innerHTML=bits.join(' · ')||'';
+  }
+  if(!body)return;
+  body.hidden=false;
+  if(v.body){body.textContent=v.body;return}
+  const path=v.text||v.md;
+  if(!path){body.textContent=(v.title||'')+'\n\n'+(v.blurb||'');return}
+  body.textContent='불러오는 중…';
+  try{
+    const r=await fetch(path);
+    body.textContent=r.ok?await r.text():'파일을 열지 못했어요.';
+  }catch{body.textContent='파일을 열지 못했어요.'}
+  if(!silent)window.scrollTo({top:body.offsetTop-40,behavior:'smooth'});
+}
+if(el('newsDaySelect'))el('newsDaySelect').onchange=()=>{newsArchiveState.selectedDate=el('newsDaySelect').value;newsArchiveState.selectedId='';renderNewsLoad()};
+function fileToDataUrl(file){
+  return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(file)});
+}
+if(el('newsSaveForm'))el('newsSaveForm').onsubmit=async e=>{
+  e.preventDefault();
+  if(document.body.classList.contains('viewer')){el('newsSaveStatus').textContent='읽기 전용에서는 저장할 수 없어요.';return}
+  const f=e.target.elements;
+  const date=f.date.value, paper=(f.paper.value||'한국경제').trim(), author=f.author.value;
+  const title=(f.title.value||'').trim(), blurb=(f.blurb.value||'').trim(), body=(f.body.value||'').trim();
+  if(!date||!title||!body){el('newsSaveStatus').textContent='날짜·제목·본문을 확인해 주세요.';return}
+  const id='local-'+date+'-'+author+'-'+Date.now().toString(36);
+  const ver={id,author,title,blurb,body,at:new Date().toISOString()};
+  const pdfFile=f.pdf&&f.pdf.files&&f.pdf.files[0];
+  if(pdfFile){
+    if(pdfFile.size>4.5*1024*1024){el('newsSaveStatus').textContent='PDF는 4.5MB 이하로 올려 주세요. (큰 원본은 news/files에 배포용으로 넣어요)';return}
+    try{ver.pdfDataUrl=await fileToDataUrl(pdfFile);ver.pdfName=pdfFile.name}catch{el('newsSaveStatus').textContent='PDF를 읽지 못했어요.';return}
+  }
+  const local=readLocalNewsDays();
+  let day=local.find(d=>d.date===date);
+  if(!day){day={date,paper,versions:[]};local.unshift(day)}
+  day.paper=paper;
+  day.versions=[{...ver},...(day.versions||[]).filter(v=>!(v.author===author&&v.title===title))];
+  if(!writeLocalNewsDays(local)){el('newsSaveStatus').textContent='저장 공간을 확인해 주세요.';return}
+  newsArchiveState.ready=false;
+  await loadNewsArchive();
+  newsArchiveState.selectedDate=date;
+  newsArchiveState.selectedId=id;
+  el('newsSaveStatus').textContent='저장했어요. '+date+' · '+author;
+  setNewsTab('load');
+};
+function ensureDictExamplesSeed(){
+  if(ensureDictExamplesSeed.done)return;
+  ensureDictExamplesSeed.done=true;
+  fetch('news/dict-examples-seed.json').then(r=>r.ok?r.json():[]).then(list=>{
+    if(!Array.isArray(list)||!list.length)return;
+    const map=getUserArticlesMap();
+    let changed=false;
+    list.forEach(ex=>{
+      if(!ex||ex.termId==null)return;
+      const key=String(ex.termId);
+      const arr=Array.isArray(map[key])?map[key]:[];
+      if(arr.some(a=>a&&a.id===ex.id))return;
+      arr.unshift({id:ex.id,title:ex.title||'',summary:ex.summary||'',date:ex.date||'',source:ex.source||'',at:ex.date||new Date().toISOString()});
+      map[key]=arr;changed=true;
+    });
+    if(changed)writeJsonStore(USER_ART_KEY,map);
+  }).catch(()=>{});
 }
 function getMentionsMap(){return readJsonStore(MENTION_KEY,{})}
 
@@ -1346,33 +1421,30 @@ function setDictTab(tab){
 el('tabBtnSearch').onclick=()=>setDictTab('search');
 el('tabBtnFreq').onclick=()=>setDictTab('freq');
 
-let newsTab='write';
+let newsTab='save';
 function setNewsTab(tab){
-  newsTab=tab;
-  if(tab==='flow')renderFlow();
-  [['write','Write'],['line','Line'],['flow','Flow']].forEach(([k,n])=>{
-    el('newsTab'+n).hidden=tab!==k;
-    el('newsTabBtn'+n).setAttribute('aria-selected',tab===k);
-  });
+  newsTab=tab==='load'?'load':'save';
+  const save=newsTab==='save';
+  if(el('newsTabSave'))el('newsTabSave').hidden=!save;
+  if(el('newsTabLoad'))el('newsTabLoad').hidden=save;
+  if(el('newsTabBtnSave'))el('newsTabBtnSave').setAttribute('aria-selected',save?'true':'false');
+  if(el('newsTabBtnLoad'))el('newsTabBtnLoad').setAttribute('aria-selected',save?'false':'true');
+  if(!save)renderNewsLoad();
 }
-el('newsTabBtnWrite').onclick=()=>setNewsTab('write');
-el('newsTabBtnLine').onclick=()=>setNewsTab('line');
-el('newsTabBtnFlow').onclick=()=>setNewsTab('flow');
-const goNewsTab=t=>()=>{setNewsTab(t);window.scrollTo({top:0})};
-el('newsNextToLine').onclick=goNewsTab('line');
-el('newsPrevToWrite').onclick=goNewsTab('write');
-el('newsNextToFlow').onclick=goNewsTab('flow');
-el('newsPrevToLine').onclick=goNewsTab('line');
+if(el('newsTabBtnSave'))el('newsTabBtnSave').onclick=()=>setNewsTab('save');
+if(el('newsTabBtnLoad'))el('newsTabBtnLoad').onclick=()=>setNewsTab('load');
 function openNewsPage(){
-  if(document.body.classList.contains('viewer')&&newsTab==='write')setNewsTab('line');
-  const f=el('newsMemoForm');
+  const locked=document.body.classList.contains('viewer');
+  if(locked)setNewsTab('load');
+  else setNewsTab(newsTab||'save');
+  const f=el('newsSaveForm');
   if(f&&!f.elements.date.value)f.elements.date.value=todayStamp();
-  const finish=()=>{renderNewsMemos();renderFlow()};
-  loadNewsArchive().then(finish).catch(finish);
-  const rt=el('rangeTo'),rf=el('rangeFrom');
-  if(rt&&!rt.value)rt.value=todayStamp();
-  if(rf&&!rf.value){const d=new Date();d.setDate(d.getDate()-6);rf.value=localDate(d)}
-  if(!dictState.terms)dictLoad().then(()=>renderNewsMemos()).catch(()=>{});
+  if(f)[...f.elements].forEach(inp=>{
+    if(inp.tagName==='BUTTON')inp.disabled=locked;
+    else if('disabled' in inp)inp.disabled=locked;
+  });
+  loadNewsArchive().then(()=>{renderNewsLoad();ensureDictExamplesSeed()}).catch(()=>renderNewsLoad());
+  if(!dictState.terms)dictLoad().then(()=>ensureDictExamplesSeed()).catch(()=>{});
 }
 
 function route(){
@@ -1974,8 +2046,8 @@ function renderNewsSelectedChips(){
     chip.append(x);wrap.append(chip);
   }
 }
-el('newsTermInput').oninput=()=>{
-  const box=el('newsTermSuggest');box.replaceChildren();
+if(el('newsTermInput'))el('newsTermInput').oninput=()=>{
+  const box=el('newsTermSuggest');if(!box)return;box.replaceChildren();
   const q=el('newsTermInput').value;
   if(!dictState.terms||!dictNorm(q))return;
   const hits=dictSearch(q).filter(t=>!dictState.newsSelected.some(s=>s.id===t.id)).slice(0,6);
@@ -1989,7 +2061,7 @@ el('newsTermInput').oninput=()=>{
     b.type='button';box.append(b);
   }
 };
-const newsPicker=makePhotoPicker(el('newsMemoForm'),el('newsMemoForm').elements.photos,el('newsPhotoPreview'));
+const newsPicker=(el('newsMemoForm')&&el('newsPhotoPreview'))?makePhotoPicker(el('newsMemoForm'),el('newsMemoForm').elements.photos,el('newsPhotoPreview')):{files:()=>[],count:()=>0,clear:()=>{}};
 const FLOW_KEY='flow-analyses-v1';
 const FLOW_RANGE_LABEL={today:'오늘','3':'최근 3일','7':'최근 7일','30':'최근 30일',all:'전체'};
 const FLOW_RANGE_LIMIT={today:0,'3':3,'7':7,'30':30,all:Infinity};
@@ -2381,8 +2453,8 @@ function renderFlow(){
     hist.append(row);
   });
 }
-el('flowForm').onsubmit=e=>{e.preventDefault();startFlow()};
-el('flowRange').onchange=renderFlowCount;
+if(el('flowForm'))el('flowForm').onsubmit=e=>{e.preventDefault();startFlow()};
+if(el('flowRange'))el('flowRange').onchange=renderFlowCount;
 
 function newsCard(m){
   const card=node('div','');card.className='newsCard';
@@ -2414,17 +2486,19 @@ function newsCard(m){
   return card;
 }
 function renderNewsMemos(){
+  const list=el('newsMemoList');
+  if(!list)return;
   const all=getNewsMemos().slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   const today=all.filter(m=>daysAgo(m.date)<=0);
   const recent=all.filter(m=>{const d=daysAgo(m.date);return d>=1&&d<=3});
   const past=all.filter(m=>daysAgo(m.date)>=1);
   const batches=today.filter(m=>memoArticles(m).length>0).slice().reverse();
   const activeToday=today.filter(m=>!isMemoSummaryDone(m)&&!m.hiddenInFeed);
-  el('newsMemoStatus').textContent=!all.length?'아직 기록한 신문 요약이 없어요. 오늘 읽은 기사 캡처부터 올려 보세요.':(activeToday.length?'요약 진행/대기 중 '+activeToday.length+'건 · 아래에 완료된 PDF '+batches.length+'개가 정리돼 있어요.':(batches.length?'오늘 요약이 끝난 '+batches.length+'개 묶음은 아래 ‘오늘의 기사 요약 PDF들’에 정리돼 있어요.':'오늘 기록한 요약은 아직 없어요. (전체 '+all.length+'건)'));
-  el('newsTabBtnLine').textContent=all.length?'2. 요약 ('+all.length+')':'2. 요약';
+  if(el('newsMemoStatus'))el('newsMemoStatus').textContent=!all.length?'아직 기록한 신문 요약이 없어요.':(activeToday.length?'요약 진행/대기 중 '+activeToday.length+'건':(batches.length?'오늘 요약 '+batches.length+'개':'오늘 요약 없음 (전체 '+all.length+'건)'));
+  if(el('newsTabBtnLine'))el('newsTabBtnLine').textContent=all.length?'2. 요약 ('+all.length+')':'2. 요약';
   const flowDates=all.map(m=>m.date).filter(Boolean).sort();
-  el('flowInfo').textContent=all.length?'지금까지 '+all.length+'건의 요약이 쌓여 있어요'+(flowDates.length?' ('+flowDates[0]+' ~ '+flowDates[flowDates.length-1]+')':'')+'.':'아직 쌓인 요약이 없어요. 먼저 요약을 기록해 주세요.';
-  const list=el('newsMemoList');list.replaceChildren();
+  if(el('flowInfo'))el('flowInfo').textContent=all.length?'지금까지 '+all.length+'건'+(flowDates.length?' ('+flowDates[0]+' ~ '+flowDates[flowDates.length-1]+')':''):'아직 쌓인 요약이 없어요.';
+  list.replaceChildren();
   const pdfBar=el('todayPdfBar');if(pdfBar){
     pdfBar.replaceChildren();
     if(!batches.length){
@@ -2472,7 +2546,7 @@ function scheduleMidnightRefresh(){
   midnightTimer=setTimeout(()=>{renderNewsMemos();scheduleMidnightRefresh()},Math.max(5000,next-now));
 }
 scheduleMidnightRefresh();
-el('newsMemoForm').onsubmit=async e=>{
+if(el('newsMemoForm'))el('newsMemoForm').onsubmit=async e=>{
   e.preventDefault();
   const f=e.target.elements,status=el('newsFormStatus');
   const title=f.title.value.trim(),note=f.note.value.trim();
@@ -2481,7 +2555,7 @@ el('newsMemoForm').onsubmit=async e=>{
   submitBtn.disabled=true;status.textContent='저장하는 중이에요…';
   try{
     const photoIds=newsPicker.count()?await savePickedPhotos(newsPicker.files()):[];
-    const auto=f.autoSummary.checked;
+    const auto=f.autoSummary&&f.autoSummary.checked;
     const entry={
       id:makeId(),
       date:f.date.value||todayStamp(),
@@ -2499,9 +2573,9 @@ el('newsMemoForm').onsubmit=async e=>{
     newsPicker.clear();
     dictState.newsSelected=[];
     renderNewsSelectedChips();
-    el('newsTermSuggest').replaceChildren();
-    status.textContent=auto&&photoIds.length?'저장했어요. AI 요약은 ‘2. 요약’ 탭에서 확인해요.':'저장했어요. ‘2. 요약’ 탭에서 확인해요.';
-    renderNewsMemos();
+    if(el('newsTermSuggest'))el('newsTermSuggest').replaceChildren();
+    status.textContent='저장했어요.';
+    if(typeof renderNewsMemos==='function')renderNewsMemos();
     if(auto&&photoIds.length)runSummary({kind:'memo',entryId:entry.id},photoIds,true);
   }catch{
     status.textContent='저장하지 못했어요. 이미지 파일인지, 브라우저 저장 공간이 충분한지 확인해 주세요.';
@@ -3044,7 +3118,7 @@ el('nwcForm').onsubmit=e=>{
   renderNwcHistory();
   el('nwcFormStatus').textContent='저장했어요. '+rec.company+' · '+rec.date;
 };
-el('rangePdfBtn').onclick=async()=>{
+if(el('rangePdfBtn'))el('rangePdfBtn').onclick=async()=>{
   const from=el('rangeFrom').value,to=el('rangeTo').value,status=el('rangePdfStatus'),btn=el('rangePdfBtn');
   if(!from||!to||from>to){status.textContent='시작 날짜와 끝 날짜를 확인해 주세요.';return}
   const list=getNewsMemos().filter(m=>m.date&&m.date>=from&&m.date<=to);
