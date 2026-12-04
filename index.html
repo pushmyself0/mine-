@@ -2688,7 +2688,7 @@ function renderVolHistory(){
     const meta=node('p',rec.date+' · '+rec.source+(rec.prev!=null?' · 전일 '+Number(rec.prev).toFixed(2):''));
     meta.className='meta';
     const line=node('p','VKOSPI '+Number(rec.vkospi).toFixed(2)+' · '+volStatusLabel(rec.vkospi)+
-      ' · 월 ±+(rec.vkospi/3.26).toFixed(2)+'% · 일 ±'+(rec.vkospi/15.8).toFixed(2)+'%');
+      ' · 월 ±'+(rec.vkospi/3.26).toFixed(2)+'% · 일 ±'+(rec.vkospi/15.8).toFixed(2)+'%');
     line.className='line';
     const acts=document.createElement('div');acts.className='volHistActs';
     acts.append(
