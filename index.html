@@ -332,6 +332,13 @@ dialog.museumDlg{width:min(640px,94vw);max-height:88vh;overflow:auto}
 @media(max-width:960px){.museumGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.museumGrid{grid-template-columns:1fr}.calCell{min-height:54px;padding:4px}}
 body.viewer #newsTabBtnWrite,body.viewer #newsTabWrite,body.viewer #newsNextToLine,body.viewer #newsPrevToWrite,body.viewer #flowForm,body.viewer #newsPage .artDel,body.viewer .aiBtn,body.viewer .flowOwner,body.viewer .flowMineBox,body.viewer #museumOpenWrite,body.viewer #museumReadBox .museumDlgAct button:not(.primary),body.viewer #calEventForm,body.viewer #study .primary,body.viewer #study button[onclick*="courseBox"],body.viewer #study #routinePanel details,body.viewer #study .artDel,body.viewer #journal section,body.viewer #dictMentionBtn,body.viewer #importArchiveBtn,body.viewer #baekImportBtn,body.viewer #baekExportBtn,body.viewer #baekAddForm,body.viewer #baekDeleteBtn,body.viewer .baekOwner{display:none!important}
+/* 방문자(읽기 전용): 박물관·수업과 과제 메뉴/페이지 숨김 — 잠금 해제(본인)만 보임 */
+body.viewer a[data-route=study],
+body.viewer a[data-route=museum],
+body.viewer .magCard[href="#study"],
+body.viewer .magCard[href="#museum"],
+body.viewer #study,
+body.viewer #museum{display:none!important}
 .dayFile{margin:0 0 10px;padding:12px 16px}
 .dayFile summary{font-weight:650;font-size:14.5px}
 .dayItem{border-top:1px solid var(--line);padding:10px 0 4px;margin-top:10px}
@@ -1692,9 +1699,14 @@ function openNewsPage(initialTab){
 }
 
 function route(){
-  const raw=location.hash.slice(1),
-    k=raw==='memo'?'museum':(raw==='money'?'vol':raw),
-    isVol=k==='vol'||k==='vkospi',
+  let raw=location.hash.slice(1),
+    k=raw==='memo'?'museum':(raw==='money'?'vol':raw);
+  // 방문자는 박물관·수업과 과제 접근 불가 (URL 직접 입력 포함)
+  if(document.body.classList.contains('viewer')&&(k==='study'||k==='museum'||k==='memo')){
+    location.hash='#home';
+    return;
+  }
+  const isVol=k==='vol'||k==='vkospi',
     isDict=k==='dictionary',
     isBaek=k==='baek',
     isInsight=k==='insight',
