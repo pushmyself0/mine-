@@ -1275,7 +1275,29 @@ if(el('railToday'))el('railToday').textContent='Date. '+formatDotDate(new Date()
 
 function getUserArticlesMap(){return readJsonStore(USER_ART_KEY,{})}
 function getUserArticles(termId){const m=getUserArticlesMap();return Array.isArray(m[String(termId)])?m[String(termId)]:[]}
-function getNewsMemos(){const v=readJsonStore(NEWS_MEMO_KEY,[]);return Array.isArray(v)?v:[]}
+const newsArchiveState={items:[],loading:null,merged:false};
+function getNewsMemos(){
+  const local=readJsonStore(NEWS_MEMO_KEY,[]);
+  const base=Array.isArray(local)?local:[];
+  if(!newsArchiveState.items.length)return base;
+  const seen=new Set(base.map(x=>x&&x.id).filter(Boolean));
+  const extras=newsArchiveState.items.filter(x=>x&&x.id&&!seen.has(x.id));
+  return extras.length?[...extras,...base]:base;
+}
+function loadNewsArchive(){
+  if(newsArchiveState.merged)return Promise.resolve(newsArchiveState.items);
+  if(newsArchiveState.loading)return newsArchiveState.loading;
+  newsArchiveState.loading=fetch('news/archive.json').then(r=>{
+    if(!r.ok)throw new Error('http '+r.status);
+    return r.json();
+  }).then(j=>{
+    newsArchiveState.items=Array.isArray(j)?j:[];
+    newsArchiveState.merged=true;
+    return newsArchiveState.items;
+  }).catch(()=>{newsArchiveState.items=[];newsArchiveState.merged=true;return newsArchiveState.items})
+  .finally(()=>{newsArchiveState.loading=null});
+  return newsArchiveState.loading;
+}
 function getMentionsMap(){return readJsonStore(MENTION_KEY,{})}
 
 function getTermStatsMap(){
@@ -1345,7 +1367,8 @@ function openNewsPage(){
   if(document.body.classList.contains('viewer')&&newsTab==='write')setNewsTab('line');
   const f=el('newsMemoForm');
   if(f&&!f.elements.date.value)f.elements.date.value=todayStamp();
-  renderNewsMemos();renderFlow();
+  const finish=()=>{renderNewsMemos();renderFlow()};
+  loadNewsArchive().then(finish).catch(finish);
   const rt=el('rangeTo'),rf=el('rangeFrom');
   if(rt&&!rt.value)rt.value=todayStamp();
   if(rf&&!rf.value){const d=new Date();d.setDate(d.getDate()-6);rf.value=localDate(d)}
