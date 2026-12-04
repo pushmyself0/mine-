@@ -247,6 +247,11 @@ dialog::backdrop{background:rgba(20,19,17,.45);backdrop-filter:blur(5px)}
 .volChartCanvas{display:block;width:100%;height:auto;max-width:100%}
 .volChartEmpty{margin:0;padding:28px 8px;text-align:center;color:var(--muted);font-size:14px}
 @media(max-width:600px){.volStats{grid-template-columns:1fr}}
+.volTermList{display:grid;gap:10px;margin:12px 0 0;padding:0;list-style:none}
+.volTermList li{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+.volTermList strong{display:block;font-size:14.5px;margin:0 0 4px;letter-spacing:-.02em}
+.volTermList span{display:block;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.volTermList code{font-size:12.5px;color:var(--ink);background:var(--bg);padding:1px 5px;border-radius:4px}
 .syncBtn{padding:3px 10px;font-size:12.5px;margin-left:6px}
 /* Study Calendar */
 .calBar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;flex-wrap:wrap}
@@ -859,10 +864,11 @@ button.photoThumb:hover{border-color:var(--blue)}
 </main>
 <main id="volPage" hidden>
 <h1>분석 보고서</h1>
-<p class="intro">VKOSPI 변동성과 기업 순운전자본(NWC)·순유동자산가치(NCAV)를 PDF 산식대로 기입·저장합니다. 가격 기준 충족만으로 투자 적격을 보장하지 않습니다.</p>
+<p class="intro">VKOSPI 변동성, NWC·NCAV, BED 적정주가를 산식대로 기입·저장합니다. 계산 결과는 참고용이며 투자 적격을 보장하지 않습니다.</p>
 <div class="dictTabs" role="tablist" aria-label="분석 보고서 전환">
   <button type="button" role="tab" id="volTabBtnVk" aria-selected="true">1. 변동성 (VKOSPI)</button>
   <button type="button" role="tab" id="volTabBtnNwc" aria-selected="false">2. 순운전자본 (NWC·NCAV)</button>
+  <button type="button" role="tab" id="volTabBtnBed" aria-selected="false">3. BED 적정주가</button>
 </div>
 <div id="volTabVk">
 <section>
@@ -941,6 +947,78 @@ button.photoThumb:hover{border-color:var(--blue)}
   <h2>저장한 NWC·NCAV 보고서</h2>
   <p id="nwcHistCount" class="formNotice"></p>
   <div id="nwcHistory" class="volHistory"></div>
+</section>
+<section>
+  <h2>이 카테고리 용어</h2>
+  <ul class="volTermList">
+    <li><strong>유동자산</strong><span>1년 안에 현금화할 수 있는 자산(현금·매출채권·재고 등).</span></li>
+    <li><strong>유동부채</strong><span>1년 안에 갚아야 할 부채.</span></li>
+    <li><strong>비유동부채</strong><span>1년 뒤에 갚는 장기 부채.</span></li>
+    <li><strong>NWC (순운전자본)</strong><span><code>유동자산 − 유동부채</code>. 단기 지급 능력·유동성 지표.</span></li>
+    <li><strong>NCAV (순유동자산가치)</strong><span><code>유동자산 − 총부채</code>. 비유동자산을 빼고 보는 보수적 자산가치.</span></li>
+    <li><strong>시가총액 / NCAV ≤ 2/3</strong><span>그레이엄식 넷넷 가격 기준. NCAV가 양수일 때만 의미 있음.</span></li>
+  </ul>
+</section>
+</div>
+<div id="volTabBed" hidden>
+<section>
+  <h2>BED 적정주가 기입</h2>
+  <p class="formNotice" style="margin-top:0">ValuationSheet 산식: 적정주가 = BPS × (ROE ÷ r). r은 요구수익률에서 배당수익률에 따라 깎습니다. 적자·고성장주에는 맞지 않을 수 있습니다.</p>
+  <form id="bedForm">
+    <div class="formRow2">
+      <label>평가일<input type="date" name="date" required></label>
+      <label>종목명<input name="ticker" placeholder="예: 삼성전자" maxlength="80" required></label>
+    </div>
+    <div class="formRow2">
+      <label>현재주가<input type="number" name="price" step="0.01" min="0.01" placeholder="예: 9740" required></label>
+      <label>BPS (주당순자산)<input type="number" name="bps" step="0.01" placeholder="예: 9336" required></label>
+    </div>
+    <div class="formRow2">
+      <label>EPS (주당순이익)<input type="number" name="eps" step="0.01" placeholder="예: 973" required></label>
+      <label>DPS (주당배당금)<input type="number" name="dps" step="0.01" min="0" placeholder="예: 120" required></label>
+    </div>
+    <div class="formRow2">
+      <label>ROE (%)<input type="number" name="roe" step="0.01" placeholder="예: 11.22" required></label>
+      <label>요구수익률 (%)<input type="number" name="req" step="0.01" min="0.01" value="8" required></label>
+    </div>
+    <label>출처 · 메모 (선택)<input name="note" placeholder="결산연도·컨센서스 출처 등" maxlength="160"></label>
+    <button type="submit" class="primary">보고서 만들기 · 저장</button>
+    <p id="bedFormStatus" role="status" class="formNotice"></p>
+  </form>
+  <div class="volStats" id="bedStats" hidden>
+    <div class="volStat" id="bedStatFair"><small>적정주가</small><strong>—</strong></div>
+    <div class="volStat" id="bedStatParity"><small>패리티 (현재/적정)</small><strong>—</strong></div>
+    <div class="volStat" id="bedStatExp"><small>기대수익률</small><strong>—</strong></div>
+  </div>
+  <pre class="volReport" id="bedReport" hidden></pre>
+</section>
+<section>
+  <h2>저장한 BED 보고서</h2>
+  <p id="bedHistCount" class="formNotice"></p>
+  <div id="bedHistory" class="volHistory"></div>
+</section>
+<section>
+  <h2>이 카테고리 용어</h2>
+  <ul class="volTermList">
+    <li><strong>BPS (Book value Per Share)</strong><span>주당순자산. 자기자본 ÷ 발행주식수. BED식의 핵심 곱셈 인자.</span></li>
+    <li><strong>EPS (Earnings Per Share)</strong><span>주당순이익. 당기순이익 ÷ 발행주식수. 음수(적자)면 BED 적정가가 의미를 잃음.</span></li>
+    <li><strong>DPS (Dividend Per Share)</strong><span>주당배당금. 배당수익률 계산에 쓰여 r(할인율)을 낮추는 재료.</span></li>
+    <li><strong>ROE (Return On Equity)</strong><span>자기자본이익률(%). 자본으로 얼마나 이익을 내는지. <code>ROE/r</code> 배수의 분자.</span></li>
+    <li><strong>요구수익률</strong><span>투자자가 최소한 원하는 연 수익률(%). 기본값 8. 여기서부터 배당에 따라 r을 깎음.</span></li>
+    <li><strong>배당수익률</strong><span><code>DPS ÷ 현재주가 × 100</code>. 높을수록 할인율 r을 더 낮춤.</span></li>
+    <li><strong>r (할인율)</strong><span>요구수익률에서 배당수익률 구간에 따라 0~1%p 차감한 값. BED 배수의 분모.</span></li>
+    <li><strong>ROE/r</strong><span><code>ROE ÷ r</code>. 자본이익이 요구수익 대비 몇 배인지. 적정가 = BPS × 이 배수.</span></li>
+    <li><strong>시가수익률</strong><span><code>EPS ÷ 현재주가 × 100</code>. 주가 대비 이익 비중(%). PER의 역수 계열.</span></li>
+    <li><strong>자본배율</strong><span><code>BPS ÷ 현재주가</code> (= 1/PBR). 클수록 장부가치 대비 싸다는 심리 안전마진.</span></li>
+    <li><strong>PER</strong><span><code>현재주가 ÷ EPS</code>. 이익 대비 주가 배수.</span></li>
+    <li><strong>PBR</strong><span><code>현재주가 ÷ BPS</code>. 순자산 대비 주가 배수.</span></li>
+    <li><strong>PERR</strong><span><code>PER ÷ ROE</code>. PER을 ROE로 나눈 교차 검증 지표.</span></li>
+    <li><strong>PBRR</strong><span><code>PBR ÷ (ROE/10)</code>. PBR을 ROE 스케일로 나눈 교차 검증 지표.</span></li>
+    <li><strong>적정주가 (BED)</strong><span><code>ROUND(BPS × ROE/r, −1)</code>. 10원 단위 반올림한 BED 목표가격.</span></li>
+    <li><strong>패리티</strong><span><code>현재주가 ÷ 적정주가</code>. 1보다 작으면 현재가가 적정가 아래(저평가 쪽).</span></li>
+    <li><strong>기대수익률</strong><span><code>(적정주가 − 현재주가) ÷ 현재주가</code>. 적정가까지 간다고 가정할 때의 상승 여력.</span></li>
+    <li><strong>컨센서스 / 비고</strong><span>시트 메모란. 자동계산 없음. 애널 목표가·출처를 적어 두는 칸.</span></li>
+  </ul>
 </section>
 </div>
 </main>
@@ -3033,14 +3111,15 @@ function renderVolHistory(){
   });
 }
 function setVolTab(which){
-  const vk=which!=='nwc';
-  const tabVk=el('volTabVk'), tabNwc=el('volTabNwc');
-  const btnVk=el('volTabBtnVk'), btnNwc=el('volTabBtnNwc');
-  if(tabVk)tabVk.hidden=!vk;
-  if(tabNwc)tabNwc.hidden=vk;
-  if(btnVk)btnVk.setAttribute('aria-selected',vk?'true':'false');
-  if(btnNwc)btnNwc.setAttribute('aria-selected',vk?'false':'true');
-  if(vk)setTimeout(renderVolChart,0);
+  const map={vk:'volTabVk',nwc:'volTabNwc',bed:'volTabBed'};
+  const btnMap={vk:'volTabBtnVk',nwc:'volTabBtnNwc',bed:'volTabBtnBed'};
+  const key=map[which]?which:'vk';
+  Object.keys(map).forEach(k=>{
+    const tab=el(map[k]), btn=el(btnMap[k]);
+    if(tab)tab.hidden=k!==key;
+    if(btn)btn.setAttribute('aria-selected',k===key?'true':'false');
+  });
+  if(key==='vk')setTimeout(renderVolChart,0);
 }
 function openVolPage(){
   const locked=document.body.classList.contains('viewer');
@@ -3057,15 +3136,22 @@ function openVolPage(){
   const nf=el('nwcForm');
   if(nf&&!nf.elements.date.value)nf.elements.date.value=todayStamp();
   lockForm(nf);
+  const bf=el('bedForm');
+  if(bf&&!bf.elements.date.value)bf.elements.date.value=todayStamp();
+  lockForm(bf);
   renderVolHistory();
   renderNwcHistory();
+  renderBedHistory();
   const latest=readVolReports()[0];
   if(latest)showVolReport(latest);
   const latestN=readNwcReports()[0];
   if(latestN)showNwcReport(latestN);
+  const latestB=readBedReports()[0];
+  if(latestB)showBedReport(latestB);
 }
 el('volTabBtnVk').onclick=()=>setVolTab('vk');
 el('volTabBtnNwc').onclick=()=>setVolTab('nwc');
+if(el('volTabBtnBed'))el('volTabBtnBed').onclick=()=>setVolTab('bed');
 el('volForm').onsubmit=e=>{
   e.preventDefault();
   if(document.body.classList.contains('viewer')){el('volFormStatus').textContent='읽기 전용에서는 저장할 수 없어요.';return}
@@ -3225,6 +3311,154 @@ el('nwcForm').onsubmit=e=>{
   showNwcReport(rec);
   renderNwcHistory();
   el('nwcFormStatus').textContent='저장했어요. '+rec.company+' · '+rec.date;
+};
+
+/* ---------- BED valuation (ValuationSheet) ---------- */
+const BED_KEY='taste-bed-v1';
+function readBedReports(){
+  const v=readJsonStore(BED_KEY,[]);
+  return Array.isArray(v)?v:[];
+}
+function saveBedReports(list){return writeJsonStore(BED_KEY,list)}
+function bedFmt(n, digits){
+  const d=digits==null?2:digits;
+  return n.toLocaleString('ko-KR',{minimumFractionDigits:0,maximumFractionDigits:d});
+}
+function bedPct(n){
+  return (n*100).toLocaleString('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+}
+function bedDiscountR(divYieldPct, req){
+  if(divYieldPct<1)return req;
+  if(divYieldPct<2)return req-0.2;
+  if(divYieldPct<3)return req-0.4;
+  if(divYieldPct<4)return req-0.6;
+  if(divYieldPct<5)return req-0.8;
+  return req-1;
+}
+function calcBed(rec){
+  const price=rec.price, bps=rec.bps, eps=rec.eps, dps=rec.dps, roe=rec.roe, req=rec.req;
+  const divYield=price?dps/price*100:NaN;
+  const r=bedDiscountR(divYield, req);
+  const roeOverR=(r!==0)?roe/r:NaN;
+  const earnYield=price?eps/price*100:NaN;
+  const capitalMult=price?bps/price:NaN;
+  const per=eps!==0?price/eps:NaN;
+  const pbr=bps!==0?price/bps:NaN;
+  const perr=(Number.isFinite(per)&&roe!==0)?per/roe:NaN;
+  const pbrr=(Number.isFinite(pbr)&&roe!==0)?pbr/(roe/10):NaN;
+  const fair=Number.isFinite(roeOverR)?Math.round(bps*roeOverR/10)*10:NaN;
+  const parity=(Number.isFinite(fair)&&fair!==0)?price/fair:NaN;
+  const expected=(Number.isFinite(fair)&&price)?(fair-price)/price:NaN;
+  return {divYield,r,roeOverR,earnYield,capitalMult,per,pbr,perr,pbrr,fair,parity,expected};
+}
+function buildBedReport(rec){
+  const c=calcBed(rec);
+  const f=n=>Number.isFinite(n)?bedFmt(n):'—';
+  const lines=[
+    'PROJECT INVESTMENT  /  기업가치 분석',
+    'BED 적정주가 (BPS × ROE/r)',
+    '평가일: '+rec.date+'  |  종목: '+rec.ticker+(rec.note?'  |  '+rec.note:''),
+    '',
+    '01  입력',
+    '현재주가: '+f(rec.price),
+    'BPS: '+f(rec.bps)+'  |  EPS: '+f(rec.eps)+'  |  DPS: '+f(rec.dps),
+    'ROE: '+f(rec.roe)+'%  |  요구수익률: '+f(rec.req)+'%',
+    '',
+    '02  할인율 r',
+    '배당수익률 = DPS/주가×100 = '+f(c.divYield)+'%',
+    'r = 요구수익률에서 배당구간 차감 → '+f(c.r)+'%',
+    'ROE/r = '+f(c.roeOverR),
+    '',
+    '03  BED 적정주가',
+    '적정주가 = ROUND(BPS × ROE/r, −1) = '+f(c.fair),
+    '패리티(현재/적정) = '+f(c.parity),
+    '기대수익률 = '+ (Number.isFinite(c.expected)?bedPct(c.expected):'—'),
+    '',
+    '04  교차 지표',
+    '시가수익률: '+f(c.earnYield)+'%  |  자본배율: '+f(c.capitalMult),
+    'PER: '+f(c.per)+'  |  PBR: '+f(c.pbr),
+    'PERR: '+f(c.perr)+'  |  PBRR: '+f(c.pbrr),
+    '',
+    '05  유의사항',
+    'EPS·ROE가 음수이거나 BPS가 주가 대비 과도히 낮은 성장주에는 BED식이 맞지 않을 수 있음.',
+    '본 정보는 참고용이며 투자 판단과 책임은 본인에게 있습니다.'
+  ];
+  return lines.join('\n');
+}
+function showBedReport(rec){
+  const c=calcBed(rec);
+  const stats=el('bedStats'), report=el('bedReport');
+  if(!stats||!report)return;
+  stats.hidden=false;report.hidden=false;
+  const fairEl=el('bedStatFair'), parEl=el('bedStatParity'), expEl=el('bedStatExp');
+  fairEl.querySelector('strong').textContent=Number.isFinite(c.fair)?bedFmt(c.fair,0):'—';
+  parEl.querySelector('strong').textContent=Number.isFinite(c.parity)?bedFmt(c.parity):'—';
+  expEl.querySelector('strong').textContent=Number.isFinite(c.expected)?bedPct(c.expected):'—';
+  const cheap=Number.isFinite(c.parity)&&c.parity<1;
+  const rich=Number.isFinite(c.parity)&&c.parity>1.2;
+  parEl.classList.toggle('warn',rich);
+  parEl.classList.toggle('alert',!Number.isFinite(c.fair)||c.fair<=0);
+  expEl.classList.toggle('warn',Number.isFinite(c.expected)&&c.expected<0);
+  if(cheap){parEl.classList.remove('warn','alert')}
+  report.textContent=rec.text||buildBedReport(rec);
+}
+function renderBedHistory(){
+  const box=el('bedHistory'), count=el('bedHistCount');
+  if(!box)return;
+  const list=readBedReports();
+  if(count)count.textContent=list.length?list.length+'건 저장됨':'아직 저장된 보고서가 없어요.';
+  box.replaceChildren();
+  list.forEach(rec=>{
+    const c=calcBed(rec);
+    const card=document.createElement('div');card.className='volHistCard';
+    const meta=node('p',rec.date+' · '+rec.ticker+(rec.note?' · '+rec.note:''));
+    meta.className='meta';
+    const line=node('p',
+      '적정 '+ (Number.isFinite(c.fair)?bedFmt(c.fair,0):'—')+
+      ' · 패리티 '+(Number.isFinite(c.parity)?bedFmt(c.parity):'—')+
+      ' · 기대 '+(Number.isFinite(c.expected)?bedPct(c.expected):'—')+
+      ' · ROE/r '+(Number.isFinite(c.roeOverR)?bedFmt(c.roeOverR):'—')
+    );
+    line.className='line';
+    const acts=document.createElement('div');acts.className='volHistActs';
+    acts.append(
+      button('보고서 보기',()=>{setVolTab('bed');showBedReport(rec)}),
+      button('삭제',()=>{
+        if(!confirm('이 보고서를 삭제할까요?'))return;
+        saveBedReports(readBedReports().filter(x=>x.id!==rec.id));
+        renderBedHistory();
+      })
+    );
+    card.append(meta,line,acts);box.append(card);
+  });
+}
+if(el('bedForm'))el('bedForm').onsubmit=e=>{
+  e.preventDefault();
+  if(document.body.classList.contains('viewer')){el('bedFormStatus').textContent='읽기 전용에서는 저장할 수 없어요.';return}
+  const f=e.target.elements;
+  const ticker=(f.ticker.value||'').trim();
+  const price=Number(f.price.value), bps=Number(f.bps.value), eps=Number(f.eps.value);
+  const dps=Number(f.dps.value), roe=Number(f.roe.value), req=Number(f.req.value);
+  if(!ticker){el('bedFormStatus').textContent='종목명을 확인해 주세요.';return}
+  if(![price,bps,eps,dps,roe,req].every(n=>Number.isFinite(n))){el('bedFormStatus').textContent='숫자를 확인해 주세요.';return}
+  if(!(price>0)||!(req>0)){el('bedFormStatus').textContent='현재주가·요구수익률은 0보다 커야 합니다.';return}
+  if(dps<0){el('bedFormStatus').textContent='DPS는 0 이상이어야 합니다.';return}
+  const rec={
+    id:makeId(),
+    at:new Date().toISOString(),
+    date:f.date.value,
+    ticker,
+    price,bps,eps,dps,roe,req,
+    note:(f.note.value||'').trim(),
+    text:''
+  };
+  rec.text=buildBedReport(rec);
+  const list=readBedReports().filter(x=>!(x.date===rec.date&&x.ticker===rec.ticker&&x.price===rec.price&&x.bps===rec.bps&&x.eps===rec.eps&&x.dps===rec.dps&&x.roe===rec.roe&&x.req===rec.req));
+  list.unshift(rec);
+  if(!saveBedReports(list)){el('bedFormStatus').textContent='저장 공간을 확인해 주세요.';return}
+  showBedReport(rec);
+  renderBedHistory();
+  el('bedFormStatus').textContent='저장했어요. '+rec.ticker+' · '+rec.date;
 };
 if(el('rangePdfBtn'))el('rangePdfBtn').onclick=async()=>{
   const from=el('rangeFrom').value,to=el('rangeTo').value,status=el('rangePdfStatus'),btn=el('rangePdfBtn');
