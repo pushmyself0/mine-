@@ -476,6 +476,10 @@ dialog.pdfDlg .pdfBody img{display:block;width:100%;max-width:780px;height:auto;
 .newsPdfRow a{font-size:13px}
 .newsPdfItem .blurb{margin:0 0 10px;font-size:13.5px;line-height:1.55;color:var(--muted);word-break:keep-all;overflow-wrap:break-word}
 .newsPdfFrame{display:block;width:100%;height:min(68vh,700px);border:1px solid var(--line);border-radius:8px;background:#fafaf8}
+.newsLookupStack{display:grid;gap:8px;max-width:220px;margin-top:4px}
+.newsLookupStack label{margin:0}
+.newsLookupStack input[type=date]{width:100%}
+.newsLookupStack button{width:fit-content;padding:6px 12px;font-size:13px}
 .newsCompare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 @media(max-width:760px){.newsCompare{grid-template-columns:1fr}}
 .newsBriefPane{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 16px 14px;min-height:320px;display:flex;flex-direction:column;gap:10px}
@@ -882,7 +886,7 @@ button.photoThumb:hover{border-color:var(--blue)}
 <section>
   <h2>지나간 신문 불러오기</h2>
   <p class="formNotice" style="margin-top:0">더 오래된 PDF는 브라우저·사이트 보관본에서 날짜로 다시 엽니다.</p>
-  <div class="formRow2">
+  <div class="newsLookupStack">
     <label>날짜<input type="date" id="newsLookupDate"></label>
     <button type="button" id="newsLookupBtn" class="primary">불러오기</button>
   </div>
