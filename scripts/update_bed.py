@@ -6,6 +6,7 @@ import json
 import math
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Optional
 
 import yfinance as yf
 
@@ -66,13 +67,14 @@ def _num(v):
         return None
 
 
-def fetch_one(symbol: str, name: str, req: float) -> dict:
+def fetch_one(symbol: str, name: str, req: float, market: str = "", rank: Optional[int] = None) -> dict:
+    base = {"symbol": symbol, "name": name, "market": market or None, "rank": rank}
     t = yf.Ticker(symbol)
     info = {}
     try:
         info = t.info or {}
     except Exception as e:  # noqa: BLE001
-        return {"symbol": symbol, "name": name, "ok": False, "error": f"info: {e}"}
+        return {**base, "ok": False, "error": f"info: {e}"}
 
     price = _num(info.get("currentPrice")) or _num(info.get("regularMarketPrice"))
     if price is None:
@@ -117,10 +119,11 @@ def fetch_one(symbol: str, name: str, req: float) -> dict:
         roe = (eps / bps) * 100
 
     missing = [k for k, v in (("price", price), ("bps", bps), ("eps", eps), ("roe", roe)) if v is None]
+    disp_name = name or info.get("shortName") or symbol
     if missing:
         return {
-            "symbol": symbol,
-            "name": name or info.get("shortName") or symbol,
+            **base,
+            "name": disp_name,
             "ok": False,
             "error": "missing: " + ", ".join(missing),
             "price": price,
@@ -133,8 +136,8 @@ def fetch_one(symbol: str, name: str, req: float) -> dict:
     # Skip clearly broken loss-making BED inputs
     if eps < 0 or roe < 0 or bps <= 0:
         return {
-            "symbol": symbol,
-            "name": name or info.get("shortName") or symbol,
+            **base,
+            "name": disp_name,
             "ok": False,
             "error": "EPS/ROE/BPS not suitable for BED",
             "price": price,
@@ -146,8 +149,8 @@ def fetch_one(symbol: str, name: str, req: float) -> dict:
 
     metrics = calc_bed(price, bps, eps, dps, roe, req)
     return {
-        "symbol": symbol,
-        "name": name or info.get("shortName") or symbol,
+        **base,
+        "name": disp_name,
         "ok": True,
         "currency": info.get("currency"),
         "price": round(price, 4),
@@ -168,14 +171,21 @@ def main() -> None:
         if not symbol:
             continue
         name = (row.get("name") or "").strip()
+        market = (row.get("market") or "").strip().lower()
+        rank = row.get("rank")
+        try:
+            rank = int(rank) if rank is not None else None
+        except (TypeError, ValueError):
+            rank = None
         req = _num(row.get("req")) or REQ_DEFAULT
-        print("fetch", symbol, flush=True)
-        stocks.append(fetch_one(symbol, name, req))
+        print("fetch", market, rank, symbol, flush=True)
+        stocks.append(fetch_one(symbol, name, req, market, rank))
 
     payload = {
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "source": "Yahoo Finance (yfinance) + BED formula",
+        "rankNote": "KR: KOSPI 시총 상위(2026-12-04 부근) · US: 상장 시총 상위(비상장 SpaceX·Anthropic 제외)",
         "reqDefault": REQ_DEFAULT,
         "disclaimer": "자동 수집·계산 참고 자료이며 투자 판단과 책임은 본인에게 있습니다.",
         "stocks": stocks,

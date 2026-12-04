@@ -255,6 +255,22 @@ dialog::backdrop{background:rgba(20,19,17,.45);backdrop-filter:blur(5px)}
 .volTermList .volTermDef{color:var(--muted)}
 .volTermList .volTermEasy{color:var(--ink)}
 .volTermList code{font-size:12.5px;color:var(--ink);background:var(--bg);padding:1px 5px;border-radius:4px}
+.bedBoardWrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.bedBoard{display:grid;grid-template-columns:72px repeat(15,minmax(88px,1fr));gap:6px;min-width:1480px;padding:10px}
+.bedBoardHead,.bedBoardCell,.bedBoardLabel{border-radius:8px;padding:8px 6px;text-align:center}
+.bedBoardHead{font-size:11px;font-weight:700;color:var(--muted);background:var(--bg)}
+.bedBoardLabel{display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:750;background:var(--bg);border:1px solid var(--line);writing-mode:horizontal-tb}
+.bedBoardCell{border:1px solid var(--line);background:#fafaf8;cursor:pointer;transition:border-color .15s,box-shadow .15s;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bedBoardCell:hover,.bedBoardCell:focus-visible{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue-soft);outline:none}
+.bedBoardCell .rk{font-size:10px;color:var(--muted);font-weight:650}
+.bedBoardCell .nm{font-size:12px;font-weight:750;letter-spacing:-.03em;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bedBoardCell .pr{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bedBoardCell .py{font-size:12.5px;font-weight:750;font-variant-numeric:tabular-nums}
+.bedBoardCell.cheap .py{color:#0f7a3f}
+.bedBoardCell.rich .py{color:#b45309}
+.bedBoardCell.fail{opacity:.72;cursor:default}
+.bedBoardCell.fail .py{color:var(--muted);font-weight:600}
+.bedBoardLegend{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:8px;font-size:12px;color:var(--muted)}
 .syncBtn{padding:3px 10px;font-size:12.5px;margin-left:6px}
 /* Study Calendar */
 .calBar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;flex-wrap:wrap}
@@ -967,11 +983,12 @@ button.photoThumb:hover{border-color:var(--blue)}
 <div id="volTabBed" hidden>
 <section>
   <h2>자동 수집 (로봇)</h2>
-  <p class="formNotice" style="margin-top:0">GitHub Actions가 평일마다 Yahoo Finance에서 시세·펀더멘털을 받아 <code>data/bed-auto.json</code>을 갱신합니다. 감시 종목은 <code>scripts/bed_watchlist.json</code>에서 바꿉니다.</p>
+  <p class="formNotice" style="margin-top:0">한국·미국 시총 상위 15개를 2행×15열로 보여 줍니다. 칸을 누르면 아래 폼에 숫자가 들어갑니다. 평일 자동 갱신 · 목록은 <code>scripts/bed_watchlist.json</code>.</p>
   <p id="bedAutoMeta" class="formNotice"></p>
-  <div id="bedAutoList" class="volHistory"></div>
+  <div id="bedAutoList"></div>
+  <p class="bedBoardLegend"><span>패리티 = 현재가÷적정가</span><span style="color:#0f7a3f">초록 &lt; 1 (쌈)</span><span style="color:#b45309">주황 &gt; 1 (비쌈)</span></p>
   <div class="volHistActs" style="margin-top:10px">
-    <button type="button" id="bedAutoReload">자동 목록 다시 불러오기</button>
+    <button type="button" id="bedAutoReload">전광판 다시 불러오기</button>
   </div>
 </section>
 <section>
@@ -3487,53 +3504,59 @@ function saveBedFromAuto(stock, dateStr){
   renderBedHistory();
   setVolTab('bed');
 }
+function bedBoardSlot(stocks, market, rank){
+  return (stocks||[]).find(s=>String(s.market||'').toLowerCase()===market && Number(s.rank)===rank)||null;
+}
+function bedBoardCell(stock, rank, dataDate){
+  const cell=document.createElement(stock&&stock.ok?'button':'div');
+  cell.className='bedBoardCell'+(stock&&stock.ok?'':' fail');
+  if(stock&&stock.ok){
+    cell.type='button';
+    const py=Number(stock.parity);
+    if(Number.isFinite(py)&&py<1)cell.classList.add('cheap');
+    else if(Number.isFinite(py)&&py>1)cell.classList.add('rich');
+    cell.title=(stock.name||'')+' · 패리티 '+(Number.isFinite(py)?bedFmt(py):'—')+' · 클릭하면 폼에 넣기';
+    cell.onclick=()=>fillBedFormFromAuto(stock);
+    cell.ondblclick=()=>saveBedFromAuto(stock, dataDate);
+  }else{
+    cell.title=stock?(stock.error||'데이터 없음'):'순위 데이터 없음';
+  }
+  const rk=node('span', String(rank));rk.className='rk';
+  const nm=node('span', stock?(stock.name||stock.symbol||'—'):'—');nm.className='nm';
+  const pr=node('span', stock&&stock.price!=null?bedFmt(Number(stock.price)):'—');pr.className='pr';
+  let pyTxt='—';
+  if(stock&&stock.ok&&stock.parity!=null)pyTxt=bedFmt(Number(stock.parity));
+  else if(stock&&!stock.ok)pyTxt='N/A';
+  const pyEl=node('span', pyTxt);pyEl.className='py';
+  cell.append(rk,nm,pr,pyEl);
+  return cell;
+}
 async function loadBedAuto(){
   const box=el('bedAutoList'), meta=el('bedAutoMeta');
   if(!box)return;
   box.replaceChildren();
-  if(meta)meta.textContent='자동 데이터를 불러오는 중…';
+  if(meta)meta.textContent='시총 전광판을 불러오는 중…';
   try{
     const res=await fetch('data/bed-auto.json?ts='+Date.now());
     if(!res.ok)throw new Error('HTTP '+res.status);
     const data=await res.json();
     const stocks=Array.isArray(data.stocks)?data.stocks:[];
+    const ok=stocks.filter(s=>s&&s.ok).length;
     if(meta){
       meta.textContent=
-        (data.date||'—')+' 갱신 · 출처: '+(data.source||'Yahoo')+
-        ' · 성공 '+stocks.filter(s=>s&&s.ok).length+'/'+stocks.length+
+        (data.date||'—')+' 갱신 · '+ok+'/'+stocks.length+' 성공'+
+        (data.rankNote?' · '+data.rankNote:'')+
         (data.disclaimer?' · '+data.disclaimer:'');
     }
-    if(!stocks.length){
-      box.append(Object.assign(node('p','아직 자동 수집 결과가 없어요.'),{className:'formNotice'}));
-      return;
-    }
-    stocks.forEach(stock=>{
-      const card=document.createElement('div');card.className='volHistCard';
-      const title=node('p',(stock.name||stock.symbol||'?')+' · '+(stock.symbol||''));
-      title.className='meta';
-      let line;
-      if(stock.ok){
-        line=node('p',
-          '주가 '+bedFmt(Number(stock.price))+
-          ' · 적정 '+(stock.fair!=null?bedFmt(Number(stock.fair),0):'—')+
-          ' · 패리티 '+(stock.parity!=null?bedFmt(Number(stock.parity)):'—')+
-          ' · 기대 '+(stock.expected!=null?bedPct(Number(stock.expected)):'—')+
-          ' · ROE '+bedFmt(Number(stock.roe))+'%'
-        );
-      }else{
-        line=node('p','수집 실패: '+(stock.error||'데이터 부족')+
-          (stock.price!=null?' (주가 '+bedFmt(Number(stock.price))+')':''));
-      }
-      line.className='line';
-      const acts=document.createElement('div');acts.className='volHistActs';
-      if(stock.ok){
-        acts.append(
-          button('폼에 넣기',()=>fillBedFormFromAuto(stock)),
-          button('보고서 저장',()=>saveBedFromAuto(stock, data.date))
-        );
-      }
-      card.append(title,line,acts);box.append(card);
-    });
+    const wrap=document.createElement('div');wrap.className='bedBoardWrap';
+    const board=document.createElement('div');board.className='bedBoard';
+    board.append(Object.assign(node('div','순위'),{className:'bedBoardHead'}));
+    for(let r=1;r<=15;r++)board.append(Object.assign(node('div', String(r)+'위'),{className:'bedBoardHead'}));
+    board.append(Object.assign(node('div','한국'),{className:'bedBoardLabel'}));
+    for(let r=1;r<=15;r++)board.append(bedBoardCell(bedBoardSlot(stocks,'kr',r), r, data.date));
+    board.append(Object.assign(node('div','미국'),{className:'bedBoardLabel'}));
+    for(let r=1;r<=15;r++)board.append(bedBoardCell(bedBoardSlot(stocks,'us',r), r, data.date));
+    wrap.append(board);box.append(wrap);
   }catch(err){
     if(meta)meta.textContent='자동 데이터를 못 불러왔어요. 배포 후 data/bed-auto.json을 확인해 주세요.';
     box.append(Object.assign(node('p','로봇 JSON이 아직 없거나 경로가 달라요.'),{className:'formNotice'}));
