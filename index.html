@@ -466,6 +466,16 @@ dialog.pdfDlg .pdfBody img{display:block;width:100%;max-width:780px;height:auto;
 .insightCard li{margin:4px 0;line-height:1.55;word-break:keep-all;overflow-wrap:break-word}
 .insightQuiz{margin-top:18px;padding:16px;border-left:3px solid var(--blue);background:var(--blue-soft);border-radius:0 10px 10px 0}
 .insightQuiz h3{margin:0 0 8px;font-size:15px}
+.newsPaperStack{display:grid;gap:18px;margin-top:10px}
+.newsPaperDay{padding:4px 0 8px;border-top:1px solid var(--line)}
+.newsPaperDay:first-child{border-top:0;padding-top:0}
+.newsPaperDay h3{margin:0 0 8px;font-size:17px;letter-spacing:-.02em}
+.newsPdfItem{margin:0 0 16px}
+.newsPdfRow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 8px}
+.newsPdfRow strong{font-size:14.5px;letter-spacing:-.01em}
+.newsPdfRow a{font-size:13px}
+.newsPdfItem .blurb{margin:0 0 10px;font-size:13.5px;line-height:1.55;color:var(--muted);word-break:keep-all;overflow-wrap:break-word}
+.newsPdfFrame{display:block;width:100%;height:min(68vh,700px);border:1px solid var(--line);border-radius:8px;background:#fafaf8}
 .newsCompare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 @media(max-width:760px){.newsCompare{grid-template-columns:1fr}}
 .newsBriefPane{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 16px 14px;min-height:320px;display:flex;flex-direction:column;gap:10px}
@@ -852,7 +862,7 @@ button.photoThumb:hover{border-color:var(--blue)}
 </main>
 <main id="newsPage" hidden>
 <h1>신문 요약 및 흐름</h1>
-<p class="intro">밖에서 만든 신문 요약(GPT·Cursor)과 안목 기록을 한곳에서 봅니다. 사이트 AI 요약 엔진은 쓰지 않습니다.</p>
+<p class="intro">날짜와 PDF만 저장합니다. 밤 12시가 지나면 그날 PDF가 어제 신문으로 넘어가고, 최근 3일을 바로 보며 더 오래된 것은 날짜로 불러옵니다.</p>
 <div class="dictTabs" role="tablist" aria-label="신문 요약 및 흐름 전환">
   <button type="button" role="tab" id="newsTabBtnLoad" aria-selected="true">신문 불러오기</button>
   <button type="button" role="tab" id="newsTabBtnSave" aria-selected="false">신문 요약 저장</button>
@@ -860,36 +870,35 @@ button.photoThumb:hover{border-color:var(--blue)}
 </div>
 <div id="newsTabLoad">
 <section>
-  <h2>날짜별 불러오기</h2>
-  <p id="newsLoadStatus" class="formNotice"></p>
-  <label>날짜 선택<select id="newsDaySelect"></select></label>
-  <div id="newsDayVersions" class="newsCompare" style="margin-top:14px"></div>
+  <h2>오늘 신문</h2>
+  <p id="newsLoadStatus" class="formNotice" style="margin-top:0"></p>
+  <div id="newsPaperToday" class="newsPaperStack"></div>
+</section>
+<section>
+  <h2>어제 · 최근 3일</h2>
+  <p class="formNotice" style="margin-top:0">어제부터 그전 이틀까지, PDF로 바로 봅니다.</p>
+  <div id="newsPaperRecent" class="newsPaperStack"></div>
+</section>
+<section>
+  <h2>지나간 신문 불러오기</h2>
+  <p class="formNotice" style="margin-top:0">더 오래된 PDF는 브라우저·사이트 보관본에서 날짜로 다시 엽니다.</p>
+  <div class="formRow2">
+    <label>날짜<input type="date" id="newsLookupDate"></label>
+    <button type="button" id="newsLookupBtn" class="primary">불러오기</button>
+  </div>
+  <div id="newsPaperLookup" class="newsPaperStack" style="margin-top:12px"></div>
 </section>
 </div>
 <div id="newsTabSave" hidden>
 <section>
   <h2>신문 요약 저장</h2>
-  <p class="formNotice" style="margin-top:0">이 칸에는 <strong>PDF만</strong> 올립니다. 본문 붙여넣기는 받지 않습니다.</p>
+  <p class="formNotice" style="margin-top:0">날짜와 PDF만 올리면 됩니다.</p>
   <form id="newsSaveForm">
-    <div class="formRow2">
-      <label>날짜<input type="date" name="date" required></label>
-      <label>매체<input name="paper" value="한국경제" maxlength="40" required></label>
-    </div>
-    <div class="formRow2">
-      <label>작성자
-        <select name="author" required>
-          <option value="GPT">GPT</option>
-          <option value="Cursor">Cursor</option>
-          <option value="나">나</option>
-        </select>
-      </label>
-      <label>제목<input name="title" placeholder="예: 한국경제 지면 브리핑" maxlength="120" required></label>
-    </div>
-    <label>한 줄 메모 (선택)<input name="blurb" placeholder="핵심만 한 줄" maxlength="200"></label>
-    <label class="photoPick">원본 PDF (필수)<input type="file" name="pdf" accept="application/pdf,.pdf" required></label>
-    <button type="submit" class="primary">이 날짜로 PDF 저장</button>
+    <label>날짜<input type="date" name="date" required></label>
+    <label class="photoPick">PDF<input type="file" name="pdf" accept="application/pdf,.pdf" required></label>
+    <button type="submit" class="primary">저장</button>
     <p id="newsSaveStatus" role="status" class="formNotice"></p>
-    <small class="formNotice">브라우저에 저장됩니다. 사이트 배포용 원본은 <code>news/files</code>에도 보관합니다.</small>
+    <small class="formNotice">이 브라우저에 보관됩니다. 배포용 원본은 <code>news/files</code>에도 둡니다.</small>
   </form>
 </section>
 </div>
@@ -1554,29 +1563,99 @@ function pickNewsVersion(versions, want){
   if(want==='cursor')return list.find(v=>/cursor/i.test(v.author||'')||/cursor/i.test(v.id||'')||/cursor/i.test(v.title||''))||null;
   return null;
 }
-function renderNewsLoad(){
-  const sel=el('newsDaySelect'), box=el('newsDayVersions'), status=el('newsLoadStatus');
-  if(!sel||!box)return;
-  const days=newsArchiveState.days||[];
-  if(status)status.textContent=days.length?days.length+'개 날짜 · GPT와 Cursor를 나란히 봅니다.':'아직 저장된 신문 요약이 없어요.';
-  const prev=sel.value;
-  sel.replaceChildren();
-  days.forEach(d=>{
-    const o=document.createElement('option');
-    o.value=d.date;o.textContent=d.date+' · '+(d.paper||'')+' · 버전 '+(d.versions||[]).length+'개';
-    sel.append(o);
-  });
-  if(!days.length){box.replaceChildren();return}
-  const date=days.some(d=>d.date===prev)?prev:(newsArchiveState.selectedDate&&days.some(d=>d.date===newsArchiveState.selectedDate)?newsArchiveState.selectedDate:days[0].date);
-  sel.value=date;newsArchiveState.selectedDate=date;
-  const day=days.find(d=>d.date===date)||days[0];
-  const gpt=pickNewsVersion(day.versions,'gpt')||pickNewsVersion(day.versions,'GPT');
-  const cur=pickNewsVersion(day.versions,'cursor');
-  const left=gpt||(day.versions||[])[0]||null;
-  const right=cur||((day.versions||[]).find(v=>v!==left))||null;
-  box.replaceChildren(buildNewsBriefPane(left), buildNewsBriefPane(right&&right!==left?right:null));
+function newsShiftDate(iso, delta){
+  const d=new Date(String(iso)+'T12:00:00');
+  d.setDate(d.getDate()+delta);
+  return localDate(d);
 }
-if(el('newsDaySelect'))el('newsDaySelect').onchange=()=>{newsArchiveState.selectedDate=el('newsDaySelect').value;newsArchiveState.selectedId='';renderNewsLoad()};
+function newsDayByDate(date){
+  return (newsArchiveState.days||[]).find(d=>d.date===date)||null;
+}
+function newsPdfVersions(day){
+  const list=((day&&day.versions)||[]).filter(v=>v&&(v.pdf||v.pdfDataUrl));
+  return list.sort((a,b)=>{
+    const ag=/gpt/i.test(a.author||'')||/gpt/i.test(a.id||'')?0:1;
+    const bg=/gpt/i.test(b.author||'')||/gpt/i.test(b.id||'')?0:1;
+    return ag-bg;
+  });
+}
+function newsPdfHref(v){
+  if(!v)return '';
+  return v.pdfDataUrl||v.pdf||'';
+}
+function buildNewsPdfCard(v){
+  const wrap=document.createElement('div');
+  wrap.className='newsPdfItem';
+  const head=document.createElement('div');
+  head.className='newsPdfRow';
+  head.append(node('strong',(v.author?v.author+' · ':'')+(v.title||'신문 요약 PDF')));
+  const href=newsPdfHref(v);
+  if(href){
+    const a=document.createElement('a');
+    a.href=href;a.target='_blank';a.rel='noopener';
+    a.textContent='새 탭에서 열기';
+    if(v.pdfDataUrl)a.download=v.pdfName||'briefing.pdf';
+    head.append(a);
+  }
+  wrap.append(head);
+  if(v.blurb)wrap.append(Object.assign(node('p',v.blurb),{className:'blurb'}));
+  if(href){
+    const frame=document.createElement('iframe');
+    frame.className='newsPdfFrame';
+    frame.title=v.title||'신문 PDF';
+    frame.src=href;
+    wrap.append(frame);
+  }else{
+    wrap.append(Object.assign(node('p','이 버전에는 PDF가 없어요.'),{className:'formNotice'}));
+  }
+  return wrap;
+}
+function appendNewsDayBlock(container, date, label){
+  if(!container)return;
+  const day=newsDayByDate(date);
+  const pdfs=newsPdfVersions(day);
+  const sec=document.createElement('div');
+  sec.className='newsPaperDay';
+  sec.append(node('h3',label+' · '+date+(day&&day.paper?' · '+day.paper:'')));
+  if(!pdfs.length){
+    sec.append(Object.assign(node('p','이 날짜에 저장된 PDF가 없어요.'),{className:'formNotice'}));
+  }else{
+    pdfs.forEach(v=>sec.append(buildNewsPdfCard(v)));
+  }
+  container.append(sec);
+}
+function renderNewsLoad(){
+  const todayBox=el('newsPaperToday'), recentBox=el('newsPaperRecent'), status=el('newsLoadStatus');
+  if(!todayBox||!recentBox)return;
+  const today=todayStamp();
+  const yday=newsShiftDate(today,-1);
+  if(status)status.textContent='오늘 '+today+' · 오후 11:59가 지나면 오늘 PDF가 어제 신문으로 넘어갑니다.';
+  todayBox.replaceChildren();
+  recentBox.replaceChildren();
+  appendNewsDayBlock(todayBox, today, '오늘');
+  [
+    [yday,'어제 신문'],
+    [newsShiftDate(today,-2),'2일 전'],
+    [newsShiftDate(today,-3),'3일 전']
+  ].forEach(([d,label])=>appendNewsDayBlock(recentBox,d,label));
+  const lookupDate=el('newsLookupDate')&&el('newsLookupDate').value;
+  if(lookupDate)renderNewsLookup(lookupDate);
+}
+function renderNewsLookup(date){
+  const box=el('newsPaperLookup');
+  if(!box)return;
+  box.replaceChildren();
+  if(!date){
+    box.append(Object.assign(node('p','날짜를 고른 뒤 불러오기를 눌러 주세요.'),{className:'formNotice'}));
+    return;
+  }
+  newsArchiveState.selectedDate=date;
+  appendNewsDayBlock(box, date, '불러온 신문');
+}
+if(el('newsLookupBtn'))el('newsLookupBtn').onclick=()=>{
+  const date=el('newsLookupDate')?el('newsLookupDate').value:'';
+  renderNewsLookup(date);
+};
 function fileToDataUrl(file){
   return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(file)});
 }
@@ -1584,29 +1663,34 @@ if(el('newsSaveForm'))el('newsSaveForm').onsubmit=async e=>{
   e.preventDefault();
   if(document.body.classList.contains('viewer')){el('newsSaveStatus').textContent='읽기 전용에서는 저장할 수 없어요.';return}
   const f=e.target.elements;
-  const date=f.date.value, paper=(f.paper.value||'한국경제').trim(), author=f.author.value;
-  const title=(f.title.value||'').trim(), blurb=(f.blurb.value||'').trim();
+  const date=f.date.value;
   const pdfFile=f.pdf&&f.pdf.files&&f.pdf.files[0];
-  if(!date||!title){el('newsSaveStatus').textContent='날짜·제목을 확인해 주세요.';return}
+  if(!date){el('newsSaveStatus').textContent='날짜를 확인해 주세요.';return}
   if(!pdfFile){el('newsSaveStatus').textContent='PDF 파일을 올려 주세요.';return}
   if(pdfFile.type&&pdfFile.type!=='application/pdf'&&!/\.pdf$/i.test(pdfFile.name||'')){
     el('newsSaveStatus').textContent='PDF만 올릴 수 있어요.';return;
   }
   if(pdfFile.size>4.5*1024*1024){el('newsSaveStatus').textContent='PDF는 4.5MB 이하로 올려 주세요. (큰 원본은 news/files에 배포용으로 넣어요)';return}
+  const paper='한국경제';
+  const author='GPT';
+  const baseName=String(pdfFile.name||'').replace(/\.pdf$/i,'').trim();
+  const title=baseName||('한국경제 지면 브리핑 '+date);
   const id='local-'+date+'-'+author+'-'+Date.now().toString(36);
-  const ver={id,author,title,blurb,at:new Date().toISOString(),pdfName:pdfFile.name};
+  const ver={id,author,title,blurb:'',at:new Date().toISOString(),pdfName:pdfFile.name};
   try{ver.pdfDataUrl=await fileToDataUrl(pdfFile)}catch{el('newsSaveStatus').textContent='PDF를 읽지 못했어요.';return}
   const local=readLocalNewsDays();
   let day=local.find(d=>d.date===date);
   if(!day){day={date,paper,versions:[]};local.unshift(day)}
   day.paper=paper;
-  day.versions=[{...ver},...(day.versions||[]).filter(v=>!(v.author===author&&v.title===title))];
+  day.versions=[{...ver},...(day.versions||[]).filter(v=>!(v.author===author&&(v.title===title||v.pdfName===pdfFile.name)))];
   if(!writeLocalNewsDays(local)){el('newsSaveStatus').textContent='저장 공간을 확인해 주세요.';return}
   newsArchiveState.ready=false;
   await loadNewsArchive();
   newsArchiveState.selectedDate=date;
   newsArchiveState.selectedId=id;
-  el('newsSaveStatus').textContent='PDF 저장했어요. '+date+' · '+author;
+  el('newsSaveStatus').textContent='PDF 저장했어요. '+date;
+  e.target.reset();
+  if(f.date)f.date.value=date;
   setNewsTab('load');
 };
 function ensureDictExamplesSeed(){
@@ -2804,7 +2888,11 @@ let midnightTimer=null;
 function scheduleMidnightRefresh(){
   if(midnightTimer)clearTimeout(midnightTimer);
   const now=new Date(),next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,2);
-  midnightTimer=setTimeout(()=>{renderNewsMemos();scheduleMidnightRefresh()},Math.max(5000,next-now));
+  midnightTimer=setTimeout(()=>{
+    if(typeof renderNewsMemos==='function')renderNewsMemos();
+    if(typeof renderNewsLoad==='function'&&newsTab==='load'&&el('newsPage')&&!el('newsPage').hidden)renderNewsLoad();
+    scheduleMidnightRefresh();
+  },Math.max(5000,next-now));
 }
 scheduleMidnightRefresh();
 if(el('newsMemoForm'))el('newsMemoForm').onsubmit=async e=>{
