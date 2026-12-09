@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>알로하</title>
+﻿<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>알로하</title>
 <style>
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Gowun+Batang:wght@400;700&display=swap');
@@ -615,7 +615,7 @@ button.photoThumb:hover{border-color:var(--blue)}
       <a href="#museum" data-route="museum">박물관</a>
       <a href="#vol" data-route="vol">분석 보고서</a>
       <a href="#dictionary" data-route="dictionary">경제 사전</a>
-      <a href="#baek" data-route="baek">백천귀해</a>
+      <a href="#baek" data-route="baek">약학사전</a>
       <a href="#flow" data-route="flow">신문 요약 및 흐름</a>
       <div class="railDivider" aria-hidden="true"></div>
       <button type="button" id="openDailyBtn" class="dailyTrigger">오늘의 경제용어</button>
@@ -637,10 +637,10 @@ button.photoThumb:hover{border-color:var(--blue)}
 <a class="magCard" href="#museum"><div class="magMedia"><img src="images/memo.jpg" alt="손글씨가 적힌 노트와 만년필" loading="eager"></div><strong>박물관</strong></a>
 <a class="magCard" href="#vol"><div class="magMedia"><img src="images/money.jpg" alt="커튼 그림자가 진 의자 위 커피잔" loading="eager"></div><strong>분석 보고서</strong></a>
 <a class="magCard" href="#dictionary"><div class="magMedia"><img src="images/dictionary.jpg" alt="신문과 노트, 커피가 놓인 나무 테이블" loading="eager"></div><strong>경제 사전</strong></a>
-<a class="magCard" href="#baek"><div class="magMedia"><img src="images/baek.jpg" alt="약병과 알약이 놓인 흰색 배경" loading="eager"></div><strong>백천귀해</strong></a>
+<a class="magCard" href="#baek"><div class="magMedia"><img src="images/baek.jpg" alt="약병과 알약이 놓인 흰색 배경" loading="eager"></div><strong>약학사전</strong></a>
 <a class="magCard" href="#flow"><div class="magMedia"><img src="images/flow.jpg" alt="커피잔과 펼쳐진 신문" loading="eager"></div><strong>신문 요약 및 흐름</strong></a>
 </nav>
-<section class="homeBaek" id="homeBaek" aria-label="백천귀해 오늘의 약 특징" hidden>
+<section class="homeBaek" id="homeBaek" aria-label="약학사전 오늘의 약 특징" hidden>
   <p class="kicker">Baekcheon · Feature</p>
   <h2 class="homeBaekTitle" id="homeBaekName"></h2>
   <p class="homeBaekSubj" id="homeBaekSubj"></p>
@@ -709,9 +709,9 @@ button.photoThumb:hover{border-color:var(--blue)}
 </main>
 
 <main id="baekPage" hidden>
-<h1>백천귀해</h1>
+<h1>약학사전</h1>
 <p class="intro">검색으로 찾고, 퀴즈·오늘 복습으로 익히고, 비교·교차연결로 묶습니다. (공부 보조용 · 처방 판단용 아님)</p>
-<div class="dictTabs" role="tablist" aria-label="백천귀해 보기 전환">
+<div class="dictTabs" role="tablist" aria-label="약학사전 보기 전환">
   <button type="button" role="tab" id="baekTabBtnSearch" aria-selected="true">검색</button>
   <button type="button" role="tab" id="baekTabBtnQuiz" aria-selected="false">퀴즈</button>
   <button type="button" role="tab" id="baekTabBtnCase" aria-selected="false">가상환자</button>
@@ -783,7 +783,7 @@ button.photoThumb:hover{border-color:var(--blue)}
 </div>
 <div id="baekTabCase" hidden>
 <section>
-  <p class="intro" style="margin-top:0">가상의 환자를 읽고, 백천귀해 카드 기준으로 가장 잘 맞는 약을 고르세요. 실제 처방·진료가 아닙니다.</p>
+  <p class="intro" style="margin-top:0">가상의 환자를 읽고, 약학사전 카드 기준으로 가장 잘 맞는 약을 고르세요. 실제 처방·진료가 아닙니다.</p>
   <div class="baekActions">
     <button type="button" id="baekCaseNext" class="primary">새 환자</button>
   </div>
@@ -4225,7 +4225,7 @@ el('openDailyBtn').onclick=()=>openDailyGate(false);
   if(closed!==todayStamp())openDailyGate(false);
 })();
 
-/* ---------- 백천귀해: 검색·연관·퀴즈·오늘(SR)·비교·교차연결 ---------- */
+/* ---------- 약학사전: 검색·연관·퀴즈·오늘(SR)·비교·교차연결 ---------- */
 const baekState={terms:null,source:'',loading:null,map:null,mapLoading:null,tab:'search',compareIds:[],quizQueue:[],quizIdx:0,quizCur:null,quizForcedId:null,dailyIds:[],bridgeSeed:0,caseCur:null,caseChoices:[],caseAnswered:false,homePickId:null,homeReroll:0,receptorFam:'전체'};
 function baekFeaturePool(){
   return getBaekTerms().filter(t=>{
@@ -4259,7 +4259,7 @@ function homeBaekRender(force){
     if(!t){box.hidden=true;return}
     box.hidden=false;
     el('homeBaekName').textContent=t.name;
-    el('homeBaekSubj').textContent=(t.subject||'')+' · 백천귀해 '+(getBaekTerms().length)+'장 중';
+    el('homeBaekSubj').textContent=(t.subject||'')+' · 약학사전 '+(getBaekTerms().length)+'장 중';
     el('homeBaekStem').textContent=t.stem||'';
     const feats=el('homeBaekFeats');feats.replaceChildren();
     [['기전',t.mechanism],['주로 쓰는 때',t.use],['메모',t.note]].forEach(([label,val])=>{
@@ -4278,7 +4278,7 @@ function homeBaekRender(force){
     };
   }).catch(()=>{box.hidden=true});
 }
-/* ---------- 백천귀해 core ---------- */
+/* ---------- 약학사전 core ---------- */
 const BAEK_SR_KEY='baek-sr-v1';
 const BAEK_STREAK_KEY='baek-streak-v1';
 const BAEK_DAILY_N=8;
