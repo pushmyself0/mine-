@@ -334,7 +334,7 @@ dialog.museumDlg{width:min(640px,94vw);max-height:88vh;overflow:auto}
 @media(max-width:960px){.museumGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.museumGrid{grid-template-columns:1fr}.calCell{min-height:54px;padding:4px}}
 body.viewer #newsTabBtnWrite,body.viewer #newsTabWrite,body.viewer #newsNextToLine,body.viewer #newsPrevToWrite,body.viewer #flowForm,body.viewer #newsPage .artDel,body.viewer .aiBtn,body.viewer .flowOwner,body.viewer .flowMineBox,body.viewer #museumOpenWrite,body.viewer #museumReadBox .museumDlgAct button:not(.primary),body.viewer #calEventForm,body.viewer #study .primary,body.viewer #study button[onclick*="courseBox"],body.viewer #study #routinePanel details,body.viewer #study .artDel,body.viewer #journal section,body.viewer #dictMentionBtn,body.viewer #importArchiveBtn,body.viewer #baekImportBtn,body.viewer #baekExportBtn,body.viewer #baekAddForm,body.viewer #baekDeleteBtn,body.viewer .baekOwner{display:none!important}
-/* 방문자(읽기 전용): 박물관·수업과 과제 메뉴/페이지 숨김 — 잠금 해제(본인)만 보임 */
+/* 방문자(읽기 전용): 단상들·수업과 과제 메뉴/페이지 숨김 — 잠금 해제(본인)만 보임 */
 body.viewer a[data-route=study],
 body.viewer a[data-route=museum],
 body.viewer .magCard[href="#study"],
@@ -612,7 +612,7 @@ button.photoThumb:hover{border-color:var(--blue)}
     <nav class="railNav" aria-label="카테고리 메뉴">
       <a href="#home" data-route="home">HOME</a>
       <a href="#study" data-route="study">수업과 과제</a>
-      <a href="#museum" data-route="museum">박물관</a>
+      <a href="#museum" data-route="museum">단상들</a>
       <a href="#vol" data-route="vol">분석 보고서</a>
       <a href="#dictionary" data-route="dictionary">경제 사전</a>
       <a href="#baek" data-route="baek">약학사전</a>
@@ -634,7 +634,7 @@ button.photoThumb:hover{border-color:var(--blue)}
 <div class="topBar" id="subTopBar" hidden><a id="backHome" href="#home">← 전체 보기로 돌아가기</a></div>
 <main id="home"><nav class="shelf" aria-label="카테고리 목록">
 <a class="magCard" href="#study"><div class="magMedia"><img src="images/study.jpg" alt="햇빛이 드는 책상 위 노트와 펜" loading="eager"></div><strong>수업과 과제</strong></a>
-<a class="magCard" href="#museum"><div class="magMedia"><img src="images/memo.jpg" alt="손글씨가 적힌 노트와 만년필" loading="eager"></div><strong>박물관</strong></a>
+<a class="magCard" href="#museum"><div class="magMedia"><img src="images/memo.jpg" alt="손글씨가 적힌 노트와 만년필" loading="eager"></div><strong>단상들</strong></a>
 <a class="magCard" href="#vol"><div class="magMedia"><img src="images/money.jpg" alt="커튼 그림자가 진 의자 위 커피잔" loading="eager"></div><strong>분석 보고서</strong></a>
 <a class="magCard" href="#dictionary"><div class="magMedia"><img src="images/dictionary.jpg" alt="신문과 노트, 커피가 놓인 나무 테이블" loading="eager"></div><strong>경제 사전</strong></a>
 <a class="magCard" href="#baek"><div class="magMedia"><img src="images/baek.jpg" alt="약병과 알약이 놓인 흰색 배경" loading="eager"></div><strong>약학사전</strong></a>
@@ -926,7 +926,7 @@ button.photoThumb:hover{border-color:var(--blue)}
 </main><main id="museum" hidden>
 <div class="museumHead">
   <div>
-    <h1>박물관</h1>
+    <h1>단상들</h1>
   </div>
   <button type="button" id="museumOpenWrite" class="museumWriteBtn">+ 글쓰기</button>
 </div>
@@ -1171,7 +1171,7 @@ button.photoThumb:hover{border-color:var(--blue)}
 <p id="notice" role="status"></p></main><footer><span id="syncState">입력한 일정은 현재 브라우저에 저장됩니다.</span> <button type="button" id="syncBtn" class="syncBtn">기기 연동</button>　<a href="index.html" download="index.html">홈페이지 소스 받기</a></footer></div></div>
 <dialog id="courseBox"><form id="courseForm"><h2>수업 등록</h2><label>과목명<input name="subject" required maxlength="80"></label><label>매주 반복할 요일<select name="weekday"></select></label><label>시작 시간<input type="time" name="time" required></label><button>등록</button> <button type="button" onclick="courseBox.close()">닫기</button></form></dialog>
 <dialog id="taskBox"><form id="taskForm"><h2>과제 추가</h2><details><summary>한 줄로 입력</summary><label>과목 · 날짜 · 할 일<input id="quick" placeholder="약리학 다음 주 수요일 수업 전까지 질문 하나"></label><button type="button" id="parse">입력칸에 채우기</button><p id="hint"></p></details><label>과목<input name="subject" list="subjects" required maxlength="80"></label><datalist id="subjects"></datalist><label>할 일<input name="title" placeholder="발표 질문 1개 제출" required maxlength="220"></label><label>마감 · 미정이면 비워두세요<input type="datetime-local" name="due"></label><label>캘린더 알림<select name="lead"><option value="1440">하루 전</option><option value="60">1시간 전</option><option value="10">10분 전</option></select></label><button>저장</button> <button type="button" onclick="taskBox.close()">닫기</button></form></dialog>
-<dialog id="museumWriteBox" class="museumDlg"><form id="museumForm"><h2 id="museumFormTitle">박물관에 새 글 전시하기</h2><div class="formRow2"><label>날짜<input type="date" name="date" required></label><label>감정·분위기 (선택)<input name="mood" placeholder="예: 차분함, 설렘, 다짐" maxlength="30"></label></div><label>제목<input name="title" placeholder="오늘의 기록 제목" required maxlength="120"></label><label class="photoPick">사진 추가 (선택 · 여러 장 가능)<input type="file" name="photos" accept="image/*" multiple></label><div id="museumPhotoPreview" class="photoGrid"></div><label>내 심경<textarea name="body" rows="6" placeholder="오늘 느낀 생각과 마음, 기억해 두고 싶은 장면을 자유롭게 적어 보세요." maxlength="8000"></textarea></label><p id="museumFormStatus" role="status" class="formNotice"></p><div class="museumDlgAct"><button type="button" id="museumWriteCancel">취소</button><button type="submit" class="primary">전시하기</button></div></form></dialog>
+<dialog id="museumWriteBox" class="museumDlg"><form id="museumForm"><h2 id="museumFormTitle">단상들에 새 글 전시하기</h2><div class="formRow2"><label>날짜<input type="date" name="date" required></label><label>감정·분위기 (선택)<input name="mood" placeholder="예: 차분함, 설렘, 다짐" maxlength="30"></label></div><label>제목<input name="title" placeholder="오늘의 기록 제목" required maxlength="120"></label><label class="photoPick">사진 추가 (선택 · 여러 장 가능)<input type="file" name="photos" accept="image/*" multiple></label><div id="museumPhotoPreview" class="photoGrid"></div><label>내 심경<textarea name="body" rows="6" placeholder="오늘 느낀 생각과 마음, 기억해 두고 싶은 장면을 자유롭게 적어 보세요." maxlength="8000"></textarea></label><p id="museumFormStatus" role="status" class="formNotice"></p><div class="museumDlgAct"><button type="button" id="museumWriteCancel">취소</button><button type="submit" class="primary">전시하기</button></div></form></dialog>
 <dialog id="museumReadBox" class="museumDlg"><article id="museumReadBody"></article></dialog>
 <dialog id="pdfViewBox" class="pdfDlg">
   <div class="pdfHead">
@@ -1805,7 +1805,7 @@ function openNewsPage(initialTab){
 function route(){
   let raw=location.hash.slice(1),
     k=raw==='memo'?'museum':(raw==='money'?'vol':raw);
-  // 방문자는 박물관·수업과 과제 접근 불가 (URL 직접 입력 포함)
+  // 방문자는 단상들·수업과 과제 접근 불가 (URL 직접 입력 포함)
   if(document.body.classList.contains('viewer')&&(k==='study'||k==='museum'||k==='memo')){
     location.hash='#home';
     return;
@@ -3106,7 +3106,7 @@ function openMuseumWrite(post){
   f.reset();museumPicker.clear();el('museumFormStatus').textContent='';
   museumEditId=post?post.id:'';
   museumKeepPhotos=post&&Array.isArray(post.photoIds)?post.photoIds.slice():[];
-  el('museumFormTitle').textContent=post?'박물관 글 수정하기':'박물관에 새 글 전시하기';
+  el('museumFormTitle').textContent=post?'단상들 글 수정하기':'단상들에 새 글 전시하기';
   f.elements.date.value=(post&&post.date)||todayStamp();
   f.elements.mood.value=(post&&post.mood)||'';
   f.elements.title.value=(post&&post.title)||'';
@@ -3148,7 +3148,7 @@ function openMuseumRead(post){
     const gallery=node('div','');gallery.className='museumReadPhotos';
     let miss=0;
     post.photoIds.forEach(id=>{
-      const img=document.createElement('img');img.alt=post.title||'박물관 사진';
+      const img=document.createElement('img');img.alt=post.title||'단상들 사진';
       photoUrl(id).then(u=>{
         if(u){img.src=u;img.onclick=()=>openPhotoBox(u)}
         else{img.remove();miss++;if(miss>=post.photoIds.length){const n=node('small','사진은 올린 기기에만 보관돼요.');n.className='formNotice';gallery.replaceChildren(n)}}
@@ -3161,7 +3161,7 @@ function openMuseumRead(post){
   const acts=node('div','');acts.className='museumDlgAct';
   const edit=button('수정',()=>{el('museumReadBox').close();openMuseumWrite(post)});edit.type='button';
   const del=button('삭제',()=>{
-    if(!confirm('이 글을 박물관에서 삭제할까요?'))return;
+    if(!confirm('이 글을 단상들에서 삭제할까요?'))return;
     writeJsonStore(MUSEUM_KEY,getMuseumPosts().filter(x=>x.id!==post.id));
     photoDeleteMany(post.photoIds);
     el('museumReadBox').close();renderMuseum();
@@ -3185,7 +3185,7 @@ function renderMuseum(){
       tc.append(quote);cover.replaceChildren(tc);
     };
     if(Array.isArray(post.photoIds)&&post.photoIds.length){
-      const img=document.createElement('img');img.alt=post.title||'박물관 사진';img.loading='lazy';
+      const img=document.createElement('img');img.alt=post.title||'단상들 사진';img.loading='lazy';
       cover.append(img);
       photoUrl(post.photoIds[0]).then(u=>{if(u)img.src=u;else makeTextCover()}).catch(makeTextCover);
     }else makeTextCover();
