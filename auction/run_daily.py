@@ -40,6 +40,33 @@ def run_step(name: str, script: str, args: list[str], log):
         raise RuntimeError(f"{name} failed with exit code {proc.returncode}")
 
 
+RISK_PATTERNS = [
+    ("지분매각", r"지분\s*매각|공유자|지분\s*\d+분의"),
+    ("유치권", r"유치권"),
+    ("선순위임차인", r"선순위|대항력|보증금\s*인수|매수인.*인수|임차인.*인수"),
+    ("인수권리", r"인수되는|말소되지\s*않|가처분|가등기|환매특약"),
+    ("법정지상권", r"법정지상권|지상권"),
+    ("대지권미등기", r"대지권\s*미등기|대지권\s*없음|건물만\s*매각|토지\s*제외"),
+    ("위반건축물", r"위반건축물|무단증축|불법증축|미준공|사용승인\s*받지"),
+    ("토지별도등기", r"별도등기|토지별도"),
+    ("재매각", r"재매각|입찰보증금\s*20%"),
+    ("제시외건물", r"제시외"),
+]
+
+
+def extract_risk_tags(*texts: str, assumed_rights: str = "", superficies: str = "") -> list[str]:
+    blob = " ".join(t or "" for t in texts)
+    tags = []
+    if assumed_rights and assumed_rights.strip() not in ("", "없음", "해당없음"):
+        tags.append("인수권리")
+    if superficies and superficies.strip() not in ("", "없음", "해당없음"):
+        tags.append("법정지상권")
+    for label, pat in RISK_PATTERNS:
+        if label not in tags and re.search(pat, blob):
+            tags.append(label)
+    return tags
+
+
 def anonymize_text(text: str) -> str:
     """공개 JSON에 실명(예: '홍길동 지분 4분의 2')이 섞이지 않도록 무기명 처리."""
     if not text:
@@ -63,16 +90,33 @@ def export_public_json(log):
         SELECT u.item_uid, u.case_no, u.court_name, u.dept_name, u.sale_date,
                u.yuchal_cnt, u.appraisal_amt, u.min_bid_amt, u.min_bid_rate_pct,
                u.sido, u.sigungu, u.dong, u.address, u.building_name, u.usage,
-               u.area_detail, u.interest_cnt, u.sub_items_cnt,
+               u.area_detail, u.remarks, u.interest_cnt, u.sub_items_cnt,
+               d.item_uid AS has_detail,
                d.exclusive_area_sqm, d.exclusive_area_pyeong,
                d.land_share_sqm, d.land_share_pyeong, d.min_bid_per_land_pyeong,
-               d.claim_amt, d.case_type, d.receipt_date, d.commence_date
+               d.claim_amt, d.case_type, d.receipt_date, d.commence_date,
+               d.assumed_rights, d.superficies, d.spec_remarks
         FROM upcoming_listings u
         LEFT JOIN item_details d ON u.item_uid = d.item_uid
         GROUP BY u.item_uid
         ORDER BY u.sale_date, u.sido, u.sigungu
     """):
         row = dict(r)
+        tags = extract_risk_tags(
+            row.get("remarks") or "",
+            row.get("area_detail") or "",
+            row.get("spec_remarks") or "",
+            assumed_rights=row.get("assumed_rights") or "",
+            superficies=row.get("superficies") or "",
+        )
+        # 원문 비고·권리 텍스트는 개인정보 보호를 위해 공개 JSON에서 제외하고 위험 태그만 노출
+        row.pop("remarks", None)
+        row.pop("assumed_rights", None)
+        row.pop("superficies", None)
+        row.pop("spec_remarks", None)
+        row["detail_checked"] = bool(row.pop("has_detail", None))
+        row["risk_tags"] = tags
+        row["is_clean"] = len(tags) == 0
         row["area_detail"] = anonymize_text(row.get("area_detail") or "")
         upcoming.append(row)
 

@@ -14,6 +14,7 @@ auction.db 기반 경매·공매 시장 패턴 분석기 (auction_data_strategy.
 
 import datetime as dt
 import json
+import re
 import sqlite3
 import statistics
 from collections import defaultdict
@@ -22,6 +23,32 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "data" / "auction.db"
 OUT_PATH = BASE_DIR / "public" / "auction_analytics.json"
+
+RISK_PATTERNS = [
+    ("지분매각", r"지분\s*매각|공유자|지분\s*\d+분의"),
+    ("유치권", r"유치권"),
+    ("선순위임차인", r"선순위|대항력|보증금\s*인수|매수인.*인수|임차인.*인수"),
+    ("인수권리", r"인수되는|말소되지\s*않|가처분|가등기|환매특약"),
+    ("법정지상권", r"법정지상권|지상권"),
+    ("대지권미등기", r"대지권\s*미등기|대지권\s*없음|건물만\s*매각|토지\s*제외"),
+    ("위반건축물", r"위반건축물|무단증축|불법증축|미준공|사용승인\s*받지"),
+    ("토지별도등기", r"별도등기|토지별도"),
+    ("재매각", r"재매각|입찰보증금\s*20%"),
+    ("제시외건물", r"제시외"),
+]
+
+
+def extract_risk_tags(*texts: str, assumed_rights: str = "", superficies: str = "") -> list[str]:
+    blob = " ".join(t or "" for t in texts)
+    tags = []
+    if assumed_rights and assumed_rights.strip() not in ("", "없음", "해당없음"):
+        tags.append("인수권리")
+    if superficies and superficies.strip() not in ("", "없음", "해당없음"):
+        tags.append("법정지상권")
+    for label, pat in RISK_PATTERNS:
+        if label not in tags and re.search(pat, blob):
+            tags.append(label)
+    return tags
 
 
 def summarize_group(rows):
@@ -140,20 +167,75 @@ def run_analysis():
     band_order = ["1억 미만", "1~3억", "3~5억", "5~10억", "10~20억", "20억 이상"]
     by_price_band = [{"label": k, **summarize_group(band_groups[k])} for k in band_order if k in band_groups]
 
-    # 6. 동환이 맞춤: 서울 아파트·빌라 대지지분 평당 최저가 TOP 50 (대지 5평 이상)
-    land_top = [dict(r) for r in cur.execute("""
+    # 6. 동환이 맞춤: 서울 아파트·빌라 대지지분 평당 최저가 TOP 50 (대지 5평 이상, 위험 태그 포함)
+    land_top = []
+    for r in cur.execute("""
         SELECT u.item_uid, u.case_no, u.court_name, u.sale_date, u.yuchal_cnt,
                u.sido, u.sigungu, u.dong, u.address, u.building_name, u.usage,
                u.appraisal_amt, u.min_bid_amt, u.min_bid_rate_pct,
+               u.remarks, u.area_detail,
                d.exclusive_area_sqm, d.exclusive_area_pyeong,
-               d.land_share_sqm, d.land_share_pyeong, d.min_bid_per_land_pyeong
+               d.land_share_sqm, d.land_share_pyeong, d.min_bid_per_land_pyeong,
+               d.assumed_rights, d.superficies, d.spec_remarks
         FROM upcoming_listings u
         JOIN item_details d ON u.item_uid = d.item_uid
         WHERE d.land_share_pyeong >= 5 AND d.min_bid_per_land_pyeong IS NOT NULL
         GROUP BY u.item_uid
         ORDER BY d.min_bid_per_land_pyeong ASC
         LIMIT 50
-    """)]
+    """):
+        row = dict(r)
+        tags = extract_risk_tags(
+            row.pop("remarks", ""),
+            row.pop("area_detail", ""),
+            row.pop("spec_remarks", ""),
+            assumed_rights=row.pop("assumed_rights", ""),
+            superficies=row.pop("superficies", ""),
+        )
+        row["risk_tags"] = tags
+        row["is_clean"] = len(tags) == 0
+        land_top.append(row)
+
+    # 7. 오늘의 추천 후보 레이더 (서울·경기 주거용 · 깨끗한 물건 우선 · 유찰 1~3회 · 현실 예산대)
+    radar_candidates = []
+    for r in cur.execute("""
+        SELECT u.item_uid, u.case_no, u.court_name, u.sale_date, u.yuchal_cnt,
+               u.sido, u.sigungu, u.dong, u.address, u.building_name, u.usage,
+               u.appraisal_amt, u.min_bid_amt, u.min_bid_rate_pct,
+               u.remarks, u.area_detail,
+               d.item_uid AS has_detail,
+               d.exclusive_area_sqm, d.exclusive_area_pyeong,
+               d.land_share_sqm, d.land_share_pyeong, d.min_bid_per_land_pyeong,
+               d.assumed_rights, d.superficies, d.spec_remarks
+        FROM upcoming_listings u
+        LEFT JOIN item_details d ON u.item_uid = d.item_uid
+        WHERE (u.usage LIKE '%아파트%' OR u.usage LIKE '%다세대%' OR u.usage LIKE '%빌라%' OR u.usage LIKE '%연립%')
+          AND u.min_bid_amt BETWEEN 100000000 AND 1000000000
+          AND u.yuchal_cnt BETWEEN 1 AND 4
+        GROUP BY u.item_uid
+    """):
+        row = dict(r)
+        tags = extract_risk_tags(
+            row.pop("remarks", ""),
+            row.pop("area_detail", ""),
+            row.pop("spec_remarks", ""),
+            assumed_rights=row.pop("assumed_rights", ""),
+            superficies=row.pop("superficies", ""),
+        )
+        row["detail_checked"] = bool(row.pop("has_detail", None))
+        row["risk_tags"] = tags
+        row["is_clean"] = len(tags) == 0
+        radar_candidates.append(row)
+
+    # 정렬: 서울 우선 → 깨끗한 물건 우선 → 상세확인 우선 → 대지지분 평당가 낮은순 → 최저가율 낮은순
+    radar_candidates.sort(key=lambda x: (
+        0 if "서울" in (x["sido"] or "") else 1,
+        0 if x["is_clean"] else 1,
+        0 if x["detail_checked"] else 1,
+        x["min_bid_per_land_pyeong"] if x["min_bid_per_land_pyeong"] else 10**12,
+        x["min_bid_rate_pct"] if x["min_bid_rate_pct"] is not None else 999,
+    ))
+    radar_candidates = radar_candidates[:120]
 
     conn.close()
 
@@ -174,6 +256,7 @@ def run_analysis():
         "by_court": by_court,
         "by_price_band": by_price_band,
         "land_share_top": land_top,
+        "radar_candidates": radar_candidates,
     }
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
