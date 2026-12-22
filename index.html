@@ -577,18 +577,24 @@ button.photoThumb:hover{border-color:var(--blue)}
   .magCard{margin-bottom:32px}
 }
 /* Auction & Onbid dashboard */
-.aucKpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0 18px}
-.aucKpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.aucKpi small{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
-.aucKpi strong{font-size:20px;letter-spacing:-.02em}
-.aucFilters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
-.aucFilters label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);min-width:120px}
-.aucFilters input,.aucFilters select{padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;background:#fff}
+#auctionPage{max-width:1520px!important;width:100%}
+#auctionPage section{padding:22px 24px}
+#auctionPage .dictTabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-bottom:4px}
+#auctionPage .dictTabs button{white-space:nowrap;flex:0 0 auto}
+.aucKpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:12px 0 16px}
+.aucKpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;white-space:nowrap}
+.aucKpi small{display:block;font-size:11.5px;color:var(--muted);margin:0;white-space:nowrap}
+.aucKpi strong{font-size:16px;letter-spacing:-.02em;white-space:nowrap}
+.aucKpi.aucMolitCard{cursor:pointer;transition:border-color .15s,background .15s}
+.aucKpi.aucMolitCard:hover{border-color:#1a56db;background:#f8faff}
+.aucFilters{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:12px}
+.aucFilters label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);min-width:auto;white-space:nowrap}
+.aucFilters input,.aucFilters select{padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#fff;white-space:nowrap}
 .aucTableWrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
-.aucTable{width:100%;border-collapse:collapse;font-size:13px}
-.aucTable th,.aucTable td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:nowrap}
-.aucTable th{background:#f7f6f2;font-weight:600;color:var(--muted);position:sticky;top:0}
-.aucTable td.wrap{white-space:normal;min-width:180px;max-width:300px}
+.aucTable{width:100%;border-collapse:collapse;font-size:12.5px}
+.aucTable th,.aucTable td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;white-space:nowrap}
+.aucTable th{background:#f7f6f2;font-weight:600;color:var(--muted);position:sticky;top:0;white-space:nowrap}
+.aucTable td.wrap{white-space:nowrap}
 .aucBadge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:11.5px;font-weight:600}
 .aucBadge.sold{background:#e7f6ec;color:#146c3a}
 .aucBadge.fail{background:#fdecec;color:#a82424}
@@ -5234,10 +5240,10 @@ function aucMarketHtml(r){
   if(r.market_status==='ok'){
     const d=r.real_disc_pct;
     const dTxt=(d==null)?'-':((d>0?'+':'')+d+'%');
-    return '시세 '+aucFmtEok(r.market_est_amt)+' <small>(실거래 '+(r.market_sample_n||0)+'건 · '+aucEsc(r.market_basis||'')+')</small><br><b>실질 할인 '+dTxt+'</b>';
+    return '시세 '+aucFmtEok(r.market_est_amt)+' · <b>실질 '+dTxt+'</b> <small>('+(r.market_sample_n||0)+'건)</small>';
   }
-  if(r.market_status==='pending_api')return '<small>실거래 미연동 (연립·다세대 API 승인 대기)</small>';
-  if(r.market_status==='insufficient')return '<small>실거래 표본 부족 ('+(r.market_sample_n||0)+'건)</small>';
+  if(r.market_status==='pending_api')return '<small>연립·다세대 승인대기</small>';
+  if(r.market_status==='insufficient')return '<small>표본부족('+(r.market_sample_n||0)+'건)</small>';
   return '<small>-</small>';
 }
 
@@ -5525,7 +5531,7 @@ function aucRenderMolit(){
   });
   el('aucMolitMeta').textContent='누적 실거래 '+Number(m.total_count||0).toLocaleString()+'건 · 기준시각 '+(m.generated_at||'-')+' (각 카테고리별 최신 250건 표시)';
   el('aucMolitBadges').innerHTML=cats.map(c=>
-    '<div style="cursor:pointer" data-molit-cat="'+c.key+'"><small>'+aucEsc(c.deal_group+' · '+c.sector)+'</small><strong>'+aucEsc(c.label)+'</strong><br><small>'+(c.status==='pending'?'승인 대기(403)':c.count.toLocaleString()+'건')+'</small></div>'
+    '<div class="aucKpi aucMolitCard" data-molit-cat="'+c.key+'"><small>'+aucEsc(c.deal_group+' · '+c.sector)+'</small><strong>'+aucEsc(c.label)+'</strong><small>'+(c.status==='pending'?'승인 대기(403)':c.count.toLocaleString()+'건')+'</small></div>'
   ).join('');
   const targetKeys=cat!=='all'?[cat]:cats.map(c=>c.key);
   const labelMap=Object.fromEntries((m.categories||[]).map(c=>[c.key,c.label]));
