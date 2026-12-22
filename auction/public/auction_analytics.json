@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22 22:30:16",
+  "generated_at": "2026-12-22 22:33:45",
   "date_range": {
     "start": "20261215",
     "end": "20261221"
@@ -1809,7 +1809,10 @@
       "min_bid_per_land_pyeong": 43310345,
       "detail_checked": true,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 1,
+      "priority_label": "1순위",
+      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적) · 대지8.7평"
     },
     {
       "item_uid": "B000210_20240130124272_1",
@@ -1833,7 +1836,10 @@
       "min_bid_per_land_pyeong": 47470866,
       "detail_checked": true,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 1,
+      "priority_label": "1순위",
+      "priority_reason": "서울 · 상세깨끗 · 유찰3회(최적) · 대지6.35평"
     },
     {
       "item_uid": "B000210_20240130124272_2",
@@ -1857,7 +1863,10 @@
       "min_bid_per_land_pyeong": 47725429,
       "detail_checked": true,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 1,
+      "priority_label": "1순위",
+      "priority_reason": "서울 · 상세깨끗 · 유찰3회(최적) · 대지6.41평"
     },
     {
       "item_uid": "B000215_20250130051389_1",
@@ -1881,7 +1890,10 @@
       "min_bid_per_land_pyeong": 66046512,
       "detail_checked": true,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 상세깨끗 · 유찰4회"
     },
     {
       "item_uid": "B000215_20250130051526_1",
@@ -1905,7 +1917,10 @@
       "min_bid_per_land_pyeong": 75789474,
       "detail_checked": true,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000210_20260130101277_1",
@@ -1929,7 +1944,10 @@
       "min_bid_per_land_pyeong": 76838235,
       "detail_checked": true,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000210_20250130002270_1",
@@ -1953,7 +1971,10 @@
       "min_bid_per_land_pyeong": 284507042,
       "detail_checked": true,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000210_20250130104029_1",
@@ -1977,7 +1998,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰4회"
     },
     {
       "item_uid": "B000211_20250130051862_1",
@@ -2001,7 +2025,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰4회"
     },
     {
       "item_uid": "B000211_20250130051884_1",
@@ -2025,7 +2052,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰4회"
     },
     {
       "item_uid": "B000213_20250130013484_1",
@@ -2049,7 +2079,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰4회"
     },
     {
       "item_uid": "B000215_20260130000041_1",
@@ -2073,7 +2106,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰4회"
     },
     {
       "item_uid": "B000215_20260130050123_1",
@@ -2097,7 +2133,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰4회"
     },
     {
       "item_uid": "B000210_20250130103429_1",
@@ -2121,7 +2160,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰3회(최적)"
     },
     {
       "item_uid": "B000210_20250130103461_1",
@@ -2145,7 +2187,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000210_20250130104259_1",
@@ -2169,7 +2214,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000211_20250130051205_1",
@@ -2193,7 +2241,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰3회(최적)"
     },
     {
       "item_uid": "B000211_20250130051230_1",
@@ -2217,7 +2268,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰3회(최적)"
     },
     {
       "item_uid": "B000211_20250130051578_1",
@@ -2241,7 +2295,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰3회(최적)"
     },
     {
       "item_uid": "B000211_20250130051687_1",
@@ -2265,7 +2322,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰3회(최적)"
     },
     {
       "item_uid": "B000211_20250130051864_1",
@@ -2289,7 +2349,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰3회(최적)"
     },
     {
       "item_uid": "B000211_20250130051958_1",
@@ -2313,7 +2376,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰3회(최적)"
     },
     {
       "item_uid": "B000211_20250130051958_2",
@@ -2337,7 +2403,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰3회(최적)"
     },
     {
       "item_uid": "B000211_20250130051958_3",
@@ -2361,7 +2430,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰3회(최적)"
     },
     {
       "item_uid": "B000211_20250130051958_4",
@@ -2385,7 +2457,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰3회(최적)"
     },
     {
       "item_uid": "B000211_20250130051958_6",
@@ -2409,7 +2484,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰3회(최적)"
     },
     {
       "item_uid": "B000211_20250130052027_1",
@@ -2433,7 +2511,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰3회(최적)"
     },
     {
       "item_uid": "B000211_20250130052417_1",
@@ -2457,7 +2538,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰3회(최적)"
     },
     {
       "item_uid": "B000211_20250130052601_1",
@@ -2481,7 +2565,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰3회(최적)"
     },
     {
       "item_uid": "B000213_20250130003425_1",
@@ -2505,7 +2592,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰3회(최적)"
     },
     {
       "item_uid": "B000215_20250130051578_1",
@@ -2529,7 +2619,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰3회(최적)"
     },
     {
       "item_uid": "B000215_20250130051602_1",
@@ -2553,7 +2646,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰3회(최적)"
     },
     {
       "item_uid": "B000215_20260130050221_1",
@@ -2577,7 +2673,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰3회(최적)"
     },
     {
       "item_uid": "B000215_20260130050236_1",
@@ -2601,7 +2700,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰3회(최적)"
     },
     {
       "item_uid": "B000215_20260130050384_1",
@@ -2625,7 +2727,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰3회(최적)"
     },
     {
       "item_uid": "B000215_20260130050436_1",
@@ -2649,7 +2754,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰3회(최적)"
     },
     {
       "item_uid": "B000215_20260130050576_1",
@@ -2673,7 +2781,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰3회(최적)"
     },
     {
       "item_uid": "B000210_20250130103371_1",
@@ -2697,7 +2808,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000210_20250130103607_1",
@@ -2721,7 +2835,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000210_20250130103685_1",
@@ -2745,7 +2862,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000211_20240130063813_1",
@@ -2769,7 +2889,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000211_20250130000387_1",
@@ -2793,7 +2916,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000211_20250130050326_1",
@@ -2817,7 +2943,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000211_20250130052010_1",
@@ -2841,7 +2970,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000211_20250130052054_1",
@@ -2865,7 +2997,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000211_20250130052054_2",
@@ -2889,31 +3024,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
-    },
-    {
-      "item_uid": "B000211_20250130052054_3",
-      "case_no": "2025타경52054",
-      "court_name": "서울동부지방법원",
-      "sale_date": "20270104",
-      "yuchal_cnt": 2,
-      "sido": "서울특별시",
-      "sigungu": "송파구",
-      "dong": "방이동",
-      "address": "서울특별시 송파구 방이동 113 천광 5층501호",
-      "building_name": "천광",
-      "usage": "다세대",
-      "appraisal_amt": 1080000000,
-      "min_bid_amt": 864000000,
-      "min_bid_rate_pct": 80.0,
-      "exclusive_area_sqm": null,
-      "exclusive_area_pyeong": null,
-      "land_share_sqm": null,
-      "land_share_pyeong": null,
-      "min_bid_per_land_pyeong": null,
-      "detail_checked": false,
-      "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000211_20250130052066_1",
@@ -2937,7 +3051,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000211_20250130052090_1",
@@ -2961,7 +3078,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000211_20250130052120_2",
@@ -2985,7 +3105,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000211_20250130052133_1",
@@ -3009,7 +3132,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000211_20250130052148_1",
@@ -3033,7 +3159,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000211_20260130050225_1",
@@ -3057,7 +3186,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000213_20250130000945_1",
@@ -3081,7 +3213,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000213_20250130000945_2",
@@ -3105,7 +3240,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000213_20250130000945_3",
@@ -3129,7 +3267,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000213_20250130000945_4",
@@ -3153,7 +3294,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000213_20250130000945_5",
@@ -3177,7 +3321,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000213_20250130000945_6",
@@ -3201,7 +3348,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000213_20250130000945_7",
@@ -3225,7 +3375,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000213_20250130003555_1",
@@ -3249,7 +3402,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000213_20250130004183_1",
@@ -3273,7 +3429,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000213_20250130004275_1",
@@ -3297,7 +3456,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000213_20250130004367_1",
@@ -3321,7 +3483,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000213_20250130004459_1",
@@ -3345,7 +3510,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000213_20250130004541_1",
@@ -3369,7 +3537,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000213_20250130004633_1",
@@ -3393,7 +3564,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000213_20250130004725_1",
@@ -3417,7 +3591,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000213_20250130013748_1",
@@ -3441,7 +3618,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000213_20250130013820_1",
@@ -3465,7 +3645,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000215_20260130000003_1",
@@ -3489,7 +3672,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000215_20260130050640_1",
@@ -3513,7 +3699,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰2회(최적)"
     },
     {
       "item_uid": "B000210_20250130103810_2",
@@ -3537,7 +3726,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000210_20250130103810_3",
@@ -3561,7 +3753,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000210_20250130103834_1",
@@ -3585,7 +3780,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000210_20250130104277_1",
@@ -3609,7 +3807,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000211_20250130051846_1",
@@ -3633,7 +3834,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000211_20250130052114_1",
@@ -3657,31 +3861,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
-    },
-    {
-      "item_uid": "B000211_20250130052391_1",
-      "case_no": "2025타경52391",
-      "court_name": "서울동부지방법원",
-      "sale_date": "20270104",
-      "yuchal_cnt": 1,
-      "sido": "서울특별시",
-      "sigungu": "강동구",
-      "dong": "명일동",
-      "address": "서울특별시 강동구 명일동 312-165 우성아파트 5,6층602호",
-      "building_name": "우성아파트",
-      "usage": "아파트",
-      "appraisal_amt": 857000000,
-      "min_bid_amt": 857000000,
-      "min_bid_rate_pct": 100.0,
-      "exclusive_area_sqm": null,
-      "exclusive_area_pyeong": null,
-      "land_share_sqm": null,
-      "land_share_pyeong": null,
-      "min_bid_per_land_pyeong": null,
-      "detail_checked": false,
-      "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000211_20250130052443_1",
@@ -3705,7 +3888,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000211_20250130052473_1",
@@ -3729,7 +3915,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000211_20250130052515_1",
@@ -3753,7 +3942,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000211_20250130052519_1",
@@ -3777,7 +3969,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000211_20260130050011_1",
@@ -3801,7 +3996,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000211_20260130050036_1",
@@ -3825,7 +4023,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000211_20260130050170_1",
@@ -3849,7 +4050,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000211_20260130050235_1",
@@ -3873,7 +4077,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000211_20260130050243_1",
@@ -3897,7 +4104,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000211_20260130050262_1",
@@ -3921,7 +4131,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000211_20260130050844_1",
@@ -3945,7 +4158,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_1",
@@ -3969,7 +4185,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_12",
@@ -3993,7 +4212,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_13",
@@ -4017,7 +4239,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_14",
@@ -4041,7 +4266,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_15",
@@ -4065,7 +4293,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_17",
@@ -4089,7 +4320,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_19",
@@ -4113,7 +4347,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_2",
@@ -4137,7 +4374,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_20",
@@ -4161,7 +4401,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_21",
@@ -4185,7 +4428,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_22",
@@ -4209,7 +4455,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_23",
@@ -4233,7 +4482,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_24",
@@ -4257,7 +4509,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_25",
@@ -4281,7 +4536,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_26",
@@ -4305,7 +4563,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_28",
@@ -4329,7 +4590,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_29",
@@ -4353,7 +4617,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_30",
@@ -4377,7 +4644,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_32",
@@ -4401,7 +4671,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_33",
@@ -4425,7 +4698,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_34",
@@ -4449,7 +4725,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_40",
@@ -4473,7 +4752,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_5",
@@ -4497,7 +4779,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_6",
@@ -4521,7 +4806,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_7",
@@ -4545,7 +4833,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20240130005530_9",
@@ -4569,7 +4860,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20250130004817_1",
@@ -4593,7 +4887,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20250130004909_1",
@@ -4617,7 +4914,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20250130005087_1",
@@ -4641,7 +4941,10 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
     },
     {
       "item_uid": "B000213_20250130005179_1",
@@ -4665,7 +4968,874 @@
       "min_bid_per_land_pyeong": null,
       "detail_checked": false,
       "risk_tags": [],
-      "is_clean": true
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
+    },
+    {
+      "item_uid": "B000213_20250130005261_1",
+      "case_no": "2025타경5261",
+      "court_name": "서울북부지방법원",
+      "sale_date": "20270105",
+      "yuchal_cnt": 1,
+      "sido": "서울특별시",
+      "sigungu": "도봉구",
+      "dong": "쌍문동",
+      "address": "서울특별시 도봉구 쌍문동 507-1 에드가쌍문 7층707호",
+      "building_name": "에드가쌍문",
+      "usage": "아파트",
+      "appraisal_amt": 227000000,
+      "min_bid_amt": 227000000,
+      "min_bid_rate_pct": 100.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
+    },
+    {
+      "item_uid": "B000213_20250130005353_1",
+      "case_no": "2025타경5353",
+      "court_name": "서울북부지방법원",
+      "sale_date": "20270105",
+      "yuchal_cnt": 1,
+      "sido": "서울특별시",
+      "sigungu": "도봉구",
+      "dong": "쌍문동",
+      "address": "서울특별시 도봉구 쌍문동 507-1 에드가쌍문 7층716호",
+      "building_name": "에드가쌍문",
+      "usage": "아파트",
+      "appraisal_amt": 230000000,
+      "min_bid_amt": 230000000,
+      "min_bid_rate_pct": 100.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
+    },
+    {
+      "item_uid": "B000213_20250130005445_1",
+      "case_no": "2025타경5445",
+      "court_name": "서울북부지방법원",
+      "sale_date": "20270105",
+      "yuchal_cnt": 1,
+      "sido": "서울특별시",
+      "sigungu": "도봉구",
+      "dong": "쌍문동",
+      "address": "서울특별시 도봉구 쌍문동 507-1 에드가쌍문 7층727호",
+      "building_name": "에드가쌍문",
+      "usage": "아파트",
+      "appraisal_amt": 292000000,
+      "min_bid_amt": 292000000,
+      "min_bid_rate_pct": 100.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
+    },
+    {
+      "item_uid": "B000213_20250130005537_1",
+      "case_no": "2025타경5537",
+      "court_name": "서울북부지방법원",
+      "sale_date": "20270105",
+      "yuchal_cnt": 1,
+      "sido": "서울특별시",
+      "sigungu": "도봉구",
+      "dong": "쌍문동",
+      "address": "서울특별시 도봉구 쌍문동 507-1 에드가쌍문 7층737호",
+      "building_name": "에드가쌍문",
+      "usage": "아파트",
+      "appraisal_amt": 350000000,
+      "min_bid_amt": 350000000,
+      "min_bid_rate_pct": 100.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
+    },
+    {
+      "item_uid": "B000213_20250130012698_1",
+      "case_no": "2025타경12698",
+      "court_name": "서울북부지방법원",
+      "sale_date": "20270105",
+      "yuchal_cnt": 1,
+      "sido": "서울특별시",
+      "sigungu": "도봉구",
+      "dong": "쌍문동",
+      "address": "서울특별시 도봉구 쌍문동 494 22",
+      "building_name": "",
+      "usage": "연립주택",
+      "appraisal_amt": 657000000,
+      "min_bid_amt": 657000000,
+      "min_bid_rate_pct": 100.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
+    },
+    {
+      "item_uid": "B000213_20250130013847_1",
+      "case_no": "2025타경13847",
+      "court_name": "서울북부지방법원",
+      "sale_date": "20270105",
+      "yuchal_cnt": 1,
+      "sido": "서울특별시",
+      "sigungu": "도봉구",
+      "dong": "방학동",
+      "address": "서울특별시 도봉구 방학동 612-19 가동 1층101호",
+      "building_name": "",
+      "usage": "다세대",
+      "appraisal_amt": 206000000,
+      "min_bid_amt": 206000000,
+      "min_bid_rate_pct": 100.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
+    },
+    {
+      "item_uid": "B000213_20260130010079_1",
+      "case_no": "2026타경10079",
+      "court_name": "서울북부지방법원",
+      "sale_date": "20270105",
+      "yuchal_cnt": 1,
+      "sido": "서울특별시",
+      "sigungu": "중랑구",
+      "dong": "상봉동",
+      "address": "서울특별시 중랑구 상봉동 102-7 동인씨엘로103동 8층806호",
+      "building_name": "동인씨엘로103동",
+      "usage": "다세대",
+      "appraisal_amt": 185000000,
+      "min_bid_amt": 185000000,
+      "min_bid_rate_pct": 100.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
+    },
+    {
+      "item_uid": "B000213_20260130010097_1",
+      "case_no": "2026타경10097",
+      "court_name": "서울북부지방법원",
+      "sale_date": "20270105",
+      "yuchal_cnt": 1,
+      "sido": "서울특별시",
+      "sigungu": "노원구",
+      "dong": "공릉동",
+      "address": "서울특별시 노원구 공릉동 598-27 조은주택 2층201호",
+      "building_name": "조은주택",
+      "usage": "다세대",
+      "appraisal_amt": 367000000,
+      "min_bid_amt": 367000000,
+      "min_bid_rate_pct": 100.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
+    },
+    {
+      "item_uid": "B000213_20260130010115_1",
+      "case_no": "2026타경10115",
+      "court_name": "서울북부지방법원",
+      "sale_date": "20270105",
+      "yuchal_cnt": 1,
+      "sido": "서울특별시",
+      "sigungu": "성북구",
+      "dong": "종암동",
+      "address": "서울특별시 성북구 종암동 1-128 한강뉴스타 104동 2층201호",
+      "building_name": "한강뉴스타",
+      "usage": "다세대",
+      "appraisal_amt": 283000000,
+      "min_bid_amt": 283000000,
+      "min_bid_rate_pct": 100.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
+    },
+    {
+      "item_uid": "B000213_20260130010143_1",
+      "case_no": "2026타경10143",
+      "court_name": "서울북부지방법원",
+      "sale_date": "20270105",
+      "yuchal_cnt": 1,
+      "sido": "서울특별시",
+      "sigungu": "동대문구",
+      "dong": "장안동",
+      "address": "서울특별시 동대문구 장안동 392-6 골든캐슬2 101동 4층402호",
+      "building_name": "골든캐슬2",
+      "usage": "다세대",
+      "appraisal_amt": 240000000,
+      "min_bid_amt": 240000000,
+      "min_bid_rate_pct": 100.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
+    },
+    {
+      "item_uid": "B000213_20260130010161_1",
+      "case_no": "2026타경10161",
+      "court_name": "서울북부지방법원",
+      "sale_date": "20270105",
+      "yuchal_cnt": 1,
+      "sido": "서울특별시",
+      "sigungu": "강북구",
+      "dong": "미아동",
+      "address": "서울특별시 강북구 미아동 327-33 5층502호",
+      "building_name": "",
+      "usage": "다세대",
+      "appraisal_amt": 407000000,
+      "min_bid_amt": 407000000,
+      "min_bid_rate_pct": 100.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
+    },
+    {
+      "item_uid": "B000215_20250130052402_1",
+      "case_no": "2025타경52402",
+      "court_name": "서울서부지방법원",
+      "sale_date": "20270105",
+      "yuchal_cnt": 1,
+      "sido": "서울특별시",
+      "sigungu": "서대문구",
+      "dong": "홍은동",
+      "address": "서울특별시 서대문구 홍은동 395-6 피브이395 5층501호",
+      "building_name": "피브이395",
+      "usage": "연립주택,다세대,빌라",
+      "appraisal_amt": 491000000,
+      "min_bid_amt": 491000000,
+      "min_bid_rate_pct": 100.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
+    },
+    {
+      "item_uid": "B000215_20260130050277_1",
+      "case_no": "2026타경50277",
+      "court_name": "서울서부지방법원",
+      "sale_date": "20270105",
+      "yuchal_cnt": 1,
+      "sido": "서울특별시",
+      "sigungu": "은평구",
+      "dong": "구산동",
+      "address": "서울특별시 은평구 구산동 14-2 삼성캐슬 6층602호",
+      "building_name": "삼성캐슬",
+      "usage": "연립주택,다세대,빌라",
+      "appraisal_amt": 352000000,
+      "min_bid_amt": 352000000,
+      "min_bid_rate_pct": 100.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
+    },
+    {
+      "item_uid": "B000215_20260130050454_1",
+      "case_no": "2026타경50454",
+      "court_name": "서울서부지방법원",
+      "sale_date": "20270105",
+      "yuchal_cnt": 1,
+      "sido": "서울특별시",
+      "sigungu": "은평구",
+      "dong": "갈현동",
+      "address": "서울특별시 은평구 갈현동 522-27 지하층2호",
+      "building_name": "",
+      "usage": "연립주택,다세대,빌라",
+      "appraisal_amt": 108000000,
+      "min_bid_amt": 108000000,
+      "min_bid_rate_pct": 100.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
+    },
+    {
+      "item_uid": "B000215_20260130050584_1",
+      "case_no": "2026타경50584",
+      "court_name": "서울서부지방법원",
+      "sale_date": "20270105",
+      "yuchal_cnt": 1,
+      "sido": "서울특별시",
+      "sigungu": "은평구",
+      "dong": "녹번동",
+      "address": "서울특별시 은평구 녹번동 100-55 현대아파트 101동 2층201호",
+      "building_name": "현대아파트",
+      "usage": "아파트",
+      "appraisal_amt": 625000000,
+      "min_bid_amt": 625000000,
+      "min_bid_rate_pct": 100.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
+    },
+    {
+      "item_uid": "B000215_20260130050753_1",
+      "case_no": "2026타경50753",
+      "court_name": "서울서부지방법원",
+      "sale_date": "20270105",
+      "yuchal_cnt": 1,
+      "sido": "서울특별시",
+      "sigungu": "마포구",
+      "dong": "합정동",
+      "address": "서울특별시 마포구 합정동 391-30 2층202호",
+      "building_name": "",
+      "usage": "연립주택,다세대,빌라",
+      "appraisal_amt": 483000000,
+      "min_bid_amt": 483000000,
+      "min_bid_rate_pct": 100.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
+    },
+    {
+      "item_uid": "B000215_20260130050769_1",
+      "case_no": "2026타경50769",
+      "court_name": "서울서부지방법원",
+      "sale_date": "20270105",
+      "yuchal_cnt": 1,
+      "sido": "서울특별시",
+      "sigungu": "은평구",
+      "dong": "대조동",
+      "address": "서울특별시 은평구 대조동 89-361 2층나호",
+      "building_name": "",
+      "usage": "연립주택,다세대,빌라",
+      "appraisal_amt": 328000000,
+      "min_bid_amt": 328000000,
+      "min_bid_rate_pct": 100.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
+    },
+    {
+      "item_uid": "B000215_20260130050789_1",
+      "case_no": "2026타경50789",
+      "court_name": "서울서부지방법원",
+      "sale_date": "20270105",
+      "yuchal_cnt": 1,
+      "sido": "서울특별시",
+      "sigungu": "은평구",
+      "dong": "신사동",
+      "address": "서울특별시 은평구 신사동 15-57 3층301호",
+      "building_name": "",
+      "usage": "연립주택,다세대,빌라",
+      "appraisal_amt": 256000000,
+      "min_bid_amt": 256000000,
+      "min_bid_rate_pct": 100.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
+    },
+    {
+      "item_uid": "B000215_20260130050808_1",
+      "case_no": "2026타경50808",
+      "court_name": "서울서부지방법원",
+      "sale_date": "20270105",
+      "yuchal_cnt": 1,
+      "sido": "서울특별시",
+      "sigungu": "은평구",
+      "dong": "응암동",
+      "address": "서울특별시 은평구 응암동 110-27 신아굿모닝빌 10층1002호",
+      "building_name": "신아굿모닝빌",
+      "usage": "연립주택,다세대,빌라",
+      "appraisal_amt": 272000000,
+      "min_bid_amt": 272000000,
+      "min_bid_rate_pct": 100.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "서울 · 기본깨끗 · 유찰1회"
+    },
+    {
+      "item_uid": "B000241_20250130035103_1",
+      "case_no": "2025타경35103",
+      "court_name": "부천지원",
+      "sale_date": "20270105",
+      "yuchal_cnt": 4,
+      "sido": "경기도",
+      "sigungu": "김포시",
+      "dong": "장기동",
+      "address": "경기도 김포시 장기동 1642 고창마을 반도유보라 903동 9층903호",
+      "building_name": "고창마을 반도유보라",
+      "usage": "아파트",
+      "appraisal_amt": 504000000,
+      "min_bid_amt": 172872000,
+      "min_bid_rate_pct": 34.3,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "기본깨끗 · 유찰4회"
+    },
+    {
+      "item_uid": "B000250_20250130057392_1",
+      "case_no": "2025타경57392",
+      "court_name": "수원지방법원",
+      "sale_date": "20261223",
+      "yuchal_cnt": 4,
+      "sido": "경기도",
+      "sigungu": "수원시 영통구",
+      "dong": "망포동",
+      "address": "경기도 수원시 영통구 망포동 702 동수원2차쌍용스윗닷홈 204동 3층301호",
+      "building_name": "동수원2차쌍용스윗닷홈",
+      "usage": "아파트",
+      "appraisal_amt": 385000000,
+      "min_bid_amt": 132055000,
+      "min_bid_rate_pct": 34.3,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "기본깨끗 · 유찰4회"
+    },
+    {
+      "item_uid": "B214807_20240130087514_1",
+      "case_no": "2024타경87514",
+      "court_name": "고양지원",
+      "sale_date": "20261230",
+      "yuchal_cnt": 4,
+      "sido": "경기도",
+      "sigungu": "고양시 일산서구",
+      "dong": "주엽동",
+      "address": "경기도 고양시 일산서구 강선로 116 207동 5층501호 (주엽동,강선마을아파트)",
+      "building_name": "강선마을아파트",
+      "usage": "아파트",
+      "appraisal_amt": 774000000,
+      "min_bid_amt": 265482000,
+      "min_bid_rate_pct": 34.3,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "기본깨끗 · 유찰4회"
+    },
+    {
+      "item_uid": "B000214_20250130006205_1",
+      "case_no": "2025타경6205",
+      "court_name": "의정부지방법원",
+      "sale_date": "20261229",
+      "yuchal_cnt": 3,
+      "sido": "경기도",
+      "sigungu": "포천시",
+      "dong": "어룡동",
+      "address": "경기도 포천시 어룡동 307-1 드림힐 103동 1층101호",
+      "building_name": "드림힐",
+      "usage": "연립주택,다세대,빌라",
+      "appraisal_amt": 210000000,
+      "min_bid_amt": 102900000,
+      "min_bid_rate_pct": 49.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+    },
+    {
+      "item_uid": "B000214_20260130070705_10",
+      "case_no": "2026타경70705",
+      "court_name": "의정부지방법원",
+      "sale_date": "20261229",
+      "yuchal_cnt": 3,
+      "sido": "경기도",
+      "sigungu": "의정부시",
+      "dong": "가능동",
+      "address": "경기도 의정부시 가능동 862 가능역하우스토리리버블리스 101동 5층 505호",
+      "building_name": "가능역하우스토리리버블리스",
+      "usage": "아파트",
+      "appraisal_amt": 386000000,
+      "min_bid_amt": 189140000,
+      "min_bid_rate_pct": 49.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+    },
+    {
+      "item_uid": "B000214_20260130070705_11",
+      "case_no": "2026타경70705",
+      "court_name": "의정부지방법원",
+      "sale_date": "20261229",
+      "yuchal_cnt": 3,
+      "sido": "경기도",
+      "sigungu": "의정부시",
+      "dong": "가능동",
+      "address": "경기도 의정부시 가능동 862 가능역하우스토리리버블리스 101동 5층 506호",
+      "building_name": "가능역하우스토리리버블리스",
+      "usage": "아파트",
+      "appraisal_amt": 386000000,
+      "min_bid_amt": 189140000,
+      "min_bid_rate_pct": 49.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+    },
+    {
+      "item_uid": "B000214_20260130070705_15",
+      "case_no": "2026타경70705",
+      "court_name": "의정부지방법원",
+      "sale_date": "20261229",
+      "yuchal_cnt": 3,
+      "sido": "경기도",
+      "sigungu": "의정부시",
+      "dong": "가능동",
+      "address": "경기도 의정부시 가능동 862 가능역하우스토리리버블리스 101동 6층 607호",
+      "building_name": "가능역하우스토리리버블리스",
+      "usage": "아파트",
+      "appraisal_amt": 386000000,
+      "min_bid_amt": 189140000,
+      "min_bid_rate_pct": 49.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+    },
+    {
+      "item_uid": "B000214_20260130070705_18",
+      "case_no": "2026타경70705",
+      "court_name": "의정부지방법원",
+      "sale_date": "20261229",
+      "yuchal_cnt": 3,
+      "sido": "경기도",
+      "sigungu": "의정부시",
+      "dong": "가능동",
+      "address": "경기도 의정부시 가능동 862 가능역하우스토리리버블리스 101동 8층 805호",
+      "building_name": "가능역하우스토리리버블리스",
+      "usage": "아파트",
+      "appraisal_amt": 390000000,
+      "min_bid_amt": 191100000,
+      "min_bid_rate_pct": 49.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+    },
+    {
+      "item_uid": "B000214_20260130070705_27",
+      "case_no": "2026타경70705",
+      "court_name": "의정부지방법원",
+      "sale_date": "20261229",
+      "yuchal_cnt": 3,
+      "sido": "경기도",
+      "sigungu": "의정부시",
+      "dong": "가능동",
+      "address": "경기도 의정부시 가능동 862 가능역하우스토리리버블리스 101동 13층 1305호",
+      "building_name": "가능역하우스토리리버블리스",
+      "usage": "아파트",
+      "appraisal_amt": 394000000,
+      "min_bid_amt": 193060000,
+      "min_bid_rate_pct": 49.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+    },
+    {
+      "item_uid": "B000241_20250130035467_1",
+      "case_no": "2025타경35467",
+      "court_name": "부천지원",
+      "sale_date": "20261223",
+      "yuchal_cnt": 3,
+      "sido": "경기도",
+      "sigungu": "부천시 소사구",
+      "dong": "소사본동",
+      "address": "경기도 부천시 소사구 소사본동 163-24 다온주택 101동 5층502호",
+      "building_name": "다온주택",
+      "usage": "다세대",
+      "appraisal_amt": 303000000,
+      "min_bid_amt": 148470000,
+      "min_bid_rate_pct": 49.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+    },
+    {
+      "item_uid": "B000241_20260130030073_1",
+      "case_no": "2026타경30073",
+      "court_name": "부천지원",
+      "sale_date": "20261222",
+      "yuchal_cnt": 3,
+      "sido": "경기도",
+      "sigungu": "부천시 원미구",
+      "dong": "심곡동",
+      "address": "경기도 부천시 원미구 심곡동 391-4 대준블루온 9층909호",
+      "building_name": "대준블루온",
+      "usage": "연립주택,다세대,빌라",
+      "appraisal_amt": 265000000,
+      "min_bid_amt": 129850000,
+      "min_bid_rate_pct": 49.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+    },
+    {
+      "item_uid": "B000241_20260130030183_1",
+      "case_no": "2026타경30183",
+      "court_name": "부천지원",
+      "sale_date": "20261222",
+      "yuchal_cnt": 3,
+      "sido": "경기도",
+      "sigungu": "김포시",
+      "dong": "장기동",
+      "address": "경기도 김포시 장기동 1894-9 김포한강신도시범양레우스라세느 105동 1,2,3,4층117호",
+      "building_name": "김포한강신도시범양레우스라세느",
+      "usage": "연립주택,다세대,빌라",
+      "appraisal_amt": 656000000,
+      "min_bid_amt": 321440000,
+      "min_bid_rate_pct": 49.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+    },
+    {
+      "item_uid": "B214807_20240130005840_1",
+      "case_no": "2024타경5840",
+      "court_name": "고양지원",
+      "sale_date": "20261230",
+      "yuchal_cnt": 3,
+      "sido": "경기도",
+      "sigungu": "파주시",
+      "dong": "파주읍",
+      "address": "경기도 파주시 파주읍 통일로1546번길 43-8 401동 1층101호 (더힐팰리스)",
+      "building_name": "더힐팰리스",
+      "usage": "연립주택",
+      "appraisal_amt": 231000000,
+      "min_bid_amt": 113190000,
+      "min_bid_rate_pct": 49.0,
+      "exclusive_area_sqm": null,
+      "exclusive_area_pyeong": null,
+      "land_share_sqm": null,
+      "land_share_pyeong": null,
+      "min_bid_per_land_pyeong": null,
+      "detail_checked": false,
+      "risk_tags": [],
+      "is_clean": true,
+      "priority_tier": 2,
+      "priority_label": "2순위",
+      "priority_reason": "기본깨끗 · 유찰3회(최적)"
     }
   ]
 }

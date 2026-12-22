@@ -225,17 +225,47 @@ def run_analysis():
         row["detail_checked"] = bool(row.pop("has_detail", None))
         row["risk_tags"] = tags
         row["is_clean"] = len(tags) == 0
+
+        # 순위(1순위 / 2순위 / 3순위) 및 추천 사유 산정
+        is_seoul = "서울" in (row["sido"] or "")
+        mbid = row["min_bid_amt"] or 0
+        yc = row["yuchal_cnt"] or 0
+        lpy = row["land_share_pyeong"] or 0
+        reasons = []
+        if is_seoul:
+            reasons.append("서울")
+        if row["is_clean"] and row["detail_checked"]:
+            reasons.append("상세깨끗")
+        elif row["is_clean"]:
+            reasons.append("기본깨끗")
+        if 2 <= yc <= 3:
+            reasons.append(f"유찰{yc}회(최적)")
+        elif yc:
+            reasons.append(f"유찰{yc}회")
+        if lpy >= 5:
+            reasons.append(f"대지{lpy}평")
+
+        if is_seoul and row["is_clean"] and row["detail_checked"] and (2 <= yc <= 3) and (150_000_000 <= mbid <= 650_000_000) and lpy >= 5:
+            tier = 1
+        elif row["is_clean"] and (1 <= yc <= 4) and (100_000_000 <= mbid <= 800_000_000):
+            tier = 2
+        else:
+            tier = 3
+
+        row["priority_tier"] = tier
+        row["priority_label"] = f"{tier}순위"
+        row["priority_reason"] = " · ".join(reasons)
         radar_candidates.append(row)
 
-    # 정렬: 서울 우선 → 깨끗한 물건 우선 → 상세확인 우선 → 대지지분 평당가 낮은순 → 최저가율 낮은순
+    # 정렬: 1순위 → 2순위 → 3순위 → 상세확인 우선 → 대지지분 평당가 낮은순 → 최저가율 낮은순
     radar_candidates.sort(key=lambda x: (
+        x["priority_tier"],
         0 if "서울" in (x["sido"] or "") else 1,
-        0 if x["is_clean"] else 1,
         0 if x["detail_checked"] else 1,
         x["min_bid_per_land_pyeong"] if x["min_bid_per_land_pyeong"] else 10**12,
         x["min_bid_rate_pct"] if x["min_bid_rate_pct"] is not None else 999,
     ))
-    radar_candidates = radar_candidates[:120]
+    radar_candidates = radar_candidates[:150]
 
     conn.close()
 

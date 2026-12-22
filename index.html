@@ -594,6 +594,9 @@ button.photoThumb:hover{border-color:var(--blue)}
 .aucBadge.fail{background:#fdecec;color:#a82424}
 .aucBadge.etc{background:#eef1f6;color:#3d4a5d}
 .aucBadge.warn{background:#fff3e0;color:#9a4d00;margin:1px 3px 1px 0}
+.aucBadge.t1{background:#1a56db;color:#fff}
+.aucBadge.t2{background:#e7f6ec;color:#146c3a}
+.aucBadge.t3{background:#eef1f6;color:#3d4a5d}
 .aucBtnSm{padding:4px 8px;font-size:12px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;margin-right:4px}
 .aucBtnSm.on{background:#fff8db;border-color:#d4a017;color:#7a5600;font-weight:600}
 .aucChk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
@@ -700,6 +703,7 @@ button.photoThumb:hover{border-color:var(--blue)}
     <h2>오늘의 추천 후보 레이더</h2>
     <p class="formNotice" style="margin-top:0">서울·경기 주거용(아파트·빌라·다세대) 중 유찰 1~4회 · 최저가 1~10억 구간에서 권리 리스크를 자동 점검해 추린 후보입니다. (최종 입찰 전 등기부·현장 확인 필수)</p>
     <div class="aucFilters">
+      <label>순위<select id="aucRadTier"><option value="0">전체 (1·2·3순위)</option><option value="1">1순위만</option><option value="2">1~2순위</option></select></label>
       <label>지역<select id="aucRadSido"><option value="서울">서울</option><option value="">서울+경기</option><option value="경기">경기</option></select></label>
       <label>용도<select id="aucRadUsage"><option value="">아파트+빌라</option><option value="아파트">아파트</option><option value="빌라">빌라·다세대</option></select></label>
       <label>최대 최저가<select id="aucRadMaxPrc"><option value="7">7억 이하 (자기자금 3억 기준)</option><option value="5">5억 이하</option><option value="10">10억 이하</option><option value="0">제한 없음</option></select></label>
@@ -5206,9 +5210,11 @@ function aucSetTab(name){
 function aucRenderRadar(){
   const a=aucState.analytics;if(!a)return;
   const list=a.radar_candidates||[];
+  const maxTier=Number(el('aucRadTier').value||0);
   const sido=el('aucRadSido').value, usg=el('aucRadUsage').value, maxEok=Number(el('aucRadMaxPrc').value||0);
   const onlyClean=el('aucRadClean').checked, onlyDetail=el('aucRadDetail').checked;
   const f=list.filter(r=>{
+    if(maxTier>0&&(r.priority_tier||3)>maxTier)return false;
     if(sido&&!(r.sido||'').includes(sido))return false;
     if(usg){
       const u=r.usage||'';
@@ -5220,21 +5226,27 @@ function aucRenderRadar(){
     if(onlyDetail&&!r.detail_checked)return false;
     return true;
   });
-  el('aucRadCount').textContent='추천 후보: '+f.length.toLocaleString()+'건 (상위 40건 표시 · 대지지분 평당가 & 깨끗함 우선 정렬)';
+  const t1=f.filter(r=>r.priority_tier===1).length;
+  const t2=f.filter(r=>r.priority_tier===2).length;
+  el('aucRadCount').textContent='추천 후보: '+f.length.toLocaleString()+'건 (1순위 '+t1+'건 · 2순위 '+t2+'건 · 상위 50건 표시)';
   el('aucRadTable').innerHTML=aucTableHtml(
-    ['매각일','사건번호','위치·건물','용도','유찰','최저가(율)','대지지분','대지 평당가','권리 점검','작업'],
-    f.slice(0,40).map(r=>[
-      aucFmtDate(r.sale_date),
-      aucEsc(r.case_no),
-      {cls:'wrap',html:aucEsc(((r.sigungu||'')+' '+(r.dong||'')+' '+(r.building_name||'')).trim()||r.address||'')},
-      aucEsc(r.usage),
-      (r.yuchal_cnt||0)+'회',
-      aucFmtEok(r.min_bid_amt)+(r.min_bid_rate_pct!=null?' ('+r.min_bid_rate_pct+'%)':''),
-      r.land_share_pyeong!=null?r.land_share_pyeong+'평':'-',
-      r.min_bid_per_land_pyeong!=null?Math.round(r.min_bid_per_land_pyeong/1e4).toLocaleString()+'만':'-',
-      {cls:'wrap',html:aucRiskHtml(r)},
-      aucActHtml(r),
-    ])
+    ['순위','매각일','사건번호','위치·건물','용도','유찰','최저가(율)','대지지분','추천 사유','권리 점검','작업'],
+    f.slice(0,50).map(r=>{
+      const t=r.priority_tier||3;
+      return [
+        '<span class="aucBadge t'+t+'">'+aucEsc(r.priority_label||(t+'순위'))+'</span>',
+        aucFmtDate(r.sale_date),
+        aucEsc(r.case_no),
+        {cls:'wrap',html:aucEsc(((r.sigungu||'')+' '+(r.dong||'')+' '+(r.building_name||'')).trim()||r.address||'')},
+        aucEsc(r.usage),
+        (r.yuchal_cnt||0)+'회',
+        aucFmtEok(r.min_bid_amt)+(r.min_bid_rate_pct!=null?' ('+r.min_bid_rate_pct+'%)':''),
+        r.land_share_pyeong!=null?r.land_share_pyeong+'평':'-',
+        {cls:'wrap',html:aucEsc(r.priority_reason||'')},
+        {cls:'wrap',html:aucRiskHtml(r)},
+        aucActHtml(r),
+      ];
+    })
   );
 }
 
@@ -5463,7 +5475,7 @@ function openAuctionPage(){
         aucRenderStats();
       };
     });
-    ['aucRadSido','aucRadUsage','aucRadMaxPrc','aucRadClean','aucRadDetail'].forEach(id=>el(id).addEventListener('change',aucRenderRadar));
+    ['aucRadTier','aucRadSido','aucRadUsage','aucRadMaxPrc','aucRadClean','aucRadDetail'].forEach(id=>el(id).addEventListener('change',aucRenderRadar));
     ['aucUpSido','aucUpUsage','aucUpYuchal','aucUpSort','aucUpQuery','aucUpClean'].forEach(id=>el(id).addEventListener('input',aucRenderUpcoming));
     el('aucUpClean').addEventListener('change',aucRenderUpcoming);
     ['aucRsSido','aucRsStat','aucRsYuchal','aucRsQuery'].forEach(id=>el(id).addEventListener('input',aucRenderResults));
