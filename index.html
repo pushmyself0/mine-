@@ -5703,14 +5703,14 @@ async function aucRenderMolit(){
   if(targetKeys.length>1)rows.sort((a,b)=>(b[0][0]||'').localeCompare(a[0][0]||''));
   el('aucMolitCount').textContent='검색 결과: '+rows.length.toLocaleString()+'건 (최신순 상위 200건 표시)';
   el('aucMolitTable').innerHTML=aucTableHtml(
-    ['거래일','카테고리','시군구','법정동','단지·건물·지목','면적(㎡)','층','건축년','거래금액(보증금/월세)','비고'],
+    ['거래일','카테고리','시군구','법정동','단지·건물·지목','면적(㎡ · 평)','층','건축년','거래금액(보증금/월세)','비고'],
     rows.slice(0,200).map(([r,lbl,k])=>[
       aucEsc(r[0]||'-'),
       '<span class="aucBadge">'+aucEsc(lbl)+'</span>',
       aucEsc(r[1]||'-'),
       aucEsc(r[2]||'-'),
       {cls:'wrap',html:aucEsc(r[3]||'-')},
-      r[4]!=null?r[4]:'-',
+      r[4]!=null?(r[4]+'㎡ ('+(r[4]/3.305785).toFixed(1)+'평)'):'-',
       r[5]?r[5]+'층':'-',
       r[6]||'-',
       k.endsWith('_rent')?(aucFmtManwon(r[7])+(r[8]?' / 월 '+r[8]+'만':'')):aucFmtManwon(r[7]),
