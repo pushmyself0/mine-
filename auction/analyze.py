@@ -83,6 +83,90 @@ def price_band(amt: int) -> str:
     return "20억 이상"
 
 
+# ---- 국토부 실거래가 기반 시세 추정 (collect_molit.py 가 쌓은 molit_trades 사용) ----
+MOLIT_AREA_TOL = {"apt": 1.5, "rh": 2.0, "offi": 1.5, "sh": 5.0}
+MOLIT_MIN_SAMPLE = 3
+
+
+def load_molit_index(conn):
+    """(service, 법정동) -> [(단지명, 전용면적㎡, 거래금액원, 계약년월)] 인덱스. 테이블이 없으면 빈 인덱스."""
+    idx = defaultdict(list)
+    try:
+        rows = conn.execute("""
+            SELECT service, umd_nm, name, area_sqm, deal_amt_manwon, deal_ymd
+            FROM molit_trades
+            WHERE cancel_yn = 'N' AND area_sqm > 0 AND deal_amt_manwon > 0
+              AND service IN ('apt', 'rh', 'offi', 'sh')
+        """).fetchall()
+    except sqlite3.OperationalError:
+        return idx
+    for svc, umd, name, area, amt, ymd in rows:
+        idx[(svc, umd or "")].append((name or "", float(area), int(amt) * 10000, ymd or ""))
+    return idx
+
+
+def molit_service_for_usage(usage: str):
+    u = usage or ""
+    if "아파트" in u:
+        return "apt"
+    if any(k in u for k in ("다세대", "빌라", "연립")):
+        return "rh"
+    if "오피스텔" in u:
+        return "offi"
+    if "단독" in u or "다가구" in u:
+        return "sh"
+    return None
+
+
+def _norm_name(s: str) -> str:
+    return re.sub(r"\s+|아파트", "", s or "")
+
+
+def listing_exclusive_area(area_detail: str, exclusive_area_sqm) -> float:
+    if exclusive_area_sqm:
+        return float(exclusive_area_sqm)
+    m = re.search(r"(\d+(?:\.\d+)?)\s*㎡", area_detail or "")
+    return float(m.group(1)) if m else 0.0
+
+
+def market_estimate(usage, dong, building_name, area, idx, has_rh_data: bool = False):
+    """실거래 중앙값 기반 시세 추정. 반환 dict: status, est_amt, sample_n, basis, real_disc_base."""
+    u = usage or ""
+    svc = molit_service_for_usage(u)
+    if svc is None:
+        return {"status": "unsupported", "sample_n": 0}
+    if svc == "rh" and not has_rh_data:
+        return {"status": "pending_api", "sample_n": 0}  # 연립·다세대 실거래 API 승인 대기
+    if not area or not dong:
+        return {"status": "no_area", "sample_n": 0}
+
+    tol = MOLIT_AREA_TOL[svc]
+    pool = [t for t in idx.get((svc, dong), []) if abs(t[1] - area) <= tol]
+    basis = "법정동·면적"
+    bn = _norm_name(building_name)
+    if svc == "apt" and bn:
+        named = []
+        for t in pool:
+            tn = _norm_name(t[0])
+            if len(tn) >= 2 and len(bn) >= 2 and (tn in bn or bn in tn):
+                named.append(t)
+        if len(named) >= MOLIT_MIN_SAMPLE:
+            pool = named
+            basis = "단지·면적"
+    if len(pool) < MOLIT_MIN_SAMPLE:
+        return {"status": "insufficient", "sample_n": len(pool)}
+
+    prices = sorted(t[2] for t in pool)
+    return {
+        "status": "ok",
+        "est_amt": int(statistics.median(prices)),
+        "sample_n": len(pool),
+        "basis": basis,
+        "est_min_amt": prices[0],
+        "est_max_amt": prices[-1],
+    }
+
+
 def run_analysis():
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
@@ -197,6 +281,8 @@ def run_analysis():
         land_top.append(row)
 
     # 7. 오늘의 추천 후보 레이더 (서울·경기 주거용 · 깨끗한 물건 우선 · 유찰 1~3회 · 현실 예산대)
+    molit_idx = load_molit_index(conn)
+    has_rh_data = any(k[0] == "rh" for k in molit_idx.keys())
     radar_candidates = []
     for r in cur.execute("""
         SELECT u.item_uid, u.case_no, u.court_name, u.sale_date, u.yuchal_cnt,
@@ -215,6 +301,7 @@ def run_analysis():
         GROUP BY u.item_uid
     """):
         row = dict(r)
+        raw_area_detail = row.get("area_detail") or ""
         tags = extract_risk_tags(
             row.pop("remarks", ""),
             row.pop("area_detail", ""),
@@ -255,6 +342,23 @@ def run_analysis():
         row["priority_tier"] = tier
         row["priority_label"] = f"{tier}순위"
         row["priority_reason"] = " · ".join(reasons)
+
+        # 실거래 시세 추정 & 실질 할인율 (입찰가 = 최저입찰가 기준, 등급 기준에는 영향 없음)
+        area = listing_exclusive_area(raw_area_detail, row.get("exclusive_area_sqm"))
+        est = market_estimate(row["usage"], row["dong"], row["building_name"], area, molit_idx, has_rh_data=has_rh_data)
+        row["exclusive_area_sqm"] = round(area, 2) if area else None
+        row["market_status"] = est["status"]
+        row["market_sample_n"] = est["sample_n"]
+        row["market_basis"] = est.get("basis")
+        row["market_est_amt"] = est.get("est_amt")
+        row["market_est_min_amt"] = est.get("est_min_amt")
+        row["market_est_max_amt"] = est.get("est_max_amt")
+        if est.get("est_amt") and mbid:
+            row["real_disc_pct"] = round((1 - mbid / est["est_amt"]) * 100, 1)
+            if row["real_disc_pct"] >= 15:
+                row["priority_reason"] = (row["priority_reason"] + f" · 실질할인{row['real_disc_pct']}%").strip(" ·")
+        else:
+            row["real_disc_pct"] = None
         radar_candidates.append(row)
 
     # 정렬: 1순위 → 2순위 → 3순위 → 상세확인 우선 → 대지지분 평당가 낮은순 → 최저가율 낮은순

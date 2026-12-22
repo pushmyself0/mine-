@@ -189,8 +189,32 @@ def main():
             run_step("법원경매 매각예정 수집", "collect_upcoming.py", [], log)
             run_step("법원경매 상세 수집(신규)", "collect_details.py", ["--limit", "0"], log)
             run_step("온비드 공매 수집", "collect_onbid.py", [], log)
+            try:
+                # 국토부 실거래가 최근 3개월 증분 (실패해도 경매 수집은 계속)
+                run_step("국토부 실거래 수집(최근 3개월)", "collect_molit.py", ["3"], log)
+            except Exception as e:
+                log.write(f"[경고] 국토부 실거래 수집 실패, 시세 없이 진행: {e}\n")
             export_public_json(log)
             run_step("시장 패턴 분석", "analyze.py", [], log)
+            if "--push" in sys.argv:
+                repo = BASE_DIR.parent
+                log.write(f"\n[{dt.datetime.now():%H:%M:%S}] START 공개 JSON 자동 배포(git push)\n")
+                subprocess.run(["git", "-C", str(repo), "add", "auction/public"], check=True)
+                diff = subprocess.run(["git", "-C", str(repo), "diff", "--cached", "--quiet"])
+                if diff.returncode != 0:
+                    msg = f"chore(auction): daily auto-update {dt.date.today():%Y-%m-%d}"
+                    subprocess.run(
+                        ["git", "-C", str(repo), "-c", "user.name=pushmyself0", "-c", "user.email=strikerkid111@gmail.com", "commit", "-m", msg],
+                        check=True, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                    )
+                    p = subprocess.run(
+                        ["git", "-C", str(repo), "push", "origin", "main"],
+                        capture_output=True, text=True, encoding="utf-8", errors="replace",
+                    )
+                    log.write(p.stdout + p.stderr)
+                    log.write(f"[{dt.datetime.now():%H:%M:%S}] END 자동 배포 (exit={p.returncode})\n")
+                else:
+                    log.write("[정보] 공개 JSON 변경사항 없음 — 푸시 생략\n")
             log.write(f"===== 정상 종료 {dt.datetime.now():%H:%M:%S} =====\n")
         except Exception as e:
             log.write(f"===== 실패: {e} =====\n")

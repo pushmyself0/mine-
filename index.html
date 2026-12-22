@@ -694,6 +694,7 @@ button.photoThumb:hover{border-color:var(--blue)}
   <button type="button" role="tab" id="aucTabBtnUpcoming" aria-selected="false">경매 예정</button>
   <button type="button" role="tab" id="aucTabBtnResults" aria-selected="false">경매 결과(낙찰·유찰)</button>
   <button type="button" role="tab" id="aucTabBtnOnbid" aria-selected="false">공매(온비드)</button>
+  <button type="button" role="tab" id="aucTabBtnMolit" aria-selected="false">실거래가(9종)</button>
   <button type="button" role="tab" id="aucTabBtnCalc" aria-selected="false">적정 입찰가 계산기</button>
   <button type="button" role="tab" id="aucTabBtnWatch" aria-selected="false">내 관심목록 (비공개)</button>
 </div>
@@ -793,6 +794,26 @@ button.photoThumb:hover{border-color:var(--blue)}
       <label>금융·기타·매각비용 (만원)<input type="number" id="calcEtc" value="1500" step="50"></label>
     </div>
     <div id="aucCalcOut" class="aucCalcOut"></div>
+  </section>
+</div>
+
+<div id="aucTabMolit" hidden>
+  <section>
+    <h2>서울·경기 국토부 실거래가 (공통 묶음 · 9개 카테고리)</h2>
+    <p id="aucMolitMeta" class="formNotice" style="margin-top:0">불러오는 중...</p>
+    <div class="aucFilters">
+      <label>공통 묶음<select id="aucMolitGroup">
+        <option value="all">전체 (매매 + 전월세)</option>
+        <option value="매매_주거">매매 · 주거 (아파트·연립다세대·단독다가구·오피스텔)</option>
+        <option value="전월세_주거">전월세 · 주거 (아파트·연립다세대)</option>
+        <option value="매매_비주거">매매 · 비주거 (상업업무·토지·공장창고)</option>
+      </select></label>
+      <label>개별 카테고리<select id="aucMolitCat"></select></label>
+      <label style="flex:1;min-width:180px">검색 (시군구·동·단지·용도)<input type="search" id="aucMolitQuery" placeholder="예: 마포구, 서교동, 힐스테이트"></label>
+    </div>
+    <div id="aucMolitBadges" class="aucKpis" style="margin-bottom:14px"></div>
+    <p id="aucMolitCount" class="formNotice"></p>
+    <div id="aucMolitTable" class="aucTableWrap"></div>
   </section>
 </div>
 
@@ -5166,7 +5187,8 @@ function aucActHtml(r){
 }
 function aucSendToCalc(r){
   if(!r)return;
-  if(r.appraisal_amt)el('calcSell').value=Math.round(r.appraisal_amt/1e4);
+  const sellAmt=r.market_est_amt||r.appraisal_amt;
+  if(sellAmt)el('calcSell').value=Math.round(sellAmt/1e4);
   if(r.min_bid_amt)el('calcBid').value=Math.round(r.min_bid_amt/1e4);
   if(r.land_share_pyeong)el('calcLandPy').value=r.land_share_pyeong;
   aucSetTab('calc');
@@ -5192,8 +5214,8 @@ function aucToggleWatch(uid){
 }
 
 function aucSetTab(name){
-  const map={radar:'aucTabRadar',stats:'aucTabStats',upcoming:'aucTabUpcoming',results:'aucTabResults',onbid:'aucTabOnbid',calc:'aucTabCalc',watch:'aucTabWatch'};
-  const btns={radar:'aucTabBtnRadar',stats:'aucTabBtnStats',upcoming:'aucTabBtnUpcoming',results:'aucTabBtnResults',onbid:'aucTabBtnOnbid',calc:'aucTabBtnCalc',watch:'aucTabBtnWatch'};
+  const map={radar:'aucTabRadar',stats:'aucTabStats',upcoming:'aucTabUpcoming',results:'aucTabResults',onbid:'aucTabOnbid',molit:'aucTabMolit',calc:'aucTabCalc',watch:'aucTabWatch'};
+  const btns={radar:'aucTabBtnRadar',stats:'aucTabBtnStats',upcoming:'aucTabBtnUpcoming',results:'aucTabBtnResults',onbid:'aucTabBtnOnbid',molit:'aucTabBtnMolit',calc:'aucTabBtnCalc',watch:'aucTabBtnWatch'};
   Object.keys(map).forEach(k=>{
     if(el(map[k]))el(map[k]).hidden=k!==name;
     if(el(btns[k]))el(btns[k]).setAttribute('aria-selected',k===name?'true':'false');
@@ -5203,8 +5225,20 @@ function aucSetTab(name){
   if(name==='upcoming')aucLoadUpcoming();
   if(name==='results')aucLoadResults();
   if(name==='onbid')aucLoadOnbid();
+  if(name==='molit')aucLoadMolit();
   if(name==='calc')aucRenderCalc();
   if(name==='watch')aucRenderWatch();
+}
+
+function aucMarketHtml(r){
+  if(r.market_status==='ok'){
+    const d=r.real_disc_pct;
+    const dTxt=(d==null)?'-':((d>0?'+':'')+d+'%');
+    return '시세 '+aucFmtEok(r.market_est_amt)+' <small>(실거래 '+(r.market_sample_n||0)+'건 · '+aucEsc(r.market_basis||'')+')</small><br><b>실질 할인 '+dTxt+'</b>';
+  }
+  if(r.market_status==='pending_api')return '<small>실거래 미연동 (연립·다세대 API 승인 대기)</small>';
+  if(r.market_status==='insufficient')return '<small>실거래 표본 부족 ('+(r.market_sample_n||0)+'건)</small>';
+  return '<small>-</small>';
 }
 
 function aucRenderRadar(){
@@ -5230,7 +5264,7 @@ function aucRenderRadar(){
   const t2=f.filter(r=>r.priority_tier===2).length;
   el('aucRadCount').textContent='추천 후보: '+f.length.toLocaleString()+'건 (1순위 '+t1+'건 · 2순위 '+t2+'건 · 상위 50건 표시)';
   el('aucRadTable').innerHTML=aucTableHtml(
-    ['순위','매각일','사건번호','위치·건물','용도','유찰','최저가(율)','대지지분','추천 사유','권리 점검','작업'],
+    ['순위','매각일','사건번호','위치·건물','용도','유찰','최저가(율)','시세·실질 할인(실거래 기준)','대지지분','추천 사유','권리 점검','작업'],
     f.slice(0,50).map(r=>{
       const t=r.priority_tier||3;
       return [
@@ -5241,6 +5275,7 @@ function aucRenderRadar(){
         aucEsc(r.usage),
         (r.yuchal_cnt||0)+'회',
         aucFmtEok(r.min_bid_amt)+(r.min_bid_rate_pct!=null?' ('+r.min_bid_rate_pct+'%)':''),
+        {cls:'wrap',html:aucMarketHtml(r)},
         r.land_share_pyeong!=null?r.land_share_pyeong+'평':'-',
         {cls:'wrap',html:aucEsc(r.priority_reason||'')},
         {cls:'wrap',html:aucRiskHtml(r)},
@@ -5458,6 +5493,69 @@ function aucRenderCalc(){
   ].map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('');
 }
 
+function aucFmtManwon(v){
+  if(!v)return '-';
+  if(v>=10000)return (v/10000).toFixed(2).replace(/\.?0+$/,'')+'억';
+  return Number(v).toLocaleString()+'만';
+}
+
+async function aucLoadMolit(){
+  if(!aucState.molit){
+    try{
+      const r=await fetch('auction/public/molit_trades.json');
+      aucState.molit=await r.json();
+    }catch(e){
+      el('aucMolitMeta').textContent='실거래가 데이터를 불러오지 못했습니다.';
+      return;
+    }
+    const sel=el('aucMolitCat');
+    sel.innerHTML='<option value="all">선택 묶음 전체</option>'+(aucState.molit.categories||[]).map(c=>
+      '<option value="'+c.key+'">'+aucEsc(c.label)+' ('+c.count.toLocaleString()+'건'+(c.status==='pending'?' · 승인대기':'')+')</option>'
+    ).join('');
+  }
+  aucRenderMolit();
+}
+
+function aucRenderMolit(){
+  const m=aucState.molit;if(!m)return;
+  const grp=el('aucMolitGroup').value, cat=el('aucMolitCat').value, q=(el('aucMolitQuery').value||'').trim().toLowerCase();
+  const cats=(m.categories||[]).filter(c=>{
+    if(grp!=='all'&&(c.deal_group+'_'+c.sector)!==grp)return false;
+    return true;
+  });
+  el('aucMolitMeta').textContent='누적 실거래 '+Number(m.total_count||0).toLocaleString()+'건 · 기준시각 '+(m.generated_at||'-')+' (각 카테고리별 최신 250건 표시)';
+  el('aucMolitBadges').innerHTML=cats.map(c=>
+    '<div style="cursor:pointer" data-molit-cat="'+c.key+'"><small>'+aucEsc(c.deal_group+' · '+c.sector)+'</small><strong>'+aucEsc(c.label)+'</strong><br><small>'+(c.status==='pending'?'승인 대기(403)':c.count.toLocaleString()+'건')+'</small></div>'
+  ).join('');
+  const targetKeys=cat!=='all'?[cat]:cats.map(c=>c.key);
+  const labelMap=Object.fromEntries((m.categories||[]).map(c=>[c.key,c.label]));
+  let rows=[];
+  targetKeys.forEach(k=>{
+    const arr=(m.items&&m.items[k])||[];
+    arr.forEach(r=>rows.push({...r,_cat:labelMap[k]||k,_key:k}));
+  });
+  if(q){
+    rows=rows.filter(r=>((r.sgg||'')+' '+(r.umd||'')+' '+(r.name||'')+' '+(r.sub||'')+' '+r._cat).toLowerCase().includes(q));
+  }
+  rows.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  el('aucMolitCount').textContent='표시: '+rows.length.toLocaleString()+'건 (상위 100건 표시)';
+  el('aucMolitTable').innerHTML=aucTableHtml(
+    ['거래일','카테고리','시군구','법정동','단지·건물·지목','면적(㎡)','층','건축년','거래금액(보증금/월세)','비고'],
+    rows.slice(0,100).map(r=>[
+      aucEsc(r.date||'-'),
+      '<span class="aucBadge">'+aucEsc(r._cat)+'</span>',
+      aucEsc(r.sgg||'-'),
+      aucEsc(r.umd||'-'),
+      {cls:'wrap',html:aucEsc(r.name||'-')},
+      r.area!=null?r.area:'-',
+      r.floor?r.floor+'층':'-',
+      r.year||'-',
+      r._key.endsWith('_rent')?(aucFmtManwon(r.amt)+(r.rent?' / 월 '+r.rent+'만':'')):aucFmtManwon(r.amt),
+      aucEsc(r.sub||'-'),
+    ])
+  );
+}
+
 function openAuctionPage(){
   if(!aucState.inited){
     aucState.inited=true;
@@ -5466,6 +5564,7 @@ function openAuctionPage(){
     el('aucTabBtnUpcoming').onclick=()=>aucSetTab('upcoming');
     el('aucTabBtnResults').onclick=()=>aucSetTab('results');
     el('aucTabBtnOnbid').onclick=()=>aucSetTab('onbid');
+    el('aucTabBtnMolit').onclick=()=>aucSetTab('molit');
     el('aucTabBtnCalc').onclick=()=>aucSetTab('calc');
     el('aucTabBtnWatch').onclick=()=>aucSetTab('watch');
     [['aucSubUsage','by_usage'],['aucSubBand','by_price_band'],['aucSubSgg','by_sigungu'],['aucSubCourt','by_court']].forEach(([id,key])=>{
@@ -5481,6 +5580,12 @@ function openAuctionPage(){
     ['aucRsSido','aucRsStat','aucRsYuchal','aucRsQuery'].forEach(id=>el(id).addEventListener('input',aucRenderResults));
     el('aucObKind').addEventListener('change',aucLoadOnbid);
     ['aucObSido','aucObQuery'].forEach(id=>el(id).addEventListener('input',aucRenderOnbid));
+    ['aucMolitGroup','aucMolitCat'].forEach(id=>el(id).addEventListener('change',aucRenderMolit));
+    el('aucMolitQuery').addEventListener('input',aucRenderMolit);
+    el('aucMolitBadges').addEventListener('click',e=>{
+      const card=e.target.closest('[data-molit-cat]');
+      if(card){el('aucMolitCat').value=card.dataset.molitCat;aucRenderMolit();}
+    });
     ['calcSell','calcTargetRoi','calcBid','calcLandPy','calcTax','calcRepair','calcEvict','calcEtc'].forEach(id=>el(id).addEventListener('input',aucRenderCalc));
     el('auctionPage').addEventListener('click',e=>{
       const cBtn=e.target.closest('[data-auc-calc]');

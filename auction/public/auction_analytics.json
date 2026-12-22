@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22 22:44:38",
+  "generated_at": "2026-12-22 23:19:34",
   "date_range": {
     "start": "20261215",
     "end": "20261221"
@@ -1872,7 +1872,14 @@
       "is_clean": true,
       "priority_tier": 1,
       "priority_label": "1순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰3회(최적) · 대지27.57평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰3회(최적) · 대지27.57평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000215_20260130050236_1",
@@ -1899,7 +1906,14 @@
       "is_clean": true,
       "priority_tier": 1,
       "priority_label": "1순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰3회(최적) · 대지9.17평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰3회(최적) · 대지9.17평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000215_20260130050576_1",
@@ -1926,7 +1940,14 @@
       "is_clean": true,
       "priority_tier": 1,
       "priority_label": "1순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰3회(최적) · 대지7.02평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰3회(최적) · 대지7.02평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000215_20250130051578_1",
@@ -1953,7 +1974,14 @@
       "is_clean": true,
       "priority_tier": 1,
       "priority_label": "1순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰3회(최적) · 대지6.01평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰3회(최적) · 대지6.01평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20250130000945_5",
@@ -1980,7 +2008,14 @@
       "is_clean": true,
       "priority_tier": 1,
       "priority_label": "1순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적) · 대지11.14평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적) · 대지11.14평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20250130000945_4",
@@ -2007,7 +2042,14 @@
       "is_clean": true,
       "priority_tier": 1,
       "priority_label": "1순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적) · 대지11.19평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적) · 대지11.19평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000210_20250130104585_1",
@@ -2034,7 +2076,14 @@
       "is_clean": true,
       "priority_tier": 1,
       "priority_label": "1순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적) · 대지8.7평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적) · 대지8.7평 · 실질할인41.1%",
+      "market_status": "ok",
+      "market_sample_n": 115,
+      "market_basis": "법정동·면적",
+      "market_est_amt": 640000000,
+      "market_est_min_amt": 390000000,
+      "market_est_max_amt": 1450000000,
+      "real_disc_pct": 41.1
     },
     {
       "item_uid": "B000213_20250130000945_2",
@@ -2061,7 +2110,14 @@
       "is_clean": true,
       "priority_tier": 1,
       "priority_label": "1순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적) · 대지8.45평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적) · 대지8.45평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20250130000945_1",
@@ -2088,7 +2144,14 @@
       "is_clean": true,
       "priority_tier": 1,
       "priority_label": "1순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적) · 대지7.96평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적) · 대지7.96평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20250130000945_3",
@@ -2115,7 +2178,14 @@
       "is_clean": true,
       "priority_tier": 1,
       "priority_label": "1순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적) · 대지7.96평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적) · 대지7.96평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000210_20240130124272_1",
@@ -2142,7 +2212,14 @@
       "is_clean": true,
       "priority_tier": 1,
       "priority_label": "1순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰3회(최적) · 대지6.35평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰3회(최적) · 대지6.35평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000210_20240130124272_2",
@@ -2169,7 +2246,14 @@
       "is_clean": true,
       "priority_tier": 1,
       "priority_label": "1순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰3회(최적) · 대지6.41평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰3회(최적) · 대지6.41평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000215_20260130050277_1",
@@ -2196,7 +2280,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회 · 대지62.45평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회 · 대지62.45평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000215_20260130000003_1",
@@ -2223,7 +2314,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적) · 대지8.17평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적) · 대지8.17평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000215_20260130050123_1",
@@ -2250,7 +2348,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰4회 · 대지10.54평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰4회 · 대지10.54평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20250130013847_1",
@@ -2277,7 +2382,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회 · 대지12.13평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회 · 대지12.13평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000215_20260130050454_1",
@@ -2304,7 +2416,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회 · 대지5.95평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회 · 대지5.95평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000215_20260130050789_1",
@@ -2331,7 +2450,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회 · 대지13.34평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회 · 대지13.34평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20250130003425_1",
@@ -2358,7 +2484,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰3회(최적) · 대지7.01평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰3회(최적) · 대지7.01평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000215_20250130051602_1",
@@ -2385,7 +2518,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰3회(최적) · 대지5.8평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰3회(최적) · 대지5.8평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000215_20250130052402_1",
@@ -2412,7 +2552,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회 · 대지19.82평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회 · 대지19.82평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000210_20250130103834_1",
@@ -2439,7 +2586,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회 · 대지18.15평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회 · 대지18.15평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000215_20260130050769_1",
@@ -2466,7 +2620,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회 · 대지8.91평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회 · 대지8.91평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000215_20260130050584_1",
@@ -2493,7 +2654,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회 · 대지13.37평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회 · 대지13.37평",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000211_20250130052114_1",
@@ -2520,7 +2688,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회 · 대지5.78평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회 · 대지5.78평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000215_20260130050640_1",
@@ -2547,7 +2722,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적)"
+      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적)",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000215_20250130051389_1",
@@ -2574,7 +2756,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰4회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰4회",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20250130004725_1",
@@ -2601,7 +2790,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적)"
+      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적)",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20250130004367_1",
@@ -2628,7 +2824,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적)"
+      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적)",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20250130004183_1",
@@ -2655,7 +2858,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적)"
+      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적)",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20250130004541_1",
@@ -2682,7 +2892,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적)"
+      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적)",
+      "market_status": "ok",
+      "market_sample_n": 6,
+      "market_basis": "법정동·면적",
+      "market_est_amt": 216500000,
+      "market_est_min_amt": 188000000,
+      "market_est_max_amt": 225000000,
+      "real_disc_pct": -10.1
     },
     {
       "item_uid": "B000211_20250130052473_1",
@@ -2709,7 +2926,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회 · 대지7.86평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회 · 대지7.86평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000215_20260130050753_1",
@@ -2736,7 +2960,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회 · 대지6.39평"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회 · 대지6.39평",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000215_20250130051526_1",
@@ -2763,7 +2994,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적)"
+      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000210_20260130101277_1",
@@ -2790,7 +3028,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20250130004459_1",
@@ -2817,7 +3062,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적)"
+      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적)",
+      "market_status": "ok",
+      "market_sample_n": 6,
+      "market_basis": "법정동·면적",
+      "market_est_amt": 216500000,
+      "market_est_min_amt": 188000000,
+      "market_est_max_amt": 225000000,
+      "real_disc_pct": -28.6
     },
     {
       "item_uid": "B000213_20250130004275_1",
@@ -2844,7 +3096,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적)"
+      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적)",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20250130004633_1",
@@ -2871,7 +3130,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적)"
+      "priority_reason": "서울 · 상세깨끗 · 유찰2회(최적)",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20250130005445_1",
@@ -2898,7 +3164,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "ok",
+      "market_sample_n": 6,
+      "market_basis": "법정동·면적",
+      "market_est_amt": 216500000,
+      "market_est_min_amt": 188000000,
+      "market_est_max_amt": 225000000,
+      "real_disc_pct": -34.9
     },
     {
       "item_uid": "B000213_20250130004909_1",
@@ -2925,7 +3198,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20250130005261_1",
@@ -2952,7 +3232,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20250130005179_1",
@@ -2979,7 +3266,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "ok",
+      "market_sample_n": 6,
+      "market_basis": "법정동·면적",
+      "market_est_amt": 216500000,
+      "market_est_min_amt": 188000000,
+      "market_est_max_amt": 225000000,
+      "real_disc_pct": -36.3
     },
     {
       "item_uid": "B000213_20250130005353_1",
@@ -3006,7 +3300,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20250130004817_1",
@@ -3033,7 +3334,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "ok",
+      "market_sample_n": 6,
+      "market_basis": "법정동·면적",
+      "market_est_amt": 216500000,
+      "market_est_min_amt": 188000000,
+      "market_est_max_amt": 225000000,
+      "real_disc_pct": -38.6
     },
     {
       "item_uid": "B000215_20260130050808_1",
@@ -3060,7 +3368,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20250130005537_1",
@@ -3087,7 +3402,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "ok",
+      "market_sample_n": 6,
+      "market_basis": "법정동·면적",
+      "market_est_amt": 216500000,
+      "market_est_min_amt": 188000000,
+      "market_est_max_amt": 225000000,
+      "real_disc_pct": -61.7
     },
     {
       "item_uid": "B000213_20240130005530_15",
@@ -3114,7 +3436,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20240130005530_32",
@@ -3141,7 +3470,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20240130005530_21",
@@ -3168,7 +3504,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20240130005530_22",
@@ -3195,7 +3538,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20240130005530_33",
@@ -3222,7 +3572,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20240130005530_6",
@@ -3249,7 +3606,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20240130005530_14",
@@ -3276,7 +3640,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 2,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20240130005530_23",
@@ -3303,7 +3674,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 2,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20240130005530_24",
@@ -3330,7 +3708,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 2,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20240130005530_28",
@@ -3357,7 +3742,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 2,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20240130005530_29",
@@ -3384,7 +3776,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 2,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20240130005530_30",
@@ -3411,7 +3810,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 2,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20240130005530_34",
@@ -3438,7 +3844,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 2,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20240130005530_7",
@@ -3465,7 +3878,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 2,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20240130005530_9",
@@ -3492,7 +3912,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 2,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20240130005530_12",
@@ -3519,7 +3946,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 2,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20240130005530_13",
@@ -3546,7 +3980,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 2,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20240130005530_17",
@@ -3573,7 +4014,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 2,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20240130005530_19",
@@ -3600,7 +4048,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 2,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20240130005530_2",
@@ -3627,7 +4082,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 2,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20240130005530_20",
@@ -3654,7 +4116,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 2,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20240130005530_25",
@@ -3681,7 +4150,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 2,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20240130005530_26",
@@ -3708,7 +4184,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 2,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20240130005530_5",
@@ -3735,7 +4218,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 2,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000213_20240130005530_1",
@@ -3762,7 +4252,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000210_20250130002270_1",
@@ -3789,7 +4286,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "서울 · 상세깨끗 · 유찰1회"
+      "priority_reason": "서울 · 상세깨끗 · 유찰1회",
+      "market_status": "ok",
+      "market_sample_n": 6,
+      "market_basis": "법정동·면적",
+      "market_est_amt": 462500000,
+      "market_est_min_amt": 360000000,
+      "market_est_max_amt": 500000000,
+      "real_disc_pct": 12.6
     },
     {
       "item_uid": "B000241_20250130035103_1",
@@ -3806,7 +4310,7 @@
       "appraisal_amt": 504000000,
       "min_bid_amt": 172872000,
       "min_bid_rate_pct": 34.3,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 101.87,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -3816,7 +4320,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰4회"
+      "priority_reason": "기본깨끗 · 유찰4회 · 실질할인64.9%",
+      "market_status": "ok",
+      "market_sample_n": 21,
+      "market_basis": "법정동·면적",
+      "market_est_amt": 493000000,
+      "market_est_min_amt": 460000000,
+      "market_est_max_amt": 655000000,
+      "real_disc_pct": 64.9
     },
     {
       "item_uid": "B000250_20250130057392_1",
@@ -3833,7 +4344,7 @@
       "appraisal_amt": 385000000,
       "min_bid_amt": 132055000,
       "min_bid_rate_pct": 34.3,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 84.89,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -3843,7 +4354,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰4회"
+      "priority_reason": "기본깨끗 · 유찰4회 · 실질할인82.6%",
+      "market_status": "ok",
+      "market_sample_n": 214,
+      "market_basis": "법정동·면적",
+      "market_est_amt": 757500000,
+      "market_est_min_amt": 400000000,
+      "market_est_max_amt": 1540000000,
+      "real_disc_pct": 82.6
     },
     {
       "item_uid": "B214807_20240130087514_1",
@@ -3860,7 +4378,7 @@
       "appraisal_amt": 774000000,
       "min_bid_amt": 265482000,
       "min_bid_rate_pct": 34.3,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 129.09,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -3870,7 +4388,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰4회"
+      "priority_reason": "기본깨끗 · 유찰4회 · 실질할인55.4%",
+      "market_status": "ok",
+      "market_sample_n": 9,
+      "market_basis": "단지·면적",
+      "market_est_amt": 595000000,
+      "market_est_min_amt": 560000000,
+      "market_est_max_amt": 625000000,
+      "real_disc_pct": 55.4
     },
     {
       "item_uid": "B000214_20250130006205_1",
@@ -3887,7 +4412,7 @@
       "appraisal_amt": 210000000,
       "min_bid_amt": 102900000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 71.6,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -3897,7 +4422,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000214_20260130070705_10",
@@ -3914,7 +4446,7 @@
       "appraisal_amt": 386000000,
       "min_bid_amt": 189140000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 54.99,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -3924,7 +4456,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000214_20260130070705_11",
@@ -3941,7 +4480,7 @@
       "appraisal_amt": 386000000,
       "min_bid_amt": 189140000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 54.99,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -3951,7 +4490,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000214_20260130070705_15",
@@ -3968,7 +4514,7 @@
       "appraisal_amt": 386000000,
       "min_bid_amt": 189140000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 54.99,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -3978,7 +4524,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000214_20260130070705_18",
@@ -3995,7 +4548,7 @@
       "appraisal_amt": 390000000,
       "min_bid_amt": 191100000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 54.99,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4005,7 +4558,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000214_20260130070705_27",
@@ -4022,7 +4582,7 @@
       "appraisal_amt": 394000000,
       "min_bid_amt": 193060000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 54.99,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4032,7 +4592,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20250130035467_1",
@@ -4049,7 +4616,7 @@
       "appraisal_amt": 303000000,
       "min_bid_amt": 148470000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 66.08,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4059,7 +4626,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20260130030073_1",
@@ -4076,7 +4650,7 @@
       "appraisal_amt": 265000000,
       "min_bid_amt": 129850000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 43.55,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4086,7 +4660,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20260130030183_1",
@@ -4103,7 +4684,7 @@
       "appraisal_amt": 656000000,
       "min_bid_amt": 321440000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 6.73,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4113,7 +4694,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B214807_20240130005840_1",
@@ -4130,7 +4718,7 @@
       "appraisal_amt": 231000000,
       "min_bid_amt": 113190000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 67.03,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4140,7 +4728,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B214807_20240130005840_10",
@@ -4157,7 +4752,7 @@
       "appraisal_amt": 210000000,
       "min_bid_amt": 102900000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 66.72,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4167,7 +4762,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B214807_20240130005840_11",
@@ -4184,7 +4786,7 @@
       "appraisal_amt": 210000000,
       "min_bid_amt": 102900000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 66.72,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4194,7 +4796,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B214807_20240130005840_13",
@@ -4211,7 +4820,7 @@
       "appraisal_amt": 210000000,
       "min_bid_amt": 102900000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 66.72,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4221,7 +4830,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B214807_20240130005840_14",
@@ -4238,7 +4854,7 @@
       "appraisal_amt": 210000000,
       "min_bid_amt": 102900000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 66.72,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4248,7 +4864,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B214807_20240130005840_2",
@@ -4265,7 +4888,7 @@
       "appraisal_amt": 231000000,
       "min_bid_amt": 113190000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 67.03,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4275,7 +4898,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B214807_20240130005840_3",
@@ -4292,7 +4922,7 @@
       "appraisal_amt": 211000000,
       "min_bid_amt": 103390000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 67.03,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4302,7 +4932,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B214807_20240130005840_4",
@@ -4319,7 +4956,7 @@
       "appraisal_amt": 211000000,
       "min_bid_amt": 103390000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 67.03,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4329,7 +4966,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B214807_20240130005840_5",
@@ -4346,7 +4990,7 @@
       "appraisal_amt": 211000000,
       "min_bid_amt": 103390000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 67.03,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4356,7 +5000,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B214807_20240130005840_6",
@@ -4373,7 +5024,7 @@
       "appraisal_amt": 211000000,
       "min_bid_amt": 103390000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 67.03,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4383,7 +5034,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B214807_20240130005840_7",
@@ -4400,7 +5058,7 @@
       "appraisal_amt": 230000000,
       "min_bid_amt": 112700000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 66.72,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4410,7 +5068,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B214807_20240130005840_8",
@@ -4427,7 +5092,7 @@
       "appraisal_amt": 210000000,
       "min_bid_amt": 102900000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 66.72,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4437,7 +5102,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B214807_20240130005840_9",
@@ -4454,7 +5126,7 @@
       "appraisal_amt": 210000000,
       "min_bid_amt": 102900000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 66.72,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4464,7 +5136,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B214807_20250130005618_1",
@@ -4481,7 +5160,7 @@
       "appraisal_amt": 232000000,
       "min_bid_amt": 113680000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 48.98,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4491,7 +5170,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B214807_20260130002135_1",
@@ -4508,7 +5194,7 @@
       "appraisal_amt": 205000000,
       "min_bid_amt": 100450000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 53.63,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4518,7 +5204,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B214807_20260130002333_1",
@@ -4535,7 +5228,7 @@
       "appraisal_amt": 359000000,
       "min_bid_amt": 175910000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 52.4,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4545,7 +5238,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B250826_20250130053259_1",
@@ -4562,7 +5262,7 @@
       "appraisal_amt": 205000000,
       "min_bid_amt": 100450000,
       "min_bid_rate_pct": 49.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 59.82,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4572,7 +5272,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰3회(최적)"
+      "priority_reason": "기본깨끗 · 유찰3회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000214_20260130000119_1",
@@ -4589,7 +5296,7 @@
       "appraisal_amt": 143000000,
       "min_bid_amt": 100100000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 45.53,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4599,7 +5306,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000214_20260130000148_1",
@@ -4616,7 +5330,7 @@
       "appraisal_amt": 160000000,
       "min_bid_amt": 112000000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 51.12,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4626,7 +5340,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000214_20260130000301_1",
@@ -4643,7 +5364,7 @@
       "appraisal_amt": 224000000,
       "min_bid_amt": 156800000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 73.11,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4653,7 +5374,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000214_20260130070305_1",
@@ -4670,7 +5398,7 @@
       "appraisal_amt": 203000000,
       "min_bid_amt": 142100000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 71.36,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4680,7 +5408,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000214_20260130070546_1",
@@ -4697,7 +5432,7 @@
       "appraisal_amt": 313000000,
       "min_bid_amt": 219100000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 49.99,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4707,7 +5442,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000214_20260130070607_1",
@@ -4724,7 +5466,7 @@
       "appraisal_amt": 240000000,
       "min_bid_amt": 168000000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 60.92,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4734,7 +5476,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000214_20260130070611_1",
@@ -4751,7 +5500,7 @@
       "appraisal_amt": 254000000,
       "min_bid_amt": 177800000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 65.1,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4761,7 +5510,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000214_20260130070700_1",
@@ -4778,7 +5534,7 @@
       "appraisal_amt": 175000000,
       "min_bid_amt": 122500000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 60.4,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4788,7 +5544,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000214_20260130070837_1",
@@ -4805,7 +5568,7 @@
       "appraisal_amt": 297000000,
       "min_bid_amt": 207900000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 84.27,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4815,7 +5578,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000214_20260130071042_1",
@@ -4832,7 +5602,7 @@
       "appraisal_amt": 152000000,
       "min_bid_amt": 106400000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 49.78,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4842,7 +5612,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000214_20260130071327_1",
@@ -4859,7 +5636,7 @@
       "appraisal_amt": 328300000,
       "min_bid_amt": 229810000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 84.83,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4869,7 +5646,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적) · 실질할인55.8%",
+      "market_status": "ok",
+      "market_sample_n": 9,
+      "market_basis": "단지·면적",
+      "market_est_amt": 520000000,
+      "market_est_min_amt": 335000000,
+      "market_est_max_amt": 555000000,
+      "real_disc_pct": 55.8
     },
     {
       "item_uid": "B000241_20250130034928_1",
@@ -4886,7 +5670,7 @@
       "appraisal_amt": 405000000,
       "min_bid_amt": 283500000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 64.01,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4896,7 +5680,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20250130034928_2",
@@ -4913,7 +5704,7 @@
       "appraisal_amt": 442000000,
       "min_bid_amt": 309400000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 69.85,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4923,7 +5714,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20250130034928_3",
@@ -4940,7 +5738,7 @@
       "appraisal_amt": 410000000,
       "min_bid_amt": 287000000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 64.01,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4950,7 +5748,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20250130034928_4",
@@ -4967,7 +5772,7 @@
       "appraisal_amt": 405000000,
       "min_bid_amt": 283500000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 64.01,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -4977,7 +5782,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20250130034928_5",
@@ -4994,7 +5806,7 @@
       "appraisal_amt": 442000000,
       "min_bid_amt": 309400000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 69.85,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5004,7 +5816,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20250130034928_6",
@@ -5021,7 +5840,7 @@
       "appraisal_amt": 401000000,
       "min_bid_amt": 280700000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 64.61,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5031,7 +5850,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20250130035536_1",
@@ -5048,7 +5874,7 @@
       "appraisal_amt": 290000000,
       "min_bid_amt": 203000000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 56.66,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5058,7 +5884,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20250130035556_1",
@@ -5075,7 +5908,7 @@
       "appraisal_amt": 258000000,
       "min_bid_amt": 180600000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 69.02,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5085,7 +5918,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20260130000085_1",
@@ -5102,7 +5942,7 @@
       "appraisal_amt": 472000000,
       "min_bid_amt": 330400000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 73.99,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5112,7 +5952,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20260130000124_1",
@@ -5129,7 +5976,7 @@
       "appraisal_amt": 278000000,
       "min_bid_amt": 194600000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 68.1,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5139,7 +5986,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20260130000138_1",
@@ -5156,7 +6010,7 @@
       "appraisal_amt": 550000000,
       "min_bid_amt": 385000000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 196.74,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5166,7 +6020,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적) · 실질할인29.8%",
+      "market_status": "ok",
+      "market_sample_n": 4,
+      "market_basis": "단지·면적",
+      "market_est_amt": 548500000,
+      "market_est_min_amt": 530000000,
+      "market_est_max_amt": 565000000,
+      "real_disc_pct": 29.8
     },
     {
       "item_uid": "B000241_20260130030002_1",
@@ -5183,7 +6044,7 @@
       "appraisal_amt": 146000000,
       "min_bid_amt": 102200000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 43.69,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5193,7 +6054,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20260130030004_1",
@@ -5210,7 +6078,7 @@
       "appraisal_amt": 202000000,
       "min_bid_amt": 141400000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 56.01,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5220,7 +6088,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20260130030007_1",
@@ -5237,7 +6112,7 @@
       "appraisal_amt": 256000000,
       "min_bid_amt": 179200000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 48.64,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5247,7 +6122,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20260130030014_1",
@@ -5264,7 +6146,7 @@
       "appraisal_amt": 210000000,
       "min_bid_amt": 147000000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 40.08,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5274,7 +6156,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20260130030064_1",
@@ -5291,7 +6180,7 @@
       "appraisal_amt": 328000000,
       "min_bid_amt": 229600000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 39.84,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5301,7 +6190,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20260130030075_1",
@@ -5318,7 +6214,7 @@
       "appraisal_amt": 176000000,
       "min_bid_amt": 123200000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 54.23,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5328,7 +6224,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20260130030111_1",
@@ -5345,7 +6248,7 @@
       "appraisal_amt": 232000000,
       "min_bid_amt": 162400000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 35.5,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5355,7 +6258,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20260130030122_1",
@@ -5372,7 +6282,7 @@
       "appraisal_amt": 202000000,
       "min_bid_amt": 141400000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 45.87,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5382,7 +6292,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20260130030147_1",
@@ -5399,7 +6316,7 @@
       "appraisal_amt": 156000000,
       "min_bid_amt": 109200000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 46.51,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5409,7 +6326,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20260130030154_1",
@@ -5426,7 +6350,7 @@
       "appraisal_amt": 201000000,
       "min_bid_amt": 140700000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 50.22,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5436,7 +6360,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20260130030190_1",
@@ -5453,7 +6384,7 @@
       "appraisal_amt": 216000000,
       "min_bid_amt": 151200000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 36.85,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5463,7 +6394,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20260130030216_1",
@@ -5480,7 +6418,7 @@
       "appraisal_amt": 156000000,
       "min_bid_amt": 109200000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 50.58,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5490,7 +6428,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20260130030608_1",
@@ -5507,7 +6452,7 @@
       "appraisal_amt": 527000000,
       "min_bid_amt": 368900000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 122.61,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5517,7 +6462,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적) · 실질할인26.6%",
+      "market_status": "ok",
+      "market_sample_n": 6,
+      "market_basis": "단지·면적",
+      "market_est_amt": 502500000,
+      "market_est_min_amt": 465000000,
+      "market_est_max_amt": 510000000,
+      "real_disc_pct": 26.6
     },
     {
       "item_uid": "B000241_20260130031008_1",
@@ -5534,7 +6486,7 @@
       "appraisal_amt": 481000000,
       "min_bid_amt": 336700000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 68.54,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5544,7 +6496,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "insufficient",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20260130031042_1",
@@ -5561,7 +6520,7 @@
       "appraisal_amt": 264000000,
       "min_bid_amt": 184800000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 47.27,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5571,7 +6530,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000241_20260130031464_1",
@@ -5588,7 +6554,7 @@
       "appraisal_amt": 181000000,
       "min_bid_amt": 126700000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 49.23,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5598,7 +6564,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000250_20250130001091_1",
@@ -5615,7 +6588,7 @@
       "appraisal_amt": 266000000,
       "min_bid_amt": 186200000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 66.82,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5625,7 +6598,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000250_20250130001091_10",
@@ -5642,7 +6622,7 @@
       "appraisal_amt": 254000000,
       "min_bid_amt": 177800000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 62.67,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5652,7 +6632,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000250_20250130001091_11",
@@ -5669,7 +6656,7 @@
       "appraisal_amt": 243000000,
       "min_bid_amt": 170100000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 47.72,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5679,7 +6666,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000250_20250130001091_12",
@@ -5696,7 +6690,7 @@
       "appraisal_amt": 240000000,
       "min_bid_amt": 168000000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 47.17,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5706,7 +6700,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000250_20250130001091_13",
@@ -5723,7 +6724,7 @@
       "appraisal_amt": 254000000,
       "min_bid_amt": 177800000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 48.91,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5733,7 +6734,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000250_20250130001091_14",
@@ -5750,7 +6758,7 @@
       "appraisal_amt": 248000000,
       "min_bid_amt": 173600000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 47.72,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5760,7 +6768,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000250_20250130001091_15",
@@ -5777,7 +6792,7 @@
       "appraisal_amt": 245000000,
       "min_bid_amt": 171500000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 47.17,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5787,7 +6802,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000250_20250130001091_16",
@@ -5804,7 +6826,7 @@
       "appraisal_amt": 260000000,
       "min_bid_amt": 182000000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 48.91,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5814,7 +6836,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000250_20250130001091_17",
@@ -5831,7 +6860,7 @@
       "appraisal_amt": 248000000,
       "min_bid_amt": 173600000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 47.72,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5841,7 +6870,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000250_20250130001091_18",
@@ -5858,7 +6894,7 @@
       "appraisal_amt": 245000000,
       "min_bid_amt": 171500000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 47.17,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5868,7 +6904,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     },
     {
       "item_uid": "B000250_20250130001091_2",
@@ -5885,7 +6928,7 @@
       "appraisal_amt": 243000000,
       "min_bid_amt": 170100000,
       "min_bid_rate_pct": 70.0,
-      "exclusive_area_sqm": null,
+      "exclusive_area_sqm": 47.72,
       "exclusive_area_pyeong": null,
       "land_share_sqm": null,
       "land_share_pyeong": null,
@@ -5895,7 +6938,14 @@
       "is_clean": true,
       "priority_tier": 2,
       "priority_label": "2순위",
-      "priority_reason": "기본깨끗 · 유찰2회(최적)"
+      "priority_reason": "기본깨끗 · 유찰2회(최적)",
+      "market_status": "pending_api",
+      "market_sample_n": 0,
+      "market_basis": null,
+      "market_est_amt": null,
+      "market_est_min_amt": null,
+      "market_est_max_amt": null,
+      "real_disc_pct": null
     }
   ]
 }
