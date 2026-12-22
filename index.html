@@ -5300,22 +5300,17 @@ function aucAreaTxt(r){
   return sqm+'㎡ ('+py+'평)';
 }
 
-function aucExtLinksHtml(r){
-  const q=encodeURIComponent(((r.sigungu||'')+' '+(r.dong||'')+' '+(r.building_name||'')).trim()||r.address||'');
-  return '<a class="aucBtnSm" style="text-decoration:none;color:inherit" target="_blank" rel="noopener" href="https://new.land.naver.com/search?sk='+q+'">네이버 부동산 ↗</a>'
-       + '<a class="aucBtnSm" style="text-decoration:none;color:inherit" target="_blank" rel="noopener" href="https://map.kakao.com/?q='+q+'">카카오맵·로드뷰 ↗</a>';
-}
-
 function aucRadDetailHtml(r){
   return '<div class="aucExtra">'
     +'<div><small>전용면적</small><b>'+aucAreaTxt(r)+'</b></div>'
     +'<div><small>대지지분</small><b>'+(r.land_share_pyeong!=null?r.land_share_pyeong+'평':'-')+'</b></div>'
     +'<div><small>용도</small><b>'+aucEsc(r.usage||'-')+'</b></div>'
     +'<div><small>유찰</small><b>'+(r.yuchal_cnt||0)+'회</b></div>'
+    +'<div><small>층수 · 건축년</small><b>'+aucEsc((r.floor_txt||'-')+' · '+(r.build_year?r.build_year+'년':'-'))+'</b></div>'
     +'<div class="wide"><small>매매 실거래 시세 (중앙값 · 최저~최고)</small><b>'+aucMarketHtml(r)+'</b></div>'
     +'<div class="wide"><small>전세가 대비 안전마진</small>'+aucJeonseHtml(r)+'</div>'
     +'<div class="wide"><small>추천 사유 · 권리 점검</small>'+aucEsc(r.priority_reason||'-')+' &nbsp; '+aucRiskHtml(r)+'</div>'
-    +'<div class="wide">'+aucActHtml(r)+' '+aucExtLinksHtml(r)+'</div>'
+    +'<div class="wide">'+aucActHtml(r)+'</div>'
     +'</div>';
 }
 

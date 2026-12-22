@@ -187,7 +187,7 @@ def main():
         try:
             run_step("법원경매 매각결과 수집", "collect_results.py", [], log)
             run_step("법원경매 매각예정 수집", "collect_upcoming.py", [], log)
-            run_step("법원경매 상세 수집(신규)", "collect_details.py", ["--limit", "0"], log)
+            run_step("법원경매 상세 수집(서울 신규)", "collect_details.py", ["--sido", "11", "--limit", "0"], log)
             run_step("온비드 공매 수집", "collect_onbid.py", [], log)
             try:
                 # 국토부 실거래가 최근 3개월 증분 (실패해도 경매 수집은 계속)

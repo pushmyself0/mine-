@@ -88,12 +88,25 @@ MOLIT_AREA_TOL = {"apt": 1.5, "rh": 2.0, "offi": 1.5, "sh": 5.0}
 MOLIT_MIN_SAMPLE = 3
 
 
+def extract_floor_txt(address: str) -> str:
+    m = re.search(r"제?\s*(지하?\d+|\d+)\s*층", address or "")
+    return f"{m.group(1)}층" if m else ""
+
+
+def extract_build_year(appraisal_summary: str, molit_pool: list) -> int:
+    m = re.search(r"(19\d{2}|20[0-2]\d)\s*(?:년|\.\d{1,2}\.\d{1,2})\s*(?:사용승인|준공|신축)", appraisal_summary or "")
+    if m:
+        return int(m.group(1))
+    years = [t[4] for t in molit_pool if len(t) > 4 and t[4]]
+    return int(statistics.median(years)) if years else 0
+
+
 def load_molit_index(conn):
-    """(service, 법정동) -> [(단지명, 전용면적㎡, 거래금액원, 계약년월)] 인덱스. 테이블이 없으면 빈 인덱스."""
+    """(service, 법정동) -> [(단지명, 전용면적㎡, 거래금액원, 계약년월, 건축년)] 인덱스. 테이블이 없으면 빈 인덱스."""
     idx = defaultdict(list)
     try:
         rows = conn.execute("""
-            SELECT service, umd_nm, name, area_sqm, deal_amt_manwon, deal_ymd
+            SELECT service, umd_nm, name, area_sqm, deal_amt_manwon, deal_ymd, build_year
             FROM molit_trades
             WHERE cancel_yn = 'N' AND area_sqm > 0 AND deal_amt_manwon > 0
               AND (
@@ -103,8 +116,8 @@ def load_molit_index(conn):
         """).fetchall()
     except sqlite3.OperationalError:
         return idx
-    for svc, umd, name, area, amt, ymd in rows:
-        idx[(svc, umd or "")].append((name or "", float(area), int(amt) * 10000, ymd or ""))
+    for svc, umd, name, area, amt, ymd, byr in rows:
+        idx[(svc, umd or "")].append((name or "", float(area), int(amt) * 10000, ymd or "", int(byr or 0)))
     return idx
 
 
@@ -335,7 +348,7 @@ def run_analysis():
                d.item_uid AS has_detail,
                d.exclusive_area_sqm, d.exclusive_area_pyeong,
                d.land_share_sqm, d.land_share_pyeong, d.min_bid_per_land_pyeong,
-               d.assumed_rights, d.superficies, d.spec_remarks
+               d.assumed_rights, d.superficies, d.spec_remarks, d.appraisal_summary
         FROM upcoming_listings u
         LEFT JOIN item_details d ON u.item_uid = d.item_uid
         WHERE (u.usage LIKE '%아파트%' OR u.usage LIKE '%다세대%' OR u.usage LIKE '%빌라%' OR u.usage LIKE '%연립%')
@@ -345,6 +358,7 @@ def run_analysis():
     """):
         row = dict(r)
         raw_area_detail = row.get("area_detail") or ""
+        raw_appraisal = row.pop("appraisal_summary", "") or ""
         tags = extract_risk_tags(
             row.pop("remarks", ""),
             row.pop("area_detail", ""),
@@ -393,6 +407,9 @@ def run_analysis():
         area = listing_exclusive_area(raw_area_detail, row.get("exclusive_area_sqm"))
         est = market_estimate(row["usage"], row["dong"], row["building_name"], area, molit_idx, has_rh_data=has_rh_data)
         row["exclusive_area_sqm"] = round(area, 2) if area else None
+        row["floor_txt"] = extract_floor_txt(row.get("address") or "")
+        svc_for_yr = molit_service_for_usage(row["usage"])
+        row["build_year"] = extract_build_year(raw_appraisal, molit_idx.get((svc_for_yr, row["dong"] or ""), []) if svc_for_yr else [])
         row["market_status"] = est["status"]
         row["market_sample_n"] = est["sample_n"]
         row["market_basis"] = est.get("basis")
