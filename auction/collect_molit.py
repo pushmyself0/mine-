@@ -225,12 +225,13 @@ def trade_uid(r: dict) -> str:
 
 
 def export_public_molit(conn: sqlite3.Connection, blocked_keys: set):
-    counts = dict(conn.execute("SELECT service, COUNT(*) FROM molit_trades GROUP BY service").fetchall())
+    counts = dict(conn.execute("SELECT service, COUNT(*) FROM molit_trades WHERE cancel_yn='N' GROUP BY service").fetchall())
+    PUBLIC_MOLIT_PATH.parent.mkdir(parents=True, exist_ok=True)
     categories = []
-    by_cat = {}
     for svc_key, (_, label, deal_group, sector) in SERVICES.items():
         cnt = int(counts.get(svc_key, 0))
         status = "pending" if (svc_key in blocked_keys and cnt == 0) else "ok"
+        fname = f"molit_{svc_key}.json"
         categories.append({
             "key": svc_key,
             "label": label,
@@ -238,40 +239,43 @@ def export_public_molit(conn: sqlite3.Connection, blocked_keys: set):
             "sector": sector,
             "count": cnt,
             "status": status,
+            "file": fname,
         })
         rows = conn.execute("""
-            SELECT sgg_cd, sgg_nm, umd_nm, name, area_sqm, floor, build_year,
-                   deal_ymd, deal_day, deal_amt_manwon, monthly_rent_manwon, sub_info
+            SELECT deal_ymd, deal_day, sgg_cd, sgg_nm, umd_nm, name,
+                   area_sqm, floor, build_year, deal_amt_manwon, monthly_rent_manwon, sub_info
             FROM molit_trades
             WHERE service = ? AND cancel_yn = 'N'
             ORDER BY deal_ymd DESC, deal_day DESC
-            LIMIT 250
         """, (svc_key,)).fetchall()
-        by_cat[svc_key] = [
-            {
-                "sgg": r[1] or LAWD_NAMES.get(r[0] or "", ""),
-                "umd": r[2] or "",
-                "name": r[3] or "",
-                "area": round(r[4], 1) if r[4] else None,
-                "floor": r[5] or 0,
-                "year": r[6] or 0,
-                "date": f"{(r[7] or '')[:4]}-{(r[7] or '')[4:6]}-{int(r[8] or 0):02d}" if r[7] else "",
-                "amt": r[9] or 0,
-                "rent": r[10] or 0,
-                "sub": r[11] or "",
-            }
+        # 경량 배열 포맷: [date, sgg, umd, name, area, floor, year, amt, rent, sub]
+        compact = [
+            [
+                f"{(r[0] or '')[:4]}-{(r[0] or '')[4:6]}-{int(r[1] or 0):02d}" if r[0] else "",
+                r[3] or LAWD_NAMES.get(r[2] or "", ""),
+                r[4] or "",
+                r[5] or "",
+                round(r[6], 1) if r[6] else None,
+                r[7] or 0,
+                r[8] or 0,
+                r[9] or 0,
+                r[10] or 0,
+                r[11] or "",
+            ]
             for r in rows
         ]
+        (PUBLIC_MOLIT_PATH.parent / fname).write_text(
+            json.dumps(compact, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8",
+        )
 
     payload = {
         "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "total_count": sum(counts.values()),
         "categories": categories,
-        "items": by_cat,
     }
-    PUBLIC_MOLIT_PATH.parent.mkdir(parents=True, exist_ok=True)
     PUBLIC_MOLIT_PATH.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
-    print(f"공개 실거래 JSON 저장 → {PUBLIC_MOLIT_PATH} (누적 {payload['total_count']:,}건)", flush=True)
+    print(f"공개 실거래 인덱스 + 카테고리별 JSON 저장 완료 → {PUBLIC_MOLIT_PATH.parent} (총 {payload['total_count']:,}건)", flush=True)
 
 
 def main():

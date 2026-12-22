@@ -5596,6 +5596,7 @@ function aucFmtManwon(v){
 
 async function aucLoadMolit(){
   if(!aucState.molit){
+    aucState.molitCache={};
     try{
       const r=await fetch('auction/public/molit_trades.json');
       aucState.molit=await r.json();
@@ -5607,46 +5608,68 @@ async function aucLoadMolit(){
     sel.innerHTML='<option value="all">선택 묶음 전체</option>'+(aucState.molit.categories||[]).map(c=>
       '<option value="'+c.key+'">'+aucEsc(c.label)+' ('+c.count.toLocaleString()+'건'+(c.status==='pending'?' · 승인대기':'')+')</option>'
     ).join('');
+    sel.value='apt';
   }
   aucRenderMolit();
 }
 
-function aucRenderMolit(){
+async function aucEnsureMolitKeys(keys){
+  const m=aucState.molit;if(!m)return;
+  const fileMap=Object.fromEntries((m.categories||[]).map(c=>[c.key,c.file||('molit_'+c.key+'.json')]));
+  const need=keys.filter(k=>!aucState.molitCache[k]);
+  if(!need.length)return;
+  el('aucMolitCount').textContent='실거래 데이터 불러오는 중...';
+  await Promise.all(need.map(async k=>{
+    try{
+      const r=await fetch('auction/public/'+fileMap[k]);
+      aucState.molitCache[k]=r.ok?(await r.json()):[];
+    }catch(e){aucState.molitCache[k]=[];}
+  }));
+}
+
+async function aucRenderMolit(){
   const m=aucState.molit;if(!m)return;
   const grp=el('aucMolitGroup').value, cat=el('aucMolitCat').value, q=(el('aucMolitQuery').value||'').trim().toLowerCase();
   const cats=(m.categories||[]).filter(c=>{
     if(grp!=='all'&&(c.deal_group+'_'+c.sector)!==grp)return false;
     return true;
   });
-  el('aucMolitMeta').textContent='누적 실거래 '+Number(m.total_count||0).toLocaleString()+'건 · 기준시각 '+(m.generated_at||'-')+' (각 카테고리별 최신 250건 표시)';
-  el('aucMolitBadges').innerHTML=cats.map(c=>
-    '<div class="aucKpi aucMolitCard" data-molit-cat="'+c.key+'"><small>'+aucEsc(c.deal_group+' · '+c.sector)+'</small><strong>'+aucEsc(c.label)+'</strong><small>'+(c.status==='pending'?'승인 대기(403)':c.count.toLocaleString()+'건')+'</small></div>'
-  ).join('');
+  el('aucMolitMeta').textContent='전체 실거래 '+Number(m.total_count||0).toLocaleString()+'건 (해제 제외 · 전건 검색 가능) · 기준시각 '+(m.generated_at||'-');
+  el('aucMolitBadges').innerHTML=cats.map(c=>{
+    const active=(cat===c.key)?' style="border-color:#1a56db;background:#eef4ff"':'';
+    return '<div class="aucKpi aucMolitCard"'+active+' data-molit-cat="'+c.key+'"><small>'+aucEsc(c.deal_group+' · '+c.sector)+'</small><strong>'+aucEsc(c.label)+'</strong><small>'+(c.status==='pending'?'승인 대기(403)':c.count.toLocaleString()+'건')+'</small></div>';
+  }).join('');
   const targetKeys=cat!=='all'?[cat]:cats.map(c=>c.key);
+  await aucEnsureMolitKeys(targetKeys);
   const labelMap=Object.fromEntries((m.categories||[]).map(c=>[c.key,c.label]));
   let rows=[];
   targetKeys.forEach(k=>{
-    const arr=(m.items&&m.items[k])||[];
-    arr.forEach(r=>rows.push({...r,_cat:labelMap[k]||k,_key:k}));
+    const arr=(aucState.molitCache&&aucState.molitCache[k])||[];
+    const lbl=labelMap[k]||k;
+    for(let i=0;i<arr.length;i++){
+      const r=arr[i];
+      if(q){
+        const hay=(r[1]+' '+r[2]+' '+r[3]+' '+r[9]+' '+lbl).toLowerCase();
+        if(!hay.includes(q))continue;
+      }
+      rows.push([r,lbl,k]);
+    }
   });
-  if(q){
-    rows=rows.filter(r=>((r.sgg||'')+' '+(r.umd||'')+' '+(r.name||'')+' '+(r.sub||'')+' '+r._cat).toLowerCase().includes(q));
-  }
-  rows.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  el('aucMolitCount').textContent='표시: '+rows.length.toLocaleString()+'건 (상위 100건 표시)';
+  if(targetKeys.length>1)rows.sort((a,b)=>(b[0][0]||'').localeCompare(a[0][0]||''));
+  el('aucMolitCount').textContent='검색 결과: '+rows.length.toLocaleString()+'건 (최신순 상위 200건 표시)';
   el('aucMolitTable').innerHTML=aucTableHtml(
     ['거래일','카테고리','시군구','법정동','단지·건물·지목','면적(㎡)','층','건축년','거래금액(보증금/월세)','비고'],
-    rows.slice(0,100).map(r=>[
-      aucEsc(r.date||'-'),
-      '<span class="aucBadge">'+aucEsc(r._cat)+'</span>',
-      aucEsc(r.sgg||'-'),
-      aucEsc(r.umd||'-'),
-      {cls:'wrap',html:aucEsc(r.name||'-')},
-      r.area!=null?r.area:'-',
-      r.floor?r.floor+'층':'-',
-      r.year||'-',
-      r._key.endsWith('_rent')?(aucFmtManwon(r.amt)+(r.rent?' / 월 '+r.rent+'만':'')):aucFmtManwon(r.amt),
-      aucEsc(r.sub||'-'),
+    rows.slice(0,200).map(([r,lbl,k])=>[
+      aucEsc(r[0]||'-'),
+      '<span class="aucBadge">'+aucEsc(lbl)+'</span>',
+      aucEsc(r[1]||'-'),
+      aucEsc(r[2]||'-'),
+      {cls:'wrap',html:aucEsc(r[3]||'-')},
+      r[4]!=null?r[4]:'-',
+      r[5]?r[5]+'층':'-',
+      r[6]||'-',
+      k.endsWith('_rent')?(aucFmtManwon(r[7])+(r[8]?' / 월 '+r[8]+'만':'')):aucFmtManwon(r[7]),
+      aucEsc(r[9]||'-'),
     ])
   );
 }
