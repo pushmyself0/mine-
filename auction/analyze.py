@@ -96,13 +96,34 @@ def load_molit_index(conn):
             SELECT service, umd_nm, name, area_sqm, deal_amt_manwon, deal_ymd
             FROM molit_trades
             WHERE cancel_yn = 'N' AND area_sqm > 0 AND deal_amt_manwon > 0
-              AND service IN ('apt', 'rh', 'offi', 'sh')
+              AND (
+                service IN ('apt', 'rh', 'offi', 'sh')
+                OR (service IN ('apt_rent', 'rh_rent') AND COALESCE(monthly_rent_manwon, 0) = 0)
+              )
         """).fetchall()
     except sqlite3.OperationalError:
         return idx
     for svc, umd, name, area, amt, ymd in rows:
         idx[(svc, umd or "")].append((name or "", float(area), int(amt) * 10000, ymd or ""))
     return idx
+
+
+def jeonse_estimate(usage, dong, area, idx):
+    """순수 전세 실거래 중앙값 기반 전세가 추정 (아파트·연립다세대)."""
+    u = usage or ""
+    if "아파트" in u:
+        svc, tol = "apt_rent", 1.5
+    elif any(k in u for k in ("다세대", "빌라", "연립")):
+        svc, tol = "rh_rent", 2.0
+    else:
+        return None
+    if not area or not dong:
+        return None
+    pool = [t for t in idx.get((svc, dong), []) if abs(t[1] - area) <= tol]
+    if len(pool) < MOLIT_MIN_SAMPLE:
+        return None
+    prices = sorted(t[2] for t in pool)
+    return {"est_amt": int(statistics.median(prices)), "sample_n": len(pool)}
 
 
 def molit_service_for_usage(usage: str):
@@ -251,6 +272,28 @@ def run_analysis():
     band_order = ["1억 미만", "1~3억", "3~5억", "5~10억", "10~20억", "20억 이상"]
     by_price_band = [{"label": k, **summarize_group(band_groups[k])} for k in band_order if k in band_groups]
 
+    # 5-2. 시계열 추이 (매각일별 · 월별) — 매일 누적될수록 낙찰가율·유동성 흐름 확인
+    date_groups = defaultdict(list)
+    month_groups = defaultdict(list)
+    for r in results:
+        sd = (r["sale_date"] or "").strip()
+        if len(sd) >= 8:
+            date_groups[f"{sd[:4]}-{sd[4:6]}-{sd[6:8]}"].append(r)
+            month_groups[f"{sd[:4]}-{sd[4:6]}"].append(r)
+    by_date = [{"label": k, **summarize_group(date_groups[k])} for k in sorted(date_groups.keys(), reverse=True)[:60]]
+    by_month = [{"label": k, **summarize_group(month_groups[k])} for k in sorted(month_groups.keys(), reverse=True)[:24]]
+
+    # 동일 건물 무더기 경매 건수 집계 (3건 이상 동시 출회 시 주의 태그)
+    bldg_counts = defaultdict(int)
+    for r in cur.execute("""
+        SELECT sigungu, dong, building_name, COUNT(DISTINCT item_uid)
+        FROM upcoming_listings
+        WHERE building_name IS NOT NULL AND TRIM(building_name) != ''
+        GROUP BY sigungu, dong, building_name
+    """):
+        if len((r[2] or "").strip()) >= 2:
+            bldg_counts[(r[0] or "", r[1] or "", (r[2] or "").strip())] = int(r[3])
+
     # 6. 동환이 맞춤: 서울 아파트·빌라 대지지분 평당 최저가 TOP 50 (대지 5평 이상, 위험 태그 포함)
     land_top = []
     for r in cur.execute("""
@@ -310,6 +353,9 @@ def run_analysis():
             superficies=row.pop("superficies", ""),
         )
         row["detail_checked"] = bool(row.pop("has_detail", None))
+        bcnt = bldg_counts.get((row["sigungu"] or "", row["dong"] or "", (row["building_name"] or "").strip()), 0)
+        if bcnt >= 3:
+            tags.append(f"다량경매({bcnt}건)")
         row["risk_tags"] = tags
         row["is_clean"] = len(tags) == 0
 
@@ -359,6 +405,19 @@ def run_analysis():
                 row["priority_reason"] = (row["priority_reason"] + f" · 실질할인{row['real_disc_pct']}%").strip(" ·")
         else:
             row["real_disc_pct"] = None
+
+        # 전세가 대비 안전마진 (최저가 ÷ 주변 전세 중앙값)
+        jest = jeonse_estimate(row["usage"], row["dong"], area, molit_idx)
+        if jest and jest["est_amt"] and mbid:
+            row["jeonse_est_amt"] = jest["est_amt"]
+            row["jeonse_sample_n"] = jest["sample_n"]
+            row["jeonse_ratio_pct"] = round(mbid / jest["est_amt"] * 100, 1)
+            if row["jeonse_ratio_pct"] <= 100:
+                row["priority_reason"] = (row["priority_reason"] + f" · 전세이하({row['jeonse_ratio_pct']}%)").strip(" ·")
+        else:
+            row["jeonse_est_amt"] = None
+            row["jeonse_sample_n"] = 0
+            row["jeonse_ratio_pct"] = None
         radar_candidates.append(row)
 
     # 정렬: 1순위 → 2순위 → 3순위 → 상세확인 우선 → 대지지분 평당가 낮은순 → 최저가율 낮은순
@@ -389,6 +448,8 @@ def run_analysis():
         "by_sigungu": by_sigungu,
         "by_court": by_court,
         "by_price_band": by_price_band,
+        "by_date": by_date,
+        "by_month": by_month,
         "land_share_top": land_top,
         "radar_candidates": radar_candidates,
     }

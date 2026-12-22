@@ -765,6 +765,8 @@ button.photoThumb:hover{border-color:var(--blue)}
       <button type="button" id="aucSubBand" aria-selected="false">감정가 구간별</button>
       <button type="button" id="aucSubSgg" aria-selected="false">시군구별 TOP 25</button>
       <button type="button" id="aucSubCourt" aria-selected="false">법원별</button>
+      <button type="button" id="aucSubDate" aria-selected="false">일별 추이(시계열)</button>
+      <button type="button" id="aucSubMonth" aria-selected="false">월별 추이(시계열)</button>
     </div>
     <div id="aucTblPattern" class="aucTableWrap"></div>
   </section>
@@ -5283,12 +5285,20 @@ function aucLight(r){
   return {cls:'r',txt:d+'%'};
 }
 
+function aucJeonseHtml(r){
+  if(!r.jeonse_est_amt)return '<small>전세 표본 부족</small>';
+  const p=r.jeonse_ratio_pct;
+  const tag=p<=100?' <span class="aucBadge sold">전세이하</span>':'';
+  return '전세 '+aucFmtEok(r.jeonse_est_amt)+' · 최저가/전세 <b>'+p+'%</b>'+tag+' <small>('+(r.jeonse_sample_n||0)+'건)</small>';
+}
+
 function aucRadDetailHtml(r){
   return '<div class="aucExtra">'
     +'<div><small>용도</small><b>'+aucEsc(r.usage||'-')+'</b></div>'
     +'<div><small>유찰</small><b>'+(r.yuchal_cnt||0)+'회</b></div>'
     +'<div><small>대지지분</small><b>'+(r.land_share_pyeong!=null?r.land_share_pyeong+'평':'-')+'</b></div>'
-    +'<div><small>시세 (실거래 기준)</small><b>'+aucMarketHtml(r)+'</b></div>'
+    +'<div><small>매매 시세 (실거래 기준)</small><b>'+aucMarketHtml(r)+'</b></div>'
+    +'<div class="wide"><small>전세가 대비 안전마진</small>'+aucJeonseHtml(r)+'</div>'
     +'<div class="wide"><small>추천 사유</small>'+aucEsc(r.priority_reason||'-')+'</div>'
     +'<div class="wide"><small>권리 점검</small>'+aucRiskHtml(r)+'</div>'
     +'<div class="wide">'+aucActHtml(r)+'</div>'
@@ -5380,27 +5390,53 @@ function aucRenderRadar(){
     +'</tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
 
-function aucRenderWatch(){
+async function aucRenderWatch(){
   const w=aucLoadWatch();
   const list=Object.values(w);
-  el('aucWatchCount').textContent='저장된 내 관심 물건: '+list.length+'건 (내 브라우저에만 비공개 보관)';
+  el('aucWatchCount').textContent='저장된 내 관심 물건: '+list.length+'건 (내 브라우저에만 비공개 보관 · 매각결과 자동 매칭)';
   if(!list.length){
     el('aucWatchTable').innerHTML='<p class="formNotice" style="padding:14px">아직 관심 물건이 없습니다. 「오늘의 후보」나 「경매 예정」에서 ☆ 관심 버튼을 눌러 추가해 보세요.</p>';
     return;
   }
+  if(!aucState.resultsMap){
+    aucState.resultsMap={};
+    try{
+      const rr=await fetch('auction/public/auction_results.json');
+      const rj=await rr.json();
+      (rj.items||[]).forEach(x=>{if(x.case_no&&!aucState.resultsMap[x.case_no])aucState.resultsMap[x.case_no]=x;});
+    }catch(e){}
+  }
   el('aucWatchTable').innerHTML=aucTableHtml(
-    ['매각일','사건번호','소재지','용도','최저가','대지','내 목표 입찰가(만원)','임장·권리 메모','작업'],
-    list.map(r=>[
-      aucFmtDate(r.sale_date),
-      aucEsc(r.case_no),
-      {cls:'wrap',html:aucEsc(r.addr||'')},
-      aucEsc(r.usage||''),
-      aucFmtEok(r.min_bid_amt),
-      r.land_share_pyeong!=null?r.land_share_pyeong+'평':'-',
-      '<input type="number" class="aucWatchNote" style="min-width:100px" data-watch-bid="'+aucEsc(r.item_uid)+'" value="'+aucEsc(r.my_bid||'')+'" placeholder="예: 35000">',
-      '<input type="text" class="aucWatchNote" data-watch-note="'+aucEsc(r.item_uid)+'" value="'+aucEsc(r.my_note||'')+'" placeholder="임장 메모, 등기 확인 내용">',
-      '<button type="button" class="aucBtnSm" data-auc-calc="'+aucEsc(r.item_uid)+'">계산기</button><button type="button" class="aucBtnSm" data-auc-watch="'+aucEsc(r.item_uid)+'">삭제</button>',
-    ])
+    ['매각일','사건번호','소재지','용도','최저가','대지','내 목표 입찰가(만원)','실제 결과 · 오답노트','임장·권리 메모','작업'],
+    list.map(r=>{
+      const res=aucState.resultsMap[r.case_no];
+      let resHtml='<small>진행 예정</small>';
+      if(res){
+        if(res.status_name==='매각'&&res.winning_amt){
+          const myAmt=Number(r.my_bid||0)*1e4;
+          let diffTxt='';
+          if(myAmt>0){
+            const diffMan=Math.round((myAmt-res.winning_amt)/1e4);
+            diffTxt=diffMan>=0?(' <span class="aucBadge sold">+'+diffMan.toLocaleString()+'만 낙찰권</span>'):(' <span class="aucBadge fail">'+diffMan.toLocaleString()+'만 패찰</span>');
+          }
+          resHtml='<b>낙찰 '+aucFmtEok(res.winning_amt)+'</b>'+diffTxt;
+        }else{
+          resHtml='<span class="aucBadge etc">'+aucEsc(res.status_name||'유찰')+'</span>';
+        }
+      }
+      return [
+        aucFmtDate(r.sale_date),
+        aucEsc(r.case_no),
+        {cls:'wrap',html:aucEsc(r.addr||'')},
+        aucEsc(r.usage||''),
+        aucFmtEok(r.min_bid_amt),
+        r.land_share_pyeong!=null?r.land_share_pyeong+'평':'-',
+        '<input type="number" class="aucWatchNote" style="min-width:100px" data-watch-bid="'+aucEsc(r.item_uid)+'" value="'+aucEsc(r.my_bid||'')+'" placeholder="예: 35000">',
+        resHtml,
+        '<input type="text" class="aucWatchNote" data-watch-note="'+aucEsc(r.item_uid)+'" value="'+aucEsc(r.my_note||'')+'" placeholder="임장 메모, 등기 확인 내용">',
+        '<button type="button" class="aucBtnSm" data-auc-calc="'+aucEsc(r.item_uid)+'">계산기</button><button type="button" class="aucBtnSm" data-auc-watch="'+aucEsc(r.item_uid)+'">삭제</button>',
+      ];
+    })
   );
   list.forEach(r=>{aucState.itemMap[r.item_uid]=r});
 }
@@ -5685,10 +5721,10 @@ function openAuctionPage(){
     el('aucTabBtnMolit').onclick=()=>aucSetTab('molit');
     el('aucTabBtnCalc').onclick=()=>aucSetTab('calc');
     el('aucTabBtnWatch').onclick=()=>aucSetTab('watch');
-    [['aucSubUsage','by_usage'],['aucSubBand','by_price_band'],['aucSubSgg','by_sigungu'],['aucSubCourt','by_court']].forEach(([id,key])=>{
+    [['aucSubUsage','by_usage'],['aucSubBand','by_price_band'],['aucSubSgg','by_sigungu'],['aucSubCourt','by_court'],['aucSubDate','by_date'],['aucSubMonth','by_month']].forEach(([id,key])=>{
       el(id).onclick=()=>{
         aucState.patternKey=key;
-        ['aucSubUsage','aucSubBand','aucSubSgg','aucSubCourt'].forEach(b=>el(b).setAttribute('aria-selected',b===id?'true':'false'));
+        ['aucSubUsage','aucSubBand','aucSubSgg','aucSubCourt','aucSubDate','aucSubMonth'].forEach(b=>el(b).setAttribute('aria-selected',b===id?'true':'false'));
         aucRenderStats();
       };
     });
