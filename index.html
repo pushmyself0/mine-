@@ -738,9 +738,19 @@ button.photoThumb:hover{border-color:var(--blue)}
       <label>순위<select id="aucRadTier"><option value="0">전체 (1·2·3순위)</option><option value="1">1순위만</option><option value="2">1~2순위</option></select></label>
       <label>지역<select id="aucRadSido"><option value="서울">서울</option><option value="">서울+경기</option><option value="경기">경기</option></select></label>
       <label>용도<select id="aucRadUsage"><option value="">아파트+빌라</option><option value="아파트">아파트</option><option value="빌라">빌라·다세대</option></select></label>
-      <label>최대 최저가<select id="aucRadMaxPrc"><option value="7">7억 이하 (자기자금 3억 기준)</option><option value="5">5억 이하</option><option value="10">10억 이하</option><option value="0">제한 없음</option></select></label>
-      <label class="aucChk"><input type="checkbox" id="aucRadClean" checked> 위험 태그 없는 깨끗한 물건만</label>
-      <label class="aucChk"><input type="checkbox" id="aucRadDetail"> 상세 확인 완료만</label>
+      <label>내 자기자본 (억)<input type="number" id="aucRadEquity" value="3" min="0" step="0.5" style="width:92px"></label>
+      <label>대출 LTV (%)<input type="number" id="aucRadLtv" value="60" min="0" max="80" step="5" style="width:84px"></label>
+      <span id="aucRadBudgetBadge" class="aucBadge etc" style="padding:7px 10px">최대 7.5억</span>
+      <label class="aucChk"><input type="checkbox" id="aucRadClean" checked> 깨끗한 물건만</label>
+      <label class="aucChk"><input type="checkbox" id="aucRadDetail"> 상세 확인만</label>
+      <button type="button" id="aucRadAdvBtn" class="aucBtnSm" style="padding:7px 11px">세부 기준 설정 ▾</button>
+    </div>
+    <div id="aucRadAdvBox" class="aucFilters" hidden style="background:#f7f6f2;padding:10px 12px;border-radius:10px;border:1px solid var(--line)">
+      <label>최소 실질 할인 (%)<input type="number" id="aucRadMinDisc" value="0" step="5" style="width:88px"></label>
+      <label>최소 유찰(회)<input type="number" id="aucRadMinYc" value="1" min="0" max="10" style="width:74px"></label>
+      <label>최대 유찰(회)<input type="number" id="aucRadMaxYc" value="4" min="0" max="10" style="width:74px"></label>
+      <label>최소 대지지분(평)<input type="number" id="aucRadMinLand" value="0" min="0" step="1" style="width:88px"></label>
+      <label class="aucChk"><input type="checkbox" id="aucRadOnlyJeonse"> 전세가 이하만 보기</label>
     </div>
     <p id="aucRadCount" class="formNotice"></p>
     <div id="aucRadTable" class="aucTableWrap"></div>
@@ -5340,8 +5350,17 @@ function aucRenderRadar(){
   const a=aucState.analytics;if(!a)return;
   const list=a.radar_candidates||[];
   const maxTier=Number(el('aucRadTier').value||0);
-  const sido=el('aucRadSido').value, usg=el('aucRadUsage').value, maxEok=Number(el('aucRadMaxPrc').value||0);
+  const sido=el('aucRadSido').value, usg=el('aucRadUsage').value;
+  const equity=Math.max(0, Number(el('aucRadEquity').value||0));
+  const ltv=Math.min(80, Math.max(0, Number(el('aucRadLtv').value||0)));
+  const maxEok=equity>0?(equity/(1-ltv/100)):0;
+  el('aucRadBudgetBadge').textContent=maxEok>0?('최대 '+maxEok.toFixed(1)+'억'):'예산 제한 없음';
+  const minDisc=Number(el('aucRadMinDisc').value||0);
+  const minYc=Number(el('aucRadMinYc').value||0), maxYc=Number(el('aucRadMaxYc').value||99);
+  const minLand=Number(el('aucRadMinLand').value||0);
+  const onlyJeonse=el('aucRadOnlyJeonse').checked;
   const onlyClean=el('aucRadClean').checked, onlyDetail=el('aucRadDetail').checked;
+  try{localStorage.setItem('aloha-auction-prefs-v1',JSON.stringify({equity,ltv,minDisc,minYc,maxYc,minLand,onlyJeonse}));}catch(e){}
   const f=list.filter(r=>{
     if(maxTier>0&&(r.priority_tier||3)>maxTier)return false;
     if(sido&&!(r.sido||'').includes(sido))return false;
@@ -5352,6 +5371,11 @@ function aucRenderRadar(){
       else if(usg!=='빌라'&&!u.includes(usg))return false;
     }
     if(maxEok>0&&(r.min_bid_amt||0)>maxEok*1e8)return false;
+    const yc=r.yuchal_cnt||0;
+    if(yc<minYc||yc>maxYc)return false;
+    if(minLand>0&&(r.land_share_pyeong||0)<minLand)return false;
+    if(minDisc>0&&(r.real_disc_pct==null||r.real_disc_pct<minDisc))return false;
+    if(onlyJeonse&&!(r.jeonse_ratio_pct!=null&&r.jeonse_ratio_pct<=100))return false;
     if(onlyClean&&!r.is_clean)return false;
     if(onlyDetail&&!r.detail_checked)return false;
     return true;
@@ -5738,7 +5762,25 @@ function openAuctionPage(){
         aucRenderStats();
       };
     });
-    ['aucRadTier','aucRadSido','aucRadUsage','aucRadMaxPrc','aucRadClean','aucRadDetail'].forEach(id=>el(id).addEventListener('change',aucRenderRadar));
+    try{
+      const pr=JSON.parse(localStorage.getItem('aloha-auction-prefs-v1')||'null');
+      if(pr){
+        if(pr.equity!=null)el('aucRadEquity').value=pr.equity;
+        if(pr.ltv!=null)el('aucRadLtv').value=pr.ltv;
+        if(pr.minDisc!=null)el('aucRadMinDisc').value=pr.minDisc;
+        if(pr.minYc!=null)el('aucRadMinYc').value=pr.minYc;
+        if(pr.maxYc!=null)el('aucRadMaxYc').value=pr.maxYc;
+        if(pr.minLand!=null)el('aucRadMinLand').value=pr.minLand;
+        if(pr.onlyJeonse!=null)el('aucRadOnlyJeonse').checked=Boolean(pr.onlyJeonse);
+      }
+    }catch(e){}
+    el('aucRadAdvBtn').onclick=()=>{
+      const box=el('aucRadAdvBox');
+      box.hidden=!box.hidden;
+      el('aucRadAdvBtn').textContent=box.hidden?'세부 기준 설정 ▾':'세부 기준 닫기 ▴';
+    };
+    ['aucRadTier','aucRadSido','aucRadUsage','aucRadClean','aucRadDetail','aucRadOnlyJeonse'].forEach(id=>el(id).addEventListener('change',aucRenderRadar));
+    ['aucRadEquity','aucRadLtv','aucRadMinDisc','aucRadMinYc','aucRadMaxYc','aucRadMinLand'].forEach(id=>el(id).addEventListener('input',aucRenderRadar));
     ['aucUpSido','aucUpUsage','aucUpYuchal','aucUpSort','aucUpQuery','aucUpClean'].forEach(id=>el(id).addEventListener('input',aucRenderUpcoming));
     el('aucUpClean').addEventListener('change',aucRenderUpcoming);
     ['aucRsSido','aucRsStat','aucRsYuchal','aucRsQuery'].forEach(id=>el(id).addEventListener('input',aucRenderResults));
