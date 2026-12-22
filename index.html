@@ -738,12 +738,15 @@ button.photoThumb:hover{border-color:var(--blue)}
     </div>
     <p id="baekSubjLabel" class="subj"></p>
     <div id="baekStatLine" class="baekActions"></div>
-    <h3>한 줄 줄기</h3>
-    <p id="baekStem" class="plain"></p>
     <h3>기전</h3>
     <p id="baekMech" class="entryText" style="white-space:pre-wrap"></p>
+    <h3 id="baekTargetH">작용 부위</h3>
+    <p id="baekTarget" class="entryText" style="white-space:pre-wrap"></p>
+    <h3 id="baekAdverseH">부작용</h3>
+    <p id="baekAdverse" class="entryText" style="white-space:pre-wrap"></p>
     <h3>주로 쓰는 때</h3>
     <p id="baekUse" class="entryText" style="white-space:pre-wrap"></p>
+    <p id="baekStem" class="plain" hidden></p>
     <h3 id="baekNoteH" hidden>메모</h3>
     <p id="baekNote" class="entryText" hidden style="white-space:pre-wrap"></p>
     <h3>연관</h3>
@@ -766,12 +769,15 @@ button.photoThumb:hover{border-color:var(--blue)}
       <button type="button" id="baekQuizSkip">건너뛰기</button>
     </div>
     <div id="baekQuizAnswer" class="baekQuizAnswer" hidden>
-      <h3>한 줄 줄기</h3>
-      <p id="baekQuizStem" class="plain"></p>
       <h3>기전</h3>
       <p id="baekQuizMech" class="entryText" style="white-space:pre-wrap"></p>
+      <h3 id="baekQuizTargetH">작용 부위</h3>
+      <p id="baekQuizTarget" class="entryText" style="white-space:pre-wrap"></p>
+      <h3 id="baekQuizAdverseH">부작용</h3>
+      <p id="baekQuizAdverse" class="entryText" style="white-space:pre-wrap"></p>
       <h3>주로 쓰는 때</h3>
       <p id="baekQuizUse" class="entryText" style="white-space:pre-wrap"></p>
+      <p id="baekQuizStem" class="plain" hidden></p>
       <div class="baekQuizBtns">
         <button type="button" id="baekQuizAgain">다시 (약함)</button>
         <button type="button" id="baekQuizGood" class="primary">알았음</button>
@@ -4620,7 +4626,13 @@ function baekOpen(t){
   el('baekTerm').textContent=t.name;
   el('baekSubjLabel').textContent=t.subject||'';
   el('baekStem').textContent=t.stem||t.mechanism||'자료에 없음';
-  el('baekMech').textContent=t.mechanism||'자료에 없음';
+  el('baekMech').textContent=t.mechanism||t.stem||'자료에 없음';
+  const target=t.target||'';
+  const adverse=t.adverse||'';
+  if(el('baekTargetH'))el('baekTargetH').hidden=!target;
+  if(el('baekTarget')){el('baekTarget').hidden=!target;el('baekTarget').textContent=target}
+  if(el('baekAdverseH'))el('baekAdverseH').hidden=!adverse;
+  if(el('baekAdverse')){el('baekAdverse').hidden=!adverse;el('baekAdverse').textContent=adverse}
   el('baekUse').textContent=t.use||'자료에 없음';
   const hasNote=!!t.note;
   el('baekNoteH').hidden=!hasNote;el('baekNote').hidden=!hasNote;
@@ -4800,7 +4812,13 @@ function baekQuizShow(){
 function baekQuizReveal(){
   const t=baekState.quizCur;if(!t)return;
   el('baekQuizStem').textContent=t.stem||'(없음)';
-  el('baekQuizMech').textContent=t.mechanism||'(없음)';
+  el('baekQuizMech').textContent=t.mechanism||t.stem||'(없음)';
+  const qTarget=t.target||'';
+  const qAdverse=t.adverse||'';
+  if(el('baekQuizTargetH'))el('baekQuizTargetH').hidden=!qTarget;
+  if(el('baekQuizTarget')){el('baekQuizTarget').hidden=!qTarget;el('baekQuizTarget').textContent=qTarget}
+  if(el('baekQuizAdverseH'))el('baekQuizAdverseH').hidden=!qAdverse;
+  if(el('baekQuizAdverse')){el('baekQuizAdverse').hidden=!qAdverse;el('baekQuizAdverse').textContent=qAdverse}
   el('baekQuizUse').textContent=t.use||'(없음)';
   el('baekQuizAnswer').hidden=false;
   el('baekQuizReveal').hidden=true;
