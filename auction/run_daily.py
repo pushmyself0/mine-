@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""
+매일 아침 실행용: 서울·경기 경매 수집 → 상세(신규분) 수집 → 홈페이지용 JSON 생성.
+
+- 1) collect_results.py  : 최근 7일 매각결과(낙찰·유찰·유찰횟수)
+- 2) collect_upcoming.py : 매각 예정 물건 전체
+- 3) collect_details.py  : 신규 예정 물건 상세 (이미 수집된 건은 건너뜀)
+- 4) 공개용 JSON 생성    : auction/public/auction_upcoming.json, auction_results.json
+     (명세서 비고·감정평가 요항 등 원문 상세는 제외하고 목록/요약 항목만 공개)
+- 로그: auction/data/logs/daily_YYYYMMDD.log
+"""
+
+import datetime as dt
+import json
+import re
+import sqlite3
+import subprocess
+import sys
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "data"
+PUBLIC_DIR = BASE_DIR / "public"
+LOG_DIR = DATA_DIR / "logs"
+DB_PATH = DATA_DIR / "auction.db"
+PY = sys.executable
+
+
+def run_step(name: str, script: str, args: list[str], log):
+    cmd = [PY, str(BASE_DIR / script), *args]
+    log.write(f"\n[{dt.datetime.now():%H:%M:%S}] START {name}: {' '.join(cmd)}\n")
+    log.flush()
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    log.write(proc.stdout)
+    if proc.stderr:
+        log.write("[stderr]\n" + proc.stderr)
+    log.write(f"[{dt.datetime.now():%H:%M:%S}] END {name} (exit={proc.returncode})\n")
+    log.flush()
+    if proc.returncode != 0:
+        raise RuntimeError(f"{name} failed with exit code {proc.returncode}")
+
+
+def anonymize_text(text: str) -> str:
+    """공개 JSON에 실명(예: '홍길동 지분 4분의 2')이 섞이지 않도록 무기명 처리."""
+    if not text:
+        return ""
+    # '한글2~4자 지분' 패턴 무기명 처리
+    cleaned = re.sub(r"([가-힣]{2,4})\s*(지분|소유|명의)", r"[무기명] \2", text)
+    # 주민번호·전화번호 패턴 제거
+    cleaned = re.sub(r"\d{6}-[1-4]\d{6}", "[비공개]", cleaned)
+    cleaned = re.sub(r"01[016789]-?\d{3,4}-?\d{4}", "[비공개]", cleaned)
+    return cleaned
+
+
+def export_public_json(log):
+    PUBLIC_DIR.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    cur = conn.cursor()
+
+    upcoming = []
+    for r in cur.execute("""
+        SELECT u.item_uid, u.case_no, u.court_name, u.dept_name, u.sale_date,
+               u.yuchal_cnt, u.appraisal_amt, u.min_bid_amt, u.min_bid_rate_pct,
+               u.sido, u.sigungu, u.dong, u.address, u.building_name, u.usage,
+               u.area_detail, u.interest_cnt, u.sub_items_cnt,
+               d.exclusive_area_sqm, d.exclusive_area_pyeong,
+               d.land_share_sqm, d.land_share_pyeong, d.min_bid_per_land_pyeong,
+               d.claim_amt, d.case_type, d.receipt_date, d.commence_date
+        FROM upcoming_listings u
+        LEFT JOIN item_details d ON u.item_uid = d.item_uid
+        GROUP BY u.item_uid
+        ORDER BY u.sale_date, u.sido, u.sigungu
+    """):
+        row = dict(r)
+        row["area_detail"] = anonymize_text(row.get("area_detail") or "")
+        upcoming.append(row)
+
+    results = [dict(r) for r in cur.execute("""
+        SELECT round_uid, item_uid, court_name, case_no, item_no, sale_date,
+               status_name, yuchal_cnt, mae_giil_cnt, appraisal_amt, min_bid_amt,
+               min_bid_rate_pct, winning_bid_amt, winning_rate_pct,
+               sido, sigungu, dong, address, usage, collected_at
+        FROM sale_results
+        ORDER BY sale_date DESC, sido, sigungu
+    """)]
+
+    onbid_upcoming = []
+    onbid_results = []
+    tables = {r[0] for r in cur.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    if "onbid_upcoming" in tables:
+        onbid_upcoming = [dict(r) for r in cur.execute("""
+            SELECT onbid_uid, mng_no, sido, sigungu, dong, title, category,
+                   disposal_method, property_type, org_name, status_name,
+                   yuchal_cnt, appraisal_amt, min_bid_amt, min_bid_rate_pct,
+                   land_sqm, bld_sqm, bid_start, bid_end, open_dt
+            FROM onbid_upcoming
+            ORDER BY open_dt, sido, sigungu
+        """)]
+    if "onbid_results" in tables:
+        onbid_results = [dict(r) for r in cur.execute("""
+            SELECT result_uid, mng_no, sido, sigungu, dong, title, category,
+                   status_name, round_no, yuchal_cnt, appraisal_amt, min_bid_amt,
+                   winning_bid_amt, winning_rate_pct, open_dt
+            FROM onbid_results
+            ORDER BY open_dt DESC, sido, sigungu
+        """)]
+
+    generated_at = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    meta = {"generated_at": generated_at, "source": "courtauction.go.kr + onbid.co.kr"}
+
+    (PUBLIC_DIR / "auction_upcoming.json").write_text(
+        json.dumps({**meta, "count": len(upcoming), "items": upcoming}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    (PUBLIC_DIR / "auction_results.json").write_text(
+        json.dumps({**meta, "count": len(results), "items": results}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    (PUBLIC_DIR / "onbid_upcoming.json").write_text(
+        json.dumps({**meta, "count": len(onbid_upcoming), "items": onbid_upcoming}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    (PUBLIC_DIR / "onbid_results.json").write_text(
+        json.dumps({**meta, "count": len(onbid_results), "items": onbid_results}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    conn.close()
+    log.write(
+        f"[{dt.datetime.now():%H:%M:%S}] 공개 JSON 생성: "
+        f"경매예정 {len(upcoming)}건, 경매결과 {len(results)}건, "
+        f"공매예정 {len(onbid_upcoming)}건, 공매결과 {len(onbid_results)}건\n"
+    )
+
+
+def main():
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    stamp = dt.datetime.now().strftime("%Y%m%d")
+    log_path = LOG_DIR / f"daily_{stamp}.log"
+
+    with open(log_path, "a", encoding="utf-8") as log:
+        log.write(f"\n===== 실행 시작 {dt.datetime.now():%Y-%m-%d %H:%M:%S} =====\n")
+        try:
+            run_step("법원경매 매각결과 수집", "collect_results.py", [], log)
+            run_step("법원경매 매각예정 수집", "collect_upcoming.py", [], log)
+            run_step("법원경매 상세 수집(신규)", "collect_details.py", ["--limit", "0"], log)
+            run_step("온비드 공매 수집", "collect_onbid.py", [], log)
+            export_public_json(log)
+            run_step("시장 패턴 분석", "analyze.py", [], log)
+            log.write(f"===== 정상 종료 {dt.datetime.now():%H:%M:%S} =====\n")
+        except Exception as e:
+            log.write(f"===== 실패: {e} =====\n")
+            sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
