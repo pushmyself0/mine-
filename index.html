@@ -5292,12 +5292,20 @@ function aucJeonseHtml(r){
   return '전세 '+aucFmtEok(r.jeonse_est_amt)+' · 최저가/전세 <b>'+p+'%</b>'+tag+' <small>('+(r.jeonse_sample_n||0)+'건)</small>';
 }
 
+function aucAreaTxt(r){
+  if(!r.exclusive_area_sqm)return '-';
+  const sqm=Number(r.exclusive_area_sqm);
+  const py=r.exclusive_area_pyeong!=null?r.exclusive_area_pyeong:Number((sqm/3.305785).toFixed(1));
+  return sqm+'㎡ ('+py+'평)';
+}
+
 function aucRadDetailHtml(r){
   return '<div class="aucExtra">'
     +'<div><small>용도</small><b>'+aucEsc(r.usage||'-')+'</b></div>'
+    +'<div><small>전용면적</small><b>'+aucAreaTxt(r)+'</b></div>'
     +'<div><small>유찰</small><b>'+(r.yuchal_cnt||0)+'회</b></div>'
     +'<div><small>대지지분</small><b>'+(r.land_share_pyeong!=null?r.land_share_pyeong+'평':'-')+'</b></div>'
-    +'<div><small>매매 시세 (실거래 기준)</small><b>'+aucMarketHtml(r)+'</b></div>'
+    +'<div class="wide"><small>매매 시세 (실거래 기준)</small><b>'+aucMarketHtml(r)+'</b></div>'
     +'<div class="wide"><small>전세가 대비 안전마진</small>'+aucJeonseHtml(r)+'</div>'
     +'<div class="wide"><small>추천 사유</small>'+aucEsc(r.priority_reason||'-')+'</div>'
     +'<div class="wide"><small>권리 점검</small>'+aucRiskHtml(r)+'</div>'
@@ -5380,13 +5388,14 @@ function aucRenderRadar(){
       +'<td>'+aucFmtDate(r.sale_date)+'</td>'
       +'<td>'+aucEsc(r.case_no)+'</td>'
       +'<td>'+aucEsc(((r.sigungu||'')+' '+(r.dong||'')+' '+(r.building_name||'')).trim()||r.address||'')+'</td>'
+      +'<td>'+aucAreaTxt(r)+'</td>'
       +'<td>'+aucFmtEok(r.min_bid_amt)+(r.min_bid_rate_pct!=null?' ('+r.min_bid_rate_pct+'%)':'')+'</td>'
       +'<td><span class="aucLight '+L.cls+'">'+L.txt+'</span></td>'
       +'</tr>'
-      +'<tr class="aucRadExtra" hidden><td colspan="6">'+aucRadDetailHtml(r)+'</td></tr>';
+      +'<tr class="aucRadExtra" hidden><td colspan="7">'+aucRadDetailHtml(r)+'</td></tr>';
   }).join('');
   el('aucRadTable').innerHTML='<div class="aucTableWrap"><table class="aucTable"><thead><tr>'
-    +'<th>순위</th><th>매각일</th><th>사건번호</th><th>위치·건물</th><th>최저가(율)</th><th>실질 할인</th>'
+    +'<th>순위</th><th>매각일</th><th>사건번호</th><th>위치·건물</th><th>전용면적</th><th>최저가(율)</th><th>실질 할인</th>'
     +'</tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
 
