@@ -36,7 +36,7 @@ BASE = "https://apis.data.go.kr/1613000"
 SERVICES = {
     "apt": ("RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev", "아파트 매매", "매매", "주거"),
     "apt_rent": ("RTMSDataSvcAptRent/getRTMSDataSvcAptRent", "아파트 전월세", "전월세", "주거"),
-    "rh": ("RTMSDataSvcRHTrade/getRTMSDataSvcRHTrade", "연립·다세대 매매", "매매", "주거"),
+    "rh": ("RTMSDataSvcRHTrade2/getRTMSDataSvcRHTrade2", "연립·다세대 매매", "매매", "주거"),
     "rh_rent": ("RTMSDataSvcRHRent/getRTMSDataSvcRHRent", "연립·다세대 전월세", "전월세", "주거"),
     "sh": ("RTMSDataSvcSHTrade/getRTMSDataSvcSHTrade", "단독·다가구 매매", "매매", "주거"),
     "offi": ("RTMSDataSvcOffiTrade/getRTMSDataSvcOffiTrade", "오피스텔 매매", "매매", "주거"),
