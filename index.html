@@ -853,6 +853,9 @@ button.photoThumb:hover{border-color:var(--blue)}
       </select></label>
       <label>개별 카테고리<select id="aucMolitCat"></select></label>
       <label style="flex:1;min-width:180px">검색 (시군구·동·단지·용도)<input type="search" id="aucMolitQuery" placeholder="예: 마포구, 서교동, 힐스테이트"></label>
+      <label>시작 年月<input type="month" id="aucMolitFrom" min="2000-01" max="2099-12"></label>
+      <label>종료 年月<input type="month" id="aucMolitTo" min="2000-01" max="2099-12"></label>
+      <button type="button" id="aucMolitReset" style="align-self:flex-end">기간 초기화</button>
     </div>
     <div id="aucMolitBadges" class="aucKpis" style="margin-bottom:14px"></div>
     <p id="aucMolitCount" class="formNotice"></p>
@@ -5700,6 +5703,7 @@ async function aucEnsureMolitKeys(keys){
 async function aucRenderMolit(){
   const m=aucState.molit;if(!m)return;
   const grp=el('aucMolitGroup').value, cat=el('aucMolitCat').value, q=(el('aucMolitQuery').value||'').trim().toLowerCase();
+  const fromYm=(el('aucMolitFrom').value||'').slice(0,7), toYm=(el('aucMolitTo').value||'').slice(0,7);
   const cats=(m.categories||[]).filter(c=>{
     if(grp!=='all'&&(c.deal_group+'_'+c.sector)!==grp)return false;
     return true;
@@ -5718,6 +5722,9 @@ async function aucRenderMolit(){
     const lbl=labelMap[k]||k;
     for(let i=0;i<arr.length;i++){
       const r=arr[i];
+      const ym=(r[0]||'').slice(0,7);
+      if(fromYm&&ym<fromYm)continue;
+      if(toYm&&ym>toYm)continue;
       if(q){
         const hay=(r[1]+' '+r[2]+' '+r[3]+' '+r[9]+' '+lbl).toLowerCase();
         if(!hay.includes(q))continue;
@@ -5725,8 +5732,9 @@ async function aucRenderMolit(){
       rows.push([r,lbl,k]);
     }
   });
-  if(targetKeys.length>1)rows.sort((a,b)=>(b[0][0]||'').localeCompare(a[0][0]||''));
-  el('aucMolitCount').textContent='검색 결과: '+rows.length.toLocaleString()+'건 (최신순 상위 200건 표시)';
+  rows.sort((a,b)=>(b[0][0]||'').localeCompare(a[0][0]||''));
+  const periodTxt=(fromYm||toYm)?' · 기간 '+(fromYm||'처음')+' ~ '+(toYm||'최근'):'';
+  el('aucMolitCount').textContent='검색 결과: '+rows.length.toLocaleString()+'건'+periodTxt+' (최신순 상위 200건 표시)';
   el('aucMolitTable').innerHTML=aucTableHtml(
     ['거래일','카테고리','시군구','법정동','단지·건물·지목','면적(㎡ · 평)','층','건축년','거래금액(보증금/월세)','비고'],
     rows.slice(0,200).map(([r,lbl,k])=>[
@@ -5788,6 +5796,8 @@ function openAuctionPage(){
     ['aucObSido','aucObQuery'].forEach(id=>el(id).addEventListener('input',aucRenderOnbid));
     ['aucMolitGroup','aucMolitCat'].forEach(id=>el(id).addEventListener('change',aucRenderMolit));
     el('aucMolitQuery').addEventListener('input',aucRenderMolit);
+    ['aucMolitFrom','aucMolitTo'].forEach(id=>el(id).addEventListener('change',aucRenderMolit));
+    el('aucMolitReset').addEventListener('click',()=>{el('aucMolitFrom').value='';el('aucMolitTo').value='';aucRenderMolit();});
     el('aucRadTable').addEventListener('click',e=>{
       if(e.target.closest('button,a,input,select'))return;
       const tr=e.target.closest('tr.aucRadRow');if(!tr)return;
