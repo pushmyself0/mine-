@@ -319,7 +319,7 @@ def run_analysis():
                d.assumed_rights, d.superficies, d.spec_remarks
         FROM upcoming_listings u
         JOIN item_details d ON u.item_uid = d.item_uid
-        WHERE d.land_share_pyeong >= 5 AND d.min_bid_per_land_pyeong IS NOT NULL
+        WHERE d.land_share_pyeong >= 5 AND d.land_share_pyeong <= 200 AND d.min_bid_per_land_pyeong IS NOT NULL
         GROUP BY u.item_uid
         ORDER BY d.min_bid_per_land_pyeong ASC
         LIMIT 50
@@ -367,6 +367,10 @@ def run_analysis():
             superficies=row.pop("superficies", ""),
         )
         row["detail_checked"] = bool(row.pop("has_detail", None))
+        # 대지지분 상식 상한: 집합건물에서 단지 전체 대지가 잘못 들어간 값(200평 초과)은 무효 처리
+        if (row.get("land_share_pyeong") or 0) > 200:
+            row["land_share_pyeong"] = None
+            row["min_bid_per_land_pyeong"] = None
         bcnt = bldg_counts.get((row["sigungu"] or "", row["dong"] or "", (row["building_name"] or "").strip()), 0)
         if bcnt >= 3:
             tags.append(f"다량경매({bcnt}건)")
